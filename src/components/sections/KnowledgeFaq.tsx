@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Minus, Plus, Search, X } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { SectionScene } from "@/components/ui/SectionScene";
@@ -104,38 +103,6 @@ export function KnowledgeFaq({ compact = false }: { compact?: boolean }) {
                   <X className="h-4 w-4" />
                 </button>
               ) : null}
-            </div>
-
-            <div
-              className="mt-6 overflow-x-auto scrollbar-none"
-              role="tablist"
-              aria-label="FAQ categories"
-              data-premium-reveal
-              style={{ ["--reveal-delay" as string]: "140ms" }}
-            >
-              <div className="segment-control__track">
-                {CATS.map((c) => {
-                  const selected = cat === c;
-                  return (
-                    <button
-                      key={c}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setCat(c)}
-                      className="segment-control__btn"
-                    >
-                      {selected ? (
-                        <motion.span layoutId="faq-filter-indicator" className="segment-control__indicator" />
-                      ) : null}
-                      <span className="segment-control__label">
-                        {c}
-                        <span className="segment-control__count">{counts[c]}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </aside>
 

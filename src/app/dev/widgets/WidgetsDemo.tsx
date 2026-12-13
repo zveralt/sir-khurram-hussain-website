@@ -48,7 +48,7 @@ export function WidgetsDemo() {
               title="Section headers"
               titleLine2="and emphasis."
               emphasis="gradient"
-              lede="Mono eyebrow with 32px rule; gradient or hand-drawn emerald underline."
+              lede="Mono eyebrow with 32px rule; gradient or hand-drawn steel underline."
             />
             <p className="text-lg font-display">
               Islamiyat revision with{" "}

@@ -126,25 +126,27 @@ export function EnrollmentSection({
       <SectionScene />
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
-          <div data-premium-reveal>
-            <header className="section-premium__header section-premium__header--stacked" style={{ marginBottom: 0 }}>
-              <p className="section-premium__eyebrow eyebrow">Enquire</p>
-              <h2 className="section-premium__title mt-4 font-display font-semibold">
-                <span className="section-premium__title-line">Begin with a conversation,</span>{" "}
-                <span className="section-premium__title-accent">not a checkout.</span>
-              </h2>
-              <p className="section-premium__lede mt-5" style={{ maxWidth: "36ch" }}>
-                Send a question to the Academic Studio. SKH admissions handle campus seats and fees.
-              </p>
-            </header>
+          <div className="enquire-premium__copy" data-premium-reveal>
+            <p className="section-premium__eyebrow eyebrow">Enquire</p>
+            <h2 className="section-premium__title enquire-premium__title font-display font-semibold">
+              <span className="section-premium__title-line">Begin with a conversation,</span>{" "}
+              <span className="section-premium__title-accent">not a checkout.</span>
+            </h2>
+            <p className="enquire-premium__lede">
+              Send a question to the Academic Studio. SKH admissions handle campus seats and fees.
+            </p>
             <ul className="enquire-premium__info-rows">
               <li className="enquire-premium__info-row">
-                <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <span>Digital programmes — catalogue and LMS.</span>
+                <span className="enquire-premium__info-icon" aria-hidden>
+                  <MessageSquare />
+                </span>
+                <span className="enquire-premium__info-text">Digital programmes — catalogue and LMS.</span>
               </li>
               <li className="enquire-premium__info-row">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <span>
+                <span className="enquire-premium__info-icon" aria-hidden>
+                  <Mail />
+                </span>
+                <span className="enquire-premium__info-text">
                   SKH campus batches —{" "}
                   <a className="section-premium__link" href={`mailto:${skhContact.email}`}>
                     {skhContact.email}
@@ -158,7 +160,7 @@ export function EnrollmentSection({
             </ul>
           </div>
 
-          <div className="space-y-6">
+          <div className="enquire-premium__aside">
             {hasBatches() ? <NextBatchesCard /> : null}
             <div
               className="section-premium__glass-card enquire-premium__form-card"
@@ -249,10 +251,10 @@ export function EnrollmentSection({
                     {message}
                   </p>
                 ) : null}
-                <button type="submit" className="btn btn-primary w-full sm:w-auto min-h-12" disabled={status === "loading"}>
+                <button type="submit" className="btn btn-primary enquire-premium__submit" disabled={status === "loading"}>
                   {status === "loading" ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                       Sending…
                     </>
                   ) : (
@@ -262,7 +264,7 @@ export function EnrollmentSection({
                   )}
                 </button>
                 <p className="enquire-premium__note">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                  <Clock className="enquire-premium__note-icon" aria-hidden />
                   <span>
                     We reply in business hours. Urgent SKH matters: {skhContact.email}
                   </span>

@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 import { useWidgetInView } from "@/hooks/useWidgetInView";
 
 /**
- * Wraps children with an emerald hand-drawn SVG underline.
+ * Wraps children with a steel-blue hand-drawn SVG underline.
  * Props: `color` stroke color, `className` on wrapper.
  * Draws via stroke-dashoffset when scrolled into view (once).
  */
 export function HandDrawnUnderline({
   children,
-  color = "var(--widget-emerald, #3fbf9a)",
+  color = "var(--widget-emerald, #89b0d0)",
   className = "",
 }: {
   children: ReactNode;

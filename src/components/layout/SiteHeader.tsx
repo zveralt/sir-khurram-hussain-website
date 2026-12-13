@@ -64,7 +64,7 @@ export function SiteHeader() {
             </Link>
             <Link
               href="/#register"
-              className="site-header__catalogue btn btn-primary !min-h-12 !px-4 !py-2 text-[0.68rem] !rounded-lg hidden lg:inline-flex"
+              className="site-header__catalogue btn btn-primary hidden lg:inline-flex"
             >
               Register <span className="arrow">→</span>
             </Link>

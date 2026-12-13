@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useSectionInView } from "@/hooks/useSectionInView";
-import { LIBRARY_MOTIF_HREF } from "@/components/library/LibraryMotifs";
 
 export function ClosingCtaSection() {
   const { sectionRef, inView } = useSectionInView();
@@ -14,21 +13,29 @@ export function ClosingCtaSection() {
       aria-labelledby="closing-cta-heading"
     >
       <div className="shell">
-        <div className="closing-cta-premium__band surface-dark" data-premium-reveal>
-          <svg className="closing-cta-premium__star" aria-hidden>
-            <use href={LIBRARY_MOTIF_HREF} />
-          </svg>
-          <h2 id="closing-cta-heading" className="closing-cta-premium__title font-display">
-            Clarity first.{" "}
-            <span className="section-premium__title-accent">Confidence</span> through understanding.
-          </h2>
-          <div className="closing-cta-premium__actions">
-            <Link href="/store" className="btn btn-primary">
-              Explore the catalogue <span className="arrow">→</span>
-            </Link>
-            <Link href="/contact" className="btn btn-ghost">
-              Make an enquiry
-            </Link>
+        <div className="closing-cta-premium__band" data-premium-reveal>
+          <div className="closing-cta-premium__copy">
+            <p className="closing-cta-premium__eyebrow">Academic Studio</p>
+            <h2 id="closing-cta-heading" className="closing-cta-premium__title font-display">
+              Clarity first.
+              <span className="closing-cta-premium__title-line">
+                {" "}
+                Confidence through <em>understanding.</em>
+              </span>
+            </h2>
+          </div>
+          <div className="closing-cta-premium__aside">
+            <p className="closing-cta-premium__lede">
+              Explore the catalogue, or start with a question.
+            </p>
+            <div className="closing-cta-premium__actions">
+              <Link href="/store" className="closing-cta-premium__btn closing-cta-premium__btn--solid">
+                Explore the catalogue <span aria-hidden>↗</span>
+              </Link>
+              <Link href="/contact" className="closing-cta-premium__btn closing-cta-premium__btn--line">
+                Make an enquiry
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export function InsightsSection() {
         <header className="section-premium__header">
           <div className="section-premium__header-main" data-premium-reveal>
             <p className="section-premium__eyebrow eyebrow">Studio notes</p>
-            <h2 className="section-premium__title mt-4 font-display font-semibold">
+            <h2 className="section-premium__title font-display font-semibold">
               <span className="section-premium__title-line">Educational insights,</span>{" "}
               <span className="section-premium__title-accent">written here.</span>
             </h2>

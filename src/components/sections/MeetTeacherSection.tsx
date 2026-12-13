@@ -102,7 +102,7 @@ export function MeetTeacherSection() {
               <p className="meet-teacher__role">{siteConfig.teacher.title}</p>
             </div>
 
-            <div>
+            <div className="meet-teacher__panel-block">
               <div className="meet-teacher__tabs" role="tablist" aria-label="Teacher information">
                 <span
                   className="meet-teacher__tab-bar"
