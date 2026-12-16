@@ -44,7 +44,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Academic Studio`,
+    default: "Sir Khurram Hussain | O Level Islamiyat Classes in Karachi & Online",
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
@@ -56,12 +56,12 @@ export const metadata: Metadata = {
     locale: "en",
     url: siteUrl,
     siteName: `${siteName} Academic Studio`,
-    title: `${siteName} — Academic Studio`,
+    title: "Sir Khurram Hussain | O Level Islamiyat Classes in Karachi & Online",
     description: defaultDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — Academic Studio`,
+    title: "Sir Khurram Hussain | O Level Islamiyat Classes in Karachi & Online",
     description: defaultDescription,
   },
   icons: { icon: [{ url: "/favicon.ico" }] },

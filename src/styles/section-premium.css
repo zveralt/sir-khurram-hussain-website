@@ -477,11 +477,9 @@
     display: grid;
     align-items: stretch;
     gap: 1.25rem;
-  }
-  @media (min-width: 768px) {
-    .studio-notes-premium__bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
   @media (min-width: 1024px) {
     .studio-notes-premium__bento {
@@ -492,48 +490,49 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 1.5rem;
-    overflow: hidden;
+    padding: 32px;
+    border-radius: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    transition: translate 0.25s ease, border-color 0.25s ease;
   }
-  @media (min-width: 768px) {
-    .studio-notes-premium__card {
-      padding: 1.75rem;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .studio-notes-premium__card:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--accent-hot) 40%, var(--card-border));
     }
   }
   .studio-notes-premium__num {
+    display: block;
     font-family: var(--font-display);
-    font-size: clamp(4rem, 10vw, 5.5rem);
+    font-size: 48px;
     font-weight: 700;
-    line-height: 0.9;
-    color: rgba(79, 140, 255, 0.14);
+    line-height: 1;
+    color: var(--fg);
+    opacity: 0.15;
     pointer-events: none;
     user-select: none;
   }
   .studio-notes-premium__card-title {
-    margin-top: 1rem;
-    min-height: 2.5em;
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    margin-top: 1.25rem;
+    font-size: clamp(1.375rem, 1.7vw, 1.5rem);
     font-weight: 700;
-    line-height: 1.25;
-    color: var(--fg);
-  }
-  :root:not(.dark) .studio-notes-premium__card-title {
+    line-height: 1.3;
     color: var(--fg);
   }
   .studio-notes-premium__card-body {
-    margin-top: 0.75rem;
-    font-size: 1rem;
+    margin: 0.75rem 0 1.5rem;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--fg-muted);
   }
   .studio-notes-premium__footnote {
-    margin-top: 1.25rem;
-    padding-top: 0.85rem;
+    margin-top: auto;
+    padding-top: 1rem;
     border-top: 1px solid var(--card-border);
-    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.5;
-    color: var(--fg-subtle);
+    color: var(--fg-muted);
   }
 
   /* —— FAQ —— */

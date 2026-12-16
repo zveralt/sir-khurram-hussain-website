@@ -35,10 +35,10 @@ export function SiteHeader() {
         <div className="shell flex h-16 md:h-[4.5rem] items-center gap-5 md:gap-6">
           <Link href="/" className="flex items-baseline gap-2.5 min-w-0 shrink-0" onClick={() => setOpen(false)}>
             <span className="site-header__logo font-heading text-[0.98rem] sm:text-[1.06rem] font-semibold tracking-[-0.02em]">
-              KHURRAM HUSSAIN
+              SIR KHURRAM HUSSAIN
             </span>
             <span className="site-header__studio hidden lg:inline font-mono text-[0.65rem] uppercase tracking-[0.18em]">
-              Studio
+              Islamiyat
             </span>
           </Link>
 

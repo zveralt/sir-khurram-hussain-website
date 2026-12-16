@@ -4,6 +4,9 @@ import { SectionScene } from "@/components/ui/SectionScene";
 import { useSectionInView } from "@/hooks/useSectionInView";
 import { INSIGHTS } from "@/lib/insights";
 
+const NOTE_FOOTNOTE =
+  "Original orientation note, not a published article by Sir Khurram. Review before treating as syllabus authority.";
+
 export function InsightsSection() {
   const { sectionRef, inView } = useSectionInView();
 
@@ -25,17 +28,13 @@ export function InsightsSection() {
               <span className="section-premium__title-accent">written here.</span>
             </h2>
           </div>
-          <p className="section-premium__lede" data-premium-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
-            These are original orientation notes for visitors — not published articles and not quotations attributed to
-            Sir Khurram. They should be reviewed before being treated as syllabus authority.
-          </p>
         </header>
 
         <ol className="studio-notes-premium__bento">
           {INSIGHTS.map((item, i) => (
             <li
               key={item.n}
-              className="section-premium__glass-card studio-notes-premium__card"
+              className="studio-notes-premium__card"
               data-premium-reveal
               style={{ ["--reveal-delay" as string]: `${120 + i * 80}ms` }}
             >
@@ -44,6 +43,7 @@ export function InsightsSection() {
               </span>
               <h3 className="studio-notes-premium__card-title font-display">{item.title}</h3>
               <p className="studio-notes-premium__card-body">{item.body}</p>
+              <p className="studio-notes-premium__footnote">{NOTE_FOOTNOTE}</p>
             </li>
           ))}
         </ol>

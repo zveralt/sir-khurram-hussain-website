@@ -20,9 +20,6 @@ import {
 } from "@/lib/site-config";
 import { portraits } from "@/lib/media";
 
-/** Native width of public/images/khurram-about.jpg. The frame never exceeds this. */
-const PORTRAIT_NATIVE_WIDTH = 780;
-
 type PanelKey = "about" | "class" | "glance";
 
 const TABS: { value: PanelKey; label: string }[] = [
@@ -85,13 +82,13 @@ export function MeetTeacherSection() {
         <div className="meet-teacher__layout">
           <div className="meet-teacher__media">
             <div className="meet-teacher__glow" aria-hidden />
-            <div className="meet-teacher__photo-wrap" style={{ maxWidth: PORTRAIT_NATIVE_WIDTH }}>
+            <div className="meet-teacher__photo-wrap">
               <div className="meet-teacher__photo">
                 <Image
                   src={portraits.about}
                   alt={siteConfig.teacher.name}
                   fill
-                  sizes="(max-width: 767px) 360px, 460px"
+                  sizes="(max-width: 1023px) 360px, 440px"
                   style={{ objectFit: "cover", objectPosition: "center 18%" }}
                 />
                 <div className="meet-teacher__shade" aria-hidden />

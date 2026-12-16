@@ -73,24 +73,23 @@ export function HeroSection() {
           >
             <span className="hero-title__line">Sir Khurram</span>
             <span className="hero-title__line">Hussain</span>
-            <span className="hero-title__line hero-title__line--accent">Academic Studio</span>
+            <span className="hero-title__line hero-title__line--accent">O Level Islamiyat</span>
           </h1>
           <p
             className="hero-lede hero-mobile-reveal"
             style={{ ["--hero-reveal-delay" as string]: "160ms" }}
           >
-            Concept first. Clarity through sources. Written practice before shortcuts.
-            This is the digital layer of his Islamiyat teaching — not a campus replacement.
+            10+ years teaching Cambridge Islamiyat at SKH and Veritas campuses, and online. Concept first, then sources, then written answers.
           </p>
           <div
             className="hero-actions hero-mobile-reveal"
             style={{ ["--hero-reveal-delay" as string]: "240ms" }}
           >
-            <Link href="/store" className="btn btn-primary hero-btn-primary">
-              Explore courses <span className="arrow">→</span>
+            <Link href="/#register" className="btn btn-primary hero-btn-primary">
+              Book free orientation class <span className="arrow">→</span>
             </Link>
-            <Link href="/about" className="btn hero-btn-secondary">
-              About
+            <Link href="/fees" className="btn hero-btn-secondary">
+              Fees &amp; timings
             </Link>
           </div>
         </div>
@@ -102,17 +101,17 @@ export function HeroSection() {
           style={{ ["--hero-reveal-delay" as string]: "320ms" }}
         >
           <p>
-            <span>Subject</span>
-            O Level Islamiyat · 2058
+            <span>Teaching</span>
+            10+ years
           </p>
           <p>
-            <span>Studio</span>
-            Academic Studio
+            <span>Classes</span>
+            Sat &amp; Sun
           </p>
-          <Link href="/philosophy">
-            <span>Approach</span>
-            Teaching philosophy
-          </Link>
+          <p>
+            <span>First class</span>
+            Free
+          </p>
         </aside>
       </div>
     </section>

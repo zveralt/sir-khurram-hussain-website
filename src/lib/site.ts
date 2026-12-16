@@ -11,7 +11,7 @@ export const siteName = siteConfig.brand.siteName;
 export const siteTagline = siteConfig.brand.tagline;
 
 export const defaultDescription =
-  "Personal educational platform by Sir Khurram Hussain — Cambridge Islamiyat (2058), Islamic Studies learning materials, and structured digital programmes. Integrated with Aark Academy’s LMS when connected. Developed by Istiqeme Technologies.";
+  "10+ years teaching Cambridge Islamiyat at SKH and Veritas campuses, and online. Concept first, then sources, then written answers.";
 
 /** Public SKH contact (published on skh.com.pk) */
 export const skhContact = siteConfig.contact;

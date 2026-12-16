@@ -1,0 +1,104 @@
+/* Light-mode polish. Unlayered so it wins over component layers.
+   Every rule is scoped to :root:not(.dark); dark values are untouched.
+   The hero (.hero-campaign / .hero-scope) is never targeted here. */
+
+/* —— Section rhythm: alternate page background and white —— */
+:root:not(.dark) .home-rest > section:nth-child(odd):not(.surface-dark),
+:root:not(.dark) main > section:nth-of-type(odd):not(.hero-campaign):not(.hero-scope):not(.surface-dark) {
+  background: #f4f7fc;
+}
+:root:not(.dark) .home-rest > section:nth-child(even):not(.surface-dark),
+:root:not(.dark) main > section:nth-of-type(even):not(.hero-campaign):not(.hero-scope):not(.surface-dark) {
+  background: #ffffff;
+}
+
+/* —— Patterns and glows: grid at 3% max, no coloured glow —— */
+:root:not(.dark) .section-premium__grid,
+:root:not(.dark) .studio-grid-base:not(.hero-campaign *),
+:root:not(.dark) .adaptive-grid__base:not(.hero-campaign *) {
+  opacity: 0.03 !important;
+}
+:root:not(.dark) .section-premium__glow,
+:root:not(.dark) .meet-teacher__glow,
+:root:not(.dark) .learning-journey-premium__visual-glow {
+  display: none !important;
+}
+
+/* —— Cards: solid white, hairline border, soft shadow, no blur —— */
+:root:not(.dark) .section-premium__glass-card,
+:root:not(.dark) .studio-notes-premium__card {
+  background: var(--card);
+  border-color: var(--card-border);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root:not(.dark) .section-premium__glass-card::before {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:not(.dark) .section-premium__glass-card:hover,
+  :root:not(.dark) .section-premium__glass-card--emerald:hover {
+    border-color: rgba(10, 21, 48, 0.18);
+    box-shadow: 0 1px 2px rgba(10, 21, 48, 0.05), 0 18px 40px -18px rgba(10, 21, 48, 0.2);
+  }
+}
+
+/* —— Accent text: eyebrows, gradient words, links —— */
+:root:not(.dark) .eyebrow,
+:root:not(.dark) .section-premium__eyebrow,
+:root:not(.dark) .widget-section-header__eyebrow,
+:root:not(.dark) .closing-cta-premium__eyebrow:not(.surface-dark *),
+:root:not(.dark) .section-premium__title-accent,
+:root:not(.dark) .meet-teacher__link,
+:root:not(.dark) .section-premium__link {
+  color: var(--accent-text) !important;
+}
+:root:not(.dark) .section-premium__title-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* —— Muted copy that was hand-tuned below the token —— */
+:root:not(.dark) .section-premium__lede,
+:root:not(.dark) .section-premium__prose {
+  color: var(--fg-muted);
+}
+
+/* —— Back to top: dark arrow on white —— */
+:root:not(.dark) .widget-scroll-top {
+  background: #ffffff;
+  color: var(--fg);
+  border-color: var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+/* —— Inactive tabs and pills —— */
+:root:not(.dark) .meet-teacher__tab:not([aria-selected="true"]),
+:root:not(.dark) .segment-control__btn:not([aria-selected="true"]),
+:root:not(.dark) .segment-control__btn:not([aria-selected="true"]) .segment-control__label,
+:root:not(.dark) .segment-control__btn:not([aria-selected="true"]) .segment-control__count {
+  color: #3e5274;
+}
+:root:not(.dark) .segment-control__track {
+  background: #ffffff;
+  border-color: var(--card-border);
+}
+:root:not(.dark) .segment-control__btn[aria-selected="true"] {
+  background: #1d4ed8;
+}
+
+/* —— Form inputs —— */
+:root:not(.dark) .enquire-premium__input,
+:root:not(.dark) .field,
+:root:not(.dark) .widget-keyboard-search__input {
+  background-color: #ffffff;
+  border-color: rgba(10, 21, 48, 0.22);
+  color: var(--fg);
+}
+:root:not(.dark) .enquire-premium__input::placeholder,
+:root:not(.dark) .field::placeholder,
+:root:not(.dark) .widget-keyboard-search__input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
