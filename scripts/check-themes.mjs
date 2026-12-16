@@ -8,21 +8,27 @@ import { createServer } from "node:net";
 import { PNG } from "pngjs";
 import { chromium } from "playwright";
 
-const ROUTES = [
+const DEFAULT_ROUTES = [
   "/",
+  "/courses/o-level-islamiyat-2058",
+  "/fees",
+  "/results",
+  "/past-papers",
+  "/library",
+  "/privacy",
   "/about",
   "/philosophy",
   "/syllabus-map",
   "/faq",
   "/expertise",
-  "/resources",
   "/contact",
-  "/store",
   "/portal",
   "/portal?demo=student",
   "/portal?demo=parent",
   "/portal?demo=teacher",
 ];
+// ROUTES="/,/fees" limits a run to a few pages.
+const ROUTES = process.env.ROUTES ? process.env.ROUTES.split(",") : DEFAULT_ROUTES;
 const VIEWPORTS = [
   { name: "1440", width: 1440, height: 900 },
   { name: "375", width: 375, height: 812 },

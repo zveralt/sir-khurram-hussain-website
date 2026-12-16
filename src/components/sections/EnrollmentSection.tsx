@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, Clock, Loader2, Mail, MessageSquare } from "lucide-react";
+import { CheckCircle2, ChevronDown, Clock, Loader2 } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { NextBatchesCard, ENQUIRY_BATCH_STORAGE_KEY } from "@/components/sections/NextBatchesCard";
 import { ENQUIRY_COURSE_STORAGE_KEY } from "@/lib/enquiry-course";
@@ -8,7 +8,10 @@ import { SectionScene } from "@/components/ui/SectionScene";
 import { useSectionInView } from "@/hooks/useSectionInView";
 import { hasBatches } from "@/lib/site-config";
 import { DeliveryFallback } from "@/components/forms/DeliveryFallback";
-import { skhContact } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { buildWaLink } from "@/lib/admissions";
+
+const t = siteConfig.teaching;
 
 type Props = { sectionId?: string; inquirySource?: string };
 
@@ -21,6 +24,8 @@ export function EnrollmentSection({
   const [message, setMessage] = useState<string | null>(null);
   const [showFallback, setShowFallback] = useState(false);
   const [course, setCourse] = useState("");
+  const [role, setRole] = useState<"student" | "parent">("student");
+  const [mode, setMode] = useState<"campus" | "online">("campus");
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -76,11 +81,38 @@ export function EnrollmentSection({
     setShowFallback(false);
     const form = e.currentTarget;
     const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? "").trim();
+    const where = mode === "online" ? `Online (${t.online.platform})` : `On campus · ${get("network") || "any campus"}`;
+    const summary = [
+      `Name: ${get("name")} (${role})`,
+      `WhatsApp: ${get("phone")}`,
+      get("email") ? `Email: ${get("email")}` : "",
+      `Joining: ${where}`,
+      get("day") ? `Preferred day: ${get("day")}` : "",
+      get("message") ? `Note: ${get("message")}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const wa = buildWaLink("orientation", summary);
+    if (wa) {
+      window.open(wa, "_blank", "noopener,noreferrer");
+      setStatus("success");
+      setMessage("WhatsApp is open with your details. Press send and we’ll reply with your batch.");
+      form.reset();
+      return;
+    }
+
     const payload = {
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      course: String(data.get("course") ?? ""),
-      message: String(data.get("message") ?? ""),
+      name: get("name"),
+      email: get("email"),
+      phone: get("phone"),
+      role,
+      mode,
+      network: get("network"),
+      day: get("day"),
+      course: course || "orientation-islamiyat-2058",
+      message: summary,
       source: inquirySource,
     };
     try {
@@ -101,16 +133,15 @@ export function EnrollmentSection({
         return;
       }
       setStatus("success");
-      setMessage(
-        json.message ??
-          (json.ok ? "Inquiry received." : "We could not confirm delivery. Please email SKH."),
-      );
+      setMessage("Request received. We’ll reply on WhatsApp with your batch and timing.");
       form.reset();
     } catch {
       setStatus("error");
-      setMessage("Network error. Try again or email contact@skh.com.pk.");
+      setMessage(`Network error. Try again or email ${siteConfig.contact.email}.`);
     }
   }
+
+  const fieldClass = `enquire-premium__input${status === "error" ? " enquire-premium__input--error" : ""}`;
 
   return (
     <section
@@ -127,37 +158,28 @@ export function EnrollmentSection({
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
           <div className="enquire-premium__copy" data-premium-reveal>
-            <p className="section-premium__eyebrow eyebrow">Enquire</p>
+            <p className="section-premium__eyebrow eyebrow">Free orientation class</p>
             <h2 className="section-premium__title enquire-premium__title font-display font-semibold">
-              <span className="section-premium__title-line">Begin with a conversation,</span>{" "}
-              <span className="section-premium__title-accent">not a checkout.</span>
+              <span className="section-premium__title-line">Your first class</span>{" "}
+              <span className="section-premium__title-accent">is on us.</span>
             </h2>
             <p className="enquire-premium__lede">
-              Send a question to the Academic Studio. SKH admissions handle campus seats and fees.
+              Send your details and Sir Khurram’s team will reply on WhatsApp with your batch and how to join.
             </p>
-            <ul className="enquire-premium__info-rows">
-              <li className="enquire-premium__info-row">
-                <span className="enquire-premium__info-icon" aria-hidden>
-                  <MessageSquare />
-                </span>
-                <span className="enquire-premium__info-text">Digital programmes — catalogue and LMS.</span>
+            <ol className="orientation-steps">
+              <li>
+                <span className="orientation-steps__n">1</span>
+                Send the form. It takes a minute.
               </li>
-              <li className="enquire-premium__info-row">
-                <span className="enquire-premium__info-icon" aria-hidden>
-                  <Mail />
-                </span>
-                <span className="enquire-premium__info-text">
-                  SKH campus batches —{" "}
-                  <a className="section-premium__link" href={`mailto:${skhContact.email}`}>
-                    {skhContact.email}
-                  </a>
-                  {" · "}
-                  <a className="section-premium__link" href={`tel:${skhContact.phoneTel}`}>
-                    {skhContact.phoneDisplay}
-                  </a>
-                </span>
+              <li>
+                <span className="orientation-steps__n">2</span>
+                We reply on WhatsApp with your batch and timing.
               </li>
-            </ul>
+              <li>
+                <span className="orientation-steps__n">3</span>
+                Attend the free orientation class, then decide.
+              </li>
+            </ol>
           </div>
 
           <div className="enquire-premium__aside">
@@ -167,110 +189,165 @@ export function EnrollmentSection({
               data-premium-reveal
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
-            {status === "success" ? (
-              <div className="enquire-premium__success" role="status">
-                <span className="enquire-premium__success-icon" aria-hidden>
-                  <CheckCircle2 className="h-6 w-6" />
-                </span>
-                <p className="text-fg font-display text-lg font-semibold">{message}</p>
-              </div>
-            ) : (
-              <form onSubmit={handleEnrollmentSubmit}>
-                <div className="enquire-premium__field">
-                  <label htmlFor="enroll-name" className="enquire-premium__field-label">
-                    Student or parent name
-                  </label>
-                  <input
-                    id="enroll-name"
-                    className={`enquire-premium__input${status === "error" ? " enquire-premium__input--error" : ""}`}
-                    placeholder="Full name"
-                    required
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                  />
-                </div>
-                <div className="enquire-premium__field">
-                  <label htmlFor="enroll-email" className="enquire-premium__field-label">
-                    Email
-                  </label>
-                  <input
-                    id="enroll-email"
-                    className={`enquire-premium__input${status === "error" ? " enquire-premium__input--error" : ""}`}
-                    placeholder="name@domain.com"
-                    required
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                  />
-                </div>
-                <div className="enquire-premium__field">
-                  <label htmlFor="enroll-course" className="enquire-premium__field-label">
-                    Interest
-                  </label>
-                  <div className="enquire-premium__select-wrap">
-                    <select
-                      id="enroll-course"
-                      name="course"
-                      className="enquire-premium__input"
-                      value={course}
-                      onChange={(e) => setCourse(e.target.value)}
-                      required
-                    >
-                      <option value="" disabled>
-                        Select an option
-                      </option>
-                      <option value="lms-islamiyat">Digital: O Level Islamiyat / LMS</option>
-                      <option value="skh-campus">SKH campus · Karachi coaching</option>
-                      <option value="resources">Notes / worksheets</option>
-                      <option value="other">Other / not sure</option>
-                    </select>
-                    <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
-                  </div>
-                </div>
-                <div className="enquire-premium__field">
-                  <label htmlFor="enroll-message" className="enquire-premium__field-label">
-                    Message (optional)
-                  </label>
-                  <textarea
-                    ref={messageRef}
-                    id="enroll-message"
-                    name="message"
-                    rows={3}
-                    className="enquire-premium__input resize-y min-h-[5.5rem]"
-                    placeholder="Level, subject, campus, or timeline"
-                  />
-                </div>
-                {status === "error" && showFallback ? (
-                  <div className="mb-4">
-                    <DeliveryFallback />
-                  </div>
-                ) : null}
-                {status === "error" && message ? (
-                  <p className="mb-4 text-sm text-fg" role="alert">
-                    {message}
-                  </p>
-                ) : null}
-                <button type="submit" className="btn btn-primary enquire-premium__submit" disabled={status === "loading"}>
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send inquiry <span className="arrow">→</span>
-                    </>
-                  )}
-                </button>
-                <p className="enquire-premium__note">
-                  <Clock className="enquire-premium__note-icon" aria-hidden />
-                  <span>
-                    We reply in business hours. Urgent SKH matters: {skhContact.email}
+              {status === "success" ? (
+                <div className="enquire-premium__success" role="status">
+                  <span className="enquire-premium__success-icon" aria-hidden>
+                    <CheckCircle2 className="h-6 w-6" />
                   </span>
-                </p>
-              </form>
-            )}
+                  <p className="text-fg font-display text-lg font-semibold">{message}</p>
+                  <button type="button" className="btn btn-ghost mt-2" onClick={() => setStatus("idle")}>
+                    Book for another student
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleEnrollmentSubmit}>
+                  <div className="enquire-premium__field">
+                    <span className="enquire-premium__field-label">Who’s joining?</span>
+                    <div className="orientation-toggle" role="radiogroup" aria-label="Who is filling this form">
+                      {(["student", "parent"] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          role="radio"
+                          aria-checked={role === r}
+                          className={`orientation-toggle__opt${role === r ? " is-active" : ""}`}
+                          onClick={() => setRole(r)}
+                        >
+                          {r === "student" ? "I’m the student" : "I’m a parent"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="enquire-premium__field">
+                    <label htmlFor="enroll-name" className="enquire-premium__field-label">
+                      Student’s full name
+                    </label>
+                    <input id="enroll-name" className={fieldClass} placeholder="Full name" required type="text" name="name" autoComplete="name" />
+                  </div>
+                  <div className="orientation-grid">
+                    <div className="enquire-premium__field">
+                      <label htmlFor="enroll-phone" className="enquire-premium__field-label">
+                        WhatsApp number
+                      </label>
+                      <input
+                        id="enroll-phone"
+                        className={fieldClass}
+                        placeholder="+92 3xx xxxxxxx"
+                        required
+                        type="tel"
+                        name="phone"
+                        autoComplete="tel"
+                        pattern="[+0-9 ()-]{10,18}"
+                        title="Include your country code, e.g. +92 300 1234567"
+                      />
+                    </div>
+                    <div className="enquire-premium__field">
+                      <label htmlFor="enroll-email" className="enquire-premium__field-label">
+                        Email (optional)
+                      </label>
+                      <input id="enroll-email" className={fieldClass} placeholder="name@domain.com" type="email" name="email" autoComplete="email" />
+                    </div>
+                  </div>
+                  <div className="enquire-premium__field">
+                    <span className="enquire-premium__field-label">How will you join?</span>
+                    <div className="orientation-toggle" role="radiogroup" aria-label="How will you join">
+                      {(["campus", "online"] as const).map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          role="radio"
+                          aria-checked={mode === m}
+                          className={`orientation-toggle__opt${mode === m ? " is-active" : ""}`}
+                          onClick={() => setMode(m)}
+                        >
+                          {m === "campus" ? "On campus" : `Online · ${t.online.platform}`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="orientation-grid">
+                    {mode === "campus" ? (
+                      <div className="enquire-premium__field">
+                        <label htmlFor="enroll-network" className="enquire-premium__field-label">
+                          Campus
+                        </label>
+                        <div className="enquire-premium__select-wrap">
+                          <select id="enroll-network" name="network" className="enquire-premium__input" defaultValue="">
+                            <option value="">Any campus</option>
+                            {t.networks.map((n) => (
+                              <option key={n.name} value={n.name}>
+                                {n.name}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
+                        </div>
+                      </div>
+                    ) : null}
+                    <div className="enquire-premium__field">
+                      <label htmlFor="enroll-day" className="enquire-premium__field-label">
+                        Preferred day
+                      </label>
+                      <div className="enquire-premium__select-wrap">
+                        <select id="enroll-day" name="day" className="enquire-premium__input" defaultValue="">
+                          <option value="">Either</option>
+                          {t.schedule.main.map((d) => (
+                            <option key={d} value={d}>
+                              {d}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="enquire-premium__field">
+                    <label htmlFor="enroll-message" className="enquire-premium__field-label">
+                      Anything we should know? (optional)
+                    </label>
+                    <textarea
+                      ref={messageRef}
+                      id="enroll-message"
+                      name="message"
+                      rows={2}
+                      className="enquire-premium__input resize-y min-h-[4.5rem]"
+                      placeholder="Exam session, weak topics, target grade"
+                    />
+                  </div>
+                  {status === "error" && showFallback ? (
+                    <div className="mb-4">
+                      <DeliveryFallback />
+                    </div>
+                  ) : null}
+                  {status === "error" && message ? (
+                    <p className="mb-4 text-sm text-fg" role="alert">
+                      {message}
+                    </p>
+                  ) : null}
+                  <button type="submit" className="btn btn-primary enquire-premium__submit" disabled={status === "loading"}>
+                    {status === "loading" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                        Sending…
+                      </>
+                    ) : (
+                      <>
+                        Book free orientation <span className="arrow">→</span>
+                      </>
+                    )}
+                  </button>
+                  <p className="enquire-premium__note">
+                    <Clock className="enquire-premium__note-icon" aria-hidden />
+                    <span>
+                      We only use your number to arrange classes. See the{" "}
+                      <a className="section-premium__link" href="/privacy">
+                        privacy policy
+                      </a>
+                      .
+                    </span>
+                  </p>
+                </form>
+              )}
             </div>
           </div>
         </div>

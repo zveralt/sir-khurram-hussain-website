@@ -5,6 +5,11 @@ import { MarketingShell } from "@/components/layout/MarketingShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { portraits } from "@/lib/media";
 import { siteName } from "@/lib/site";
+import { MethodSection } from "@/components/sections/MethodSection";
+import { ManifestoSection } from "@/components/sections/ManifestoSection";
+import { LearningJourney } from "@/components/sections/LearningJourney";
+import { AnswerStudio } from "@/components/sections/AnswerStudio";
+import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 
 export const metadata: Metadata = {
   title: "About",
@@ -72,9 +77,9 @@ export default function AboutPage() {
               <strong className="text-fg font-medium">Islamiyat</strong>.
             </p>
             <p>
-              Academic Studio is the digital layer: discovery here; learner access and commerce
-              through Aark Academy’s LMS once integration is complete. It does not replace SKH
-              admissions, timetables, or campus placements.
+              He has taught O Level Islamiyat for more than ten years, at every SKH and Veritas
+              campus in Karachi, and now online on Aark Academy. Classes run on Saturday and Sunday,
+              with extra classes on Friday.
             </p>
             <p>
               In a published interview he described education as involving mental, spiritual, and
@@ -92,6 +97,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <MethodSection />
+      <ManifestoSection />
+      <LearningJourney />
+      <AnswerStudio />
+      <ClosingCtaSection />
     </MarketingShell>
   );
 }

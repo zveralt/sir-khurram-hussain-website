@@ -79,7 +79,16 @@ export function SiteFooter() {
         </p>
 
         <div className="footer-premium__bar">
-          <p>© 2026 Sir Khurram Hussain · Academic Studio</p>
+          <p>
+            © 2026 Sir Khurram Hussain ·{" "}
+            <Link href="/privacy" className="footer-premium__link">
+              Privacy
+            </Link>{" "}
+            ·{" "}
+            <Link href="/terms" className="footer-premium__link">
+              Terms
+            </Link>
+          </p>
           <p>
             Designed &amp; built by{" "}
             <a

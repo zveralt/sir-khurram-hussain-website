@@ -22,7 +22,7 @@ export function MethodSection() {
         <div className="method-section__layout">
           <div className="method-section__intro">
             <div className="method-section__titles">
-              <p className="widget-section-header__eyebrow">Method</p>
+              <p className="widget-section-header__eyebrow">How he teaches</p>
               <h2 className="widget-section-header__title">
                 Four movements.{" "}
                 <span className="widget-section-header__title-gradient">One discipline.</span>
@@ -30,7 +30,7 @@ export function MethodSection() {
             </div>
             <div className="method-section__aside">
               <p className="widget-section-header__lede">
-                Concept, source, structure, and practice — the studio’s reading of Sir Khurram’s public teaching emphasis.
+                Concept, source, structure, and practice. Every topic moves through the same four steps.
               </p>
               <Link href="/philosophy" className="btn btn-ghost">
                 Teaching philosophy <span className="arrow">→</span>

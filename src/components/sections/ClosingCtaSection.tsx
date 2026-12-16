@@ -15,7 +15,7 @@ export function ClosingCtaSection() {
       <div className="shell">
         <div className="closing-cta-premium__band" data-premium-reveal>
           <div className="closing-cta-premium__copy">
-            <p className="closing-cta-premium__eyebrow">Academic Studio</p>
+            <p className="closing-cta-premium__eyebrow">O Level Islamiyat · 2058</p>
             <h2 id="closing-cta-heading" className="closing-cta-premium__title font-display">
               Clarity first.
               <span className="closing-cta-premium__title-line">
@@ -26,14 +26,14 @@ export function ClosingCtaSection() {
           </div>
           <div className="closing-cta-premium__aside">
             <p className="closing-cta-premium__lede">
-              Explore the catalogue, or start with a question.
+              Your first class is free. Come and see how he teaches.
             </p>
             <div className="closing-cta-premium__actions">
-              <Link href="/store" className="closing-cta-premium__btn closing-cta-premium__btn--solid">
-                Explore the catalogue <span aria-hidden>↗</span>
+              <Link href="/#register" className="closing-cta-premium__btn closing-cta-premium__btn--solid">
+                Book free orientation <span aria-hidden>→</span>
               </Link>
-              <Link href="/contact" className="closing-cta-premium__btn closing-cta-premium__btn--line">
-                Make an enquiry
+              <Link href="/fees" className="closing-cta-premium__btn closing-cta-premium__btn--line">
+                Fees &amp; timings
               </Link>
             </div>
           </div>

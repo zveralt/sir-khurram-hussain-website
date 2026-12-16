@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { feeRangeLabel, networksLabel, scheduleLabel } from "@/lib/admissions";
 
 export type FaqItem = {
   id: string;
@@ -17,20 +18,20 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "prices",
     cat: "Courses",
-    q: "Why don’t courses show a price?",
-    a: "Pricing and batches publish when the LMS catalogue is connected. This site does not list fees until they are confirmed for the live catalogue.",
+    q: "How much are the classes?",
+    a: `${feeRangeLabel()}. ${siteConfig.teaching.fees.note} The first class is a free orientation.`,
   },
   {
     id: "skh-vs-studio",
     cat: "Enrolment",
-    q: "Is this the same as SKH Solutions admissions?",
-    a: "No. SKH campuses, timetables, and fees are handled by SKH admissions (contact@skh.com.pk, +92 335 7647647). Academic Studio is the digital discovery layer for Sir Khurram’s online programmes.",
+    q: "Where does Sir Khurram teach?",
+    a: `At all ${networksLabel()} campuses in Karachi, with ${siteConfig.teaching.batchesPerCampus} batches at each campus, and online on ${siteConfig.teaching.online.platform}.`,
   },
   {
     id: "subject",
     cat: "Islamiyat",
-    q: "What does Sir Khurram teach here?",
-    a: "The verified public emphasis is Cambridge O Level Islamiyat (2058) and Islamic Studies resources. This site does not claim that he personally teaches mathematics or sciences.",
+    q: "What does Sir Khurram teach?",
+    a: `Cambridge O Level Islamiyat (${siteConfig.teaching.syllabusCode}). Classes are on ${scheduleLabel()}.`,
   },
   {
     id: "books",
@@ -47,8 +48,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "enquiry",
     cat: "Enrolment",
-    q: "What happens when I send an enquiry?",
-    a: "Your message is sent to the studio inquiry endpoint. You receive confirmation when it is delivered. It does not take payment; campus placement is through SKH admissions.",
+    q: "What happens after I book the orientation class?",
+    a: "Sir Khurram’s team replies on WhatsApp with your batch and timing. The first class is free, and you decide after it.",
   },
   {
     id: "video",
@@ -61,5 +62,41 @@ export const FAQ_ITEMS: FaqItem[] = [
     cat: "Resources",
     q: "Good to know",
     a: siteConfig.goodToKnow,
+  },
+];
+
+const t = siteConfig.teaching;
+
+/** Short, fact-only answers for the homepage, /fees and /contact. */
+export const ADMISSIONS_FAQ: { id: string; q: string; a: string }[] = [
+  {
+    id: "orientation",
+    q: "Is the first class free?",
+    a: "Yes. Every new student can attend a free orientation class before deciding to join.",
+  },
+  {
+    id: "schedule",
+    q: "When are the classes?",
+    a: `${scheduleLabel()}.${t.schedule.times ? ` ${t.schedule.times}.` : " Exact timings depend on your campus."}`,
+  },
+  {
+    id: "fees",
+    q: "How much is the fee?",
+    a: `${feeRangeLabel()}. ${t.fees.note}`,
+  },
+  {
+    id: "where",
+    q: "Where are classes held?",
+    a: `At all ${networksLabel()} campuses in Karachi, with ${t.batchesPerCampus} batches at each campus.`,
+  },
+  {
+    id: "online",
+    q: "Can my child join online?",
+    a: `Yes. Sir Khurram also teaches O Level Islamiyat online on ${t.online.platform}, so students outside Karachi can join.`,
+  },
+  {
+    id: "syllabus",
+    q: "Which syllabus does he teach?",
+    a: `Cambridge O Level Islamiyat (${t.syllabusCode}), both papers, from Qur’anic passages to the pillars of Islam.`,
   },
 ];

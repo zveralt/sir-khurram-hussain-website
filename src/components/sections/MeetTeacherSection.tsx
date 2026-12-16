@@ -7,7 +7,6 @@ import { useSectionInView } from "@/hooks/useSectionInView";
 import { HandDrawnUnderline } from "@/components/widgets";
 import {
   DEFAULT_CLASS_STEPS,
-  TEACHER_BIO,
   teacherNameParts,
   TIMES_OF_YOUTH_QUOTE,
   TIMES_OF_YOUTH_URL,
@@ -36,7 +35,15 @@ export function MeetTeacherSection() {
   const { sectionRef, inView } = useSectionInView();
   const [panel, setPanel] = useState<PanelKey>("about");
   const { leading, emphasis } = teacherNameParts();
-  const stats = hasStats() ? siteConfig.stats!.slice(0, 4).filter((stat) => stat.value && stat.label) : [];
+  const t = siteConfig.teaching;
+  const stats = hasStats()
+    ? siteConfig.stats!.slice(0, 4).filter((stat) => stat.value && stat.label)
+    : [
+        { value: t.yearsTeaching, label: "Years teaching Islamiyat", source: undefined },
+        { value: t.syllabusCode, label: "Cambridge O Level syllabus", source: undefined },
+        { value: `${t.batchesPerCampus}`, label: `Batches at every ${t.networks.map((n) => n.name).join(" & ")} campus`, source: undefined },
+        { value: "Free", label: "Orientation class", source: undefined },
+      ];
   const showGlance = stats.length > 0;
   const whatsApp = hasWhatsApp() ? whatsAppChatUrl() : null;
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -129,21 +136,23 @@ export function MeetTeacherSection() {
               <div className="meet-teacher__panels">
                 <div className="meet-teacher__prose" data-active={panel === "about"} aria-hidden={panel !== "about"} inert={panel !== "about"}>
                   <p>
-                    Sir Khurram Hussain is publicly associated with{" "}
+                    Sir Khurram Hussain has taught Cambridge O Level Islamiyat for more than {t.yearsTeaching.replace("+", "")}{" "}
+                    years. He teaches at every{" "}
                     <a className="meet-teacher__link" href={siteConfig.contact.web} target="_blank" rel="noopener noreferrer">
                       SKH Solutions
-                    </a>
-                    , a Karachi O and A Level coaching network that emphasises Cambridge syllabus coverage, weekly
-                    written practice, and multi-campus access. SKH’s faculty listing places him under Islamiyat, with
-                    long-form classroom experience.
+                    </a>{" "}
+                    and Veritas campus in Karachi, and online on {t.online.platform}.
                   </p>
-                  <p>{TEACHER_BIO[1]}</p>
                   <p>
-                    See the full{" "}
+                    His classes start with the idea, then the sources, then the written answer. Students practise in
+                    writing every week, and many go on to A* and distinction grades.
+                  </p>
+                  <p>
+                    Read{" "}
                     <Link href="/about" className="meet-teacher__link">
-                      about page
-                    </Link>{" "}
-                    for sources.
+                      how he teaches
+                    </Link>
+                    .
                   </p>
                 </div>
 
@@ -195,7 +204,7 @@ export function MeetTeacherSection() {
 
             <div className="meet-teacher__ctas">
               <Link href="/#register" className="btn btn-primary">
-                Register now <span className="arrow">→</span>
+                Book free orientation <span className="arrow">→</span>
               </Link>
               {whatsApp ? (
                 <a href={whatsApp} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">

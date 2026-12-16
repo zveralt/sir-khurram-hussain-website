@@ -66,7 +66,7 @@ export function SiteHeader() {
               href="/#register"
               className="site-header__catalogue btn btn-primary hidden lg:inline-flex"
             >
-              Register <span className="arrow">→</span>
+              Free class <span className="arrow">→</span>
             </Link>
             <button
               type="button"
@@ -121,7 +121,7 @@ export function SiteHeader() {
             </li>
           </ul>
           <Link href="/#register" onClick={() => setOpen(false)} className="btn btn-primary w-full min-h-12 mt-6">
-            Register <span className="arrow">→</span>
+            Book free orientation <span className="arrow">→</span>
           </Link>
         </nav>
       </div>

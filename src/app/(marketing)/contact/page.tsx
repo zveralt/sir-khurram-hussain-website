@@ -17,8 +17,8 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Two doors.{" "}
-            <span className="text-accent-hot">Use the right one.</span>
+            Get in touch.{" "}
+            <span className="text-accent-hot">We reply fast.</span>
           </>
         }
       />
@@ -49,11 +49,10 @@ export default function ContactPage() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow eyebrow-accent">Academic Studio</p>
-            <h2 className="mt-4 font-heading text-h3 font-semibold text-fg">Digital programmes</h2>
+            <p className="eyebrow eyebrow-accent">Sir Khurram’s classes</p>
+            <h2 className="mt-4 font-heading text-h3 font-semibold text-fg">Book a free orientation</h2>
             <p className="mt-4 text-soft leading-relaxed max-w-sm">
-              The form below posts to our inquiry endpoint. In production it requires a webhook;
-              otherwise you will see an honest error, not a fake success.
+              Use the form below for O Level Islamiyat on campus or online. We reply on WhatsApp with your batch.
             </p>
           </div>
         </div>

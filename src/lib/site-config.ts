@@ -95,12 +95,71 @@ export type CambridgeDocument = {
   note: string;
 };
 
+export type TeachingFacts = {
+  subject: string;
+  syllabusCode: string;
+  level: string;
+  /** Display string, e.g. "10+" */
+  yearsTeaching: string;
+  freeOrientation: boolean;
+  schedule: {
+    main: string[];
+    extra: string[];
+    // TODO(client): class times, e.g. "Saturday & Sunday, 10:00 am – 12:00 pm"
+    times: string | null;
+  };
+  fees: {
+    from: number;
+    to: number;
+    currency: string;
+    // TODO(client): confirm the fee is monthly; flips the "/ month" label on.
+    perMonthConfirmed: boolean;
+    // TODO(client): confirm what sets the price (campus, online vs in person).
+    note: string;
+  };
+  networks: { name: string; url: string | null }[];
+  batchesPerCampus: number;
+  batchSize: { min: number; max: number; show: boolean };
+  online: { platform: string; url: string | null };
+  resultsSummary: string;
+  // TODO(client): A* / distinction counts per session (null hides the number).
+  aStarCount: number | null;
+  // TODO(client): schools he has taught at, with permission to show names.
+  schoolsTaught: string[];
+};
+
 export const siteConfig = {
   teacher: {
     name: "Sir Khurram Hussain",
     title: "Cambridge O Level Islamiyat (2058)",
     publicListingNote: "SKH’s public faculty listing places him under Islamiyat.",
   },
+  /** Admissions facts supplied by the client (Dec 2026). Null or empty fields hide their UI. */
+  teaching: {
+    subject: "O Level Islamiyat",
+    syllabusCode: "2058",
+    level: "Cambridge O Level",
+    yearsTeaching: "10+",
+    freeOrientation: true,
+    schedule: { main: ["Saturday", "Sunday"], extra: ["Friday"], times: null },
+    fees: {
+      from: 10000,
+      to: 15000,
+      currency: "Rs",
+      perMonthConfirmed: false,
+      note: "The exact fee depends on the campus and how you join.",
+    },
+    networks: [
+      { name: "SKH Solutions", url: "https://www.skh.com.pk/" },
+      { name: "Veritas", url: null },
+    ],
+    batchesPerCampus: 2,
+    batchSize: { min: 200, max: 300, show: false },
+    online: { platform: "Aark Academy", url: "https://aark-academy.learn360lms.com/" },
+    resultsSummary: "A long record of A* and distinction students in O Level Islamiyat.",
+    aStarCount: null,
+    schoolsTaught: [],
+  } satisfies TeachingFacts as TeachingFacts,
   brand: {
     siteName: "Sir Khurram Hussain",
     tagline: "Academic Studio",
@@ -202,7 +261,7 @@ export const siteConfig = {
     portalPath: "/portal/login",
   },
   goodToKnow:
-    "Companion books listed on this site follow SKH’s public index; they are not Cambridge reprints or official mark schemes. Campus admissions, fees, and timetables are arranged through SKH Solutions separately from this digital studio.",
+    "Companion books listed on this site follow SKH’s public index; they are not Cambridge reprints or official mark schemes. Fees shown are a guide and are confirmed with you when you join.",
 } as const;
 
 /** Renders a block only when the underlying fact exists (no placeholders). */

@@ -7,6 +7,11 @@ const MAX_BODY = 12_000;
 type EnquiryBody = {
   name?: string;
   email?: string;
+  phone?: string;
+  role?: string;
+  mode?: string;
+  network?: string;
+  day?: string;
   course?: string;
   message?: string;
   source?: string;
@@ -37,13 +42,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  if (!isNonEmpty(json.name) || !isNonEmpty(json.email)) {
-    return NextResponse.json({ error: "Name and email are required." }, { status: 400 });
+  if (!isNonEmpty(json.name) || (!isNonEmpty(json.email) && !isNonEmpty(json.phone))) {
+    return NextResponse.json({ error: "Name and a WhatsApp number or email are required." }, { status: 400 });
   }
 
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(json.email.trim());
-  if (!emailOk) {
+  if (isNonEmpty(json.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(json.email.trim())) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
+  }
+
+  if (isNonEmpty(json.phone) && json.phone.replace(/\D/g, "").length < 10) {
+    return NextResponse.json({ error: "Please include the full WhatsApp number with country code." }, { status: 400 });
   }
 
   const webhook = process.env.ENQUIRY_WEBHOOK_URL;

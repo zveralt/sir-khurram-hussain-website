@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 export const metadata: Metadata = {
   title: "Questions",
   description:
-    "Course access, resources, Cambridge Islamiyat, digital learning, and enrolment — answered without a fake chatbot.",
+    "Answers about Sir Khurram Hussain’s O Level Islamiyat classes: fees, timings, campuses, online classes, and the free orientation class.",
 };
 
 export default function FaqPage() {
@@ -16,11 +16,11 @@ export default function FaqPage() {
         eyebrow="Knowledge"
         title={
           <>
-            Clear answers.{" "}
-            <span className="text-accent-hot">No invented access.</span>
+            Questions,{" "}
+            <span className="text-accent-hot">answered.</span>
           </>
         }
-        lede="Search the studio’s published answers. This is not an AI assistant."
+        lede="Classes, fees, timings, and joining online."
       />
       <KnowledgeFaq compact />
     </MarketingShell>

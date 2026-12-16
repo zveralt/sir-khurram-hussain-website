@@ -63,11 +63,11 @@ export function StudyHubSection() {
       <SectionScene />
       <div className="shell study-hub__shell">
         <SectionHeader
-          eyebrow="Study hub"
-          title="Companions, lessons,"
-          titleLine2="and papers."
+          eyebrow="Browse by topic"
+          title="Pick a topic,"
+          titleLine2="find the book."
           emphasis="gradient"
-          lede="SKH’s companion index, recorded lessons when published, and past papers when catalogued — nothing invented."
+          lede="Filter by topic, then open any title on SKH’s books-and-notes page."
         />
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Study hub">
