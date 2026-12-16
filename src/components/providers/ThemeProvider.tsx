@@ -14,7 +14,7 @@ export function ThemeProvider({ children }: Props) {
       defaultTheme="system"
       enableSystem
       storageKey="theme"
-      disableTransitionOnChange={false}
+      disableTransitionOnChange
     >
       {children}
     </NextThemesProvider>
