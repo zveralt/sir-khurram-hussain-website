@@ -1,19 +1,24 @@
-import type { Metadata } from "next";
 import { MarketingShell } from "@/components/layout/MarketingShell";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageBody } from "@/components/page/PageBody";
+import { PageHero } from "@/components/page/PageHero";
+import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy",
   description: "How Sir Khurram Hussain’s website handles the details you send through its forms.",
-};
+  path: "/privacy",
+});
 
 // TODO(client): review this page before launch.
 export default function PrivacyPage() {
   return (
     <MarketingShell>
-      <PageHeader eyebrow="Privacy" title="Privacy policy" lede="Short and plain. Last updated December 2026." />
-      <section className="shell pb-24 legal-copy">
+      <PageHero eyebrow="Privacy" title="Your details." accent="Kept private." lede="Last updated December 2026." />
+      <PageBody strip={false}>
+      <section>
+        <div className="shell">
+        <div className="legal-copy">
         <h2>What we collect</h2>
         <p>
           When you book an orientation class or send a question, we receive the details you type: name, WhatsApp
@@ -42,7 +47,10 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
+        </div>
+        </div>
       </section>
+      </PageBody>
     </MarketingShell>
   );
 }

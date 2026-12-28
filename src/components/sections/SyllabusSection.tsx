@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SyllabusRadialEmbed } from "@/components/syllabus/SyllabusRadialEmbed";
+import { TopicMap } from "@/components/page/TopicMap";
 import { SectionScene } from "@/components/ui/SectionScene";
 import { useSectionInView } from "@/hooks/useSectionInView";
 import { GlassCard, SectionHeader, SegmentedControl } from "@/components/widgets";
 import { subtopicChipsForNode } from "@/data/syllabus-2058";
-import { LIBRARY_TITLES } from "@/lib/library";
 import {
   SYLLABUS_CATEGORY_FILTERS,
   categoryForNode,
@@ -15,7 +14,6 @@ import {
   type SyllabusCategoryKey,
 } from "@/lib/syllabus-categories";
 import { SYLLABUS_NODES, type SyllabusNode } from "@/lib/syllabus";
-import { siteConfig } from "@/lib/site-config";
 
 export function SyllabusSection() {
   const { sectionRef, inView } = useSectionInView();
@@ -40,7 +38,7 @@ export function SyllabusSection() {
           title="Nine fields."
           titleLine2="One subject."
           emphasis="gradient"
-          lede="SKH’s published Islamiyat companions mapped to Cambridge 2058 teaching areas — orientation, not a specification reprint."
+          lede="Everything Cambridge 2058 asks for, split across two papers, with a companion book for each topic."
         />
 
         <div className="syllabus-section__toolbar mt-10">
@@ -61,9 +59,7 @@ export function SyllabusSection() {
         </div>
 
         {mapView ? (
-          <GlassCard className="syllabus-section__map-slot" padding="md">
-            <SyllabusRadialEmbed />
-          </GlassCard>
+          <TopicMap />
         ) : (
           <ul className="syllabus-section__cards">
             {nodes.map((node) => (
@@ -74,18 +70,6 @@ export function SyllabusSection() {
           </ul>
         )}
 
-        {siteConfig.cambridgeDocuments.length ? (
-          <div className="syllabus-docs">
-            {siteConfig.cambridgeDocuments.map((doc) => (
-              <GlassCard key={doc.url} padding="md" className="flex flex-col gap-2">
-                <a href={doc.url} target="_blank" rel="noopener noreferrer" className="font-medium text-fg link-u">
-                  {doc.title} ↗
-                </a>
-                <p className="text-sm text-muted">{doc.note}</p>
-              </GlassCard>
-            ))}
-          </div>
-        ) : null}
       </div>
     </section>
   );
@@ -116,12 +100,10 @@ function SyllabusTopicCard({ node }: { node: SyllabusNode }) {
 }
 
 function ChipLink({ chip, category, companion }: { chip: string; category: string; companion: string }) {
-  const book = LIBRARY_TITLES.find((t) => t.title === companion);
-  const href = book ? `/#library` : "/resources";
 
   return (
     <span className="syllabus-chip-wrap relative inline-flex max-w-full">
-      <Link href={href} className="syllabus-chip-btn" title={`Open ${companion} in library`}>
+      <Link href="/library#books" className="syllabus-chip-btn" title={`Open ${companion} in library`}>
         {chip}
       </Link>
       <span className="syllabus-chip-tooltip" role="tooltip">

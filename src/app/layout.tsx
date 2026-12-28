@@ -65,7 +65,6 @@ export const metadata: Metadata = {
     description: defaultDescription,
   },
   icons: { icon: [{ url: "/favicon.ico" }] },
-  alternates: { canonical: siteUrl },
   robots: { index: true, follow: true },
 };
 

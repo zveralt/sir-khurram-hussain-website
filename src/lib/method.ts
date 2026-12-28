@@ -1,10 +1,10 @@
-/** Teaching method steps — same copy as the former approach section (no new claims). */
+/** Teaching method steps. */
 export const METHOD_STEPS = [
   {
     id: "concept",
     n: "01",
     title: "Concept first",
-    body: "Students meet the idea — revelation, community, belief, practice — before they meet examination wording.",
+    body: "Students meet the idea first: revelation, community, belief, practice. Examination wording comes after.",
     illustration: "idea-link" as const,
   },
   {

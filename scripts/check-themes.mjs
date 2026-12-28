@@ -11,21 +11,17 @@ import { chromium } from "playwright";
 const DEFAULT_ROUTES = [
   "/",
   "/courses/o-level-islamiyat-2058",
-  "/fees",
+  "/how-he-teaches",
   "/results",
-  "/past-papers",
+  "/fees",
+  "/online-classes",
   "/library",
-  "/privacy",
+  "/past-papers",
   "/about",
-  "/philosophy",
-  "/syllabus-map",
   "/faq",
-  "/expertise",
-  "/contact",
-  "/portal",
-  "/portal?demo=student",
-  "/portal?demo=parent",
-  "/portal?demo=teacher",
+  "/book",
+  "/privacy",
+  "/terms",
 ];
 // ROUTES="/,/fees" limits a run to a few pages.
 const ROUTES = process.env.ROUTES ? process.env.ROUTES.split(",") : DEFAULT_ROUTES;
@@ -352,7 +348,7 @@ async function main() {
     await waitForHttp(base);
   }
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
   const rows = [];
   try {
     for (const theme of THEMES) {

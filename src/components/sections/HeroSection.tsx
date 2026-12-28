@@ -6,23 +6,26 @@ import { portraits } from "@/lib/media";
 export function HeroSection() {
   return (
     <section id="top" className="section-anchor hero-campaign hero-scope">
+      {/* Lazy plus display:none on the other theme's plate means only one of the two downloads. */}
       <div className="hero-campaign__plates" aria-hidden>
         <Image
           src={portraits.heroBackground}
           alt=""
           fill
-          priority
-          unoptimized
-          sizes="100vw"
+          loading="lazy"
+          fetchPriority="high"
+          quality={90}
+          sizes="(max-width: 767px) 150vw, 100vw"
           className="hero-campaign__plate hero-campaign__plate--dark"
         />
         <Image
-          src={`${portraits.heroBackgroundLight}?v=${portraits.heroBackgroundLightCacheKey}`}
+          src={portraits.heroBackgroundLight}
           alt=""
           fill
-          priority
-          unoptimized
-          sizes="100vw"
+          loading="lazy"
+          fetchPriority="high"
+          quality={90}
+          sizes="(max-width: 767px) 150vw, 100vw"
           className="hero-campaign__plate hero-campaign__plate--light"
         />
       </div>

@@ -1,19 +1,16 @@
 import { LIBRARY_TITLES } from "@/lib/library";
 
-export type CampusMapPin = {
-  /** Horizontal position on the abstract map, 0–100 */
-  xPercent: number;
-  /** Vertical position on the abstract map, 0–100 */
-  yPercent: number;
-};
-
 export type Campus = {
   id: string;
   name: string;
   area: string;
-  address: string;
-  days: string[] | null;
-  map?: CampusMapPin | null;
+  network: string;
+  /** Class time once confirmed, e.g. "10:00 am to 12:00 pm". Null shows "Confirmed when you book". */
+  time: string | null;
+  /** Campus phone as published by SKH. */
+  phone: { display: string; tel: string } | null;
+  /** E.164 number, only once confirmed as WhatsApp. */
+  whatsapp: string | null;
 };
 
 export type ClassStep = {
@@ -85,8 +82,8 @@ export type CourseOffering = {
 
 export type HeadlineStatSlot = {
   value: number;
+  suffix?: string;
   label: string;
-  source?: string;
 };
 
 export type CambridgeDocument = {
@@ -126,6 +123,8 @@ export type TeachingFacts = {
   aStarCount: number | null;
   // TODO(client): schools he has taught at, with permission to show names.
   schoolsTaught: string[];
+  /** Listed on SKH's public site. TODO(client): set show to true once Sir Khurram confirms them. */
+  honours: { show: boolean; distinctionYears: number[]; award: string };
 };
 
 export const siteConfig = {
@@ -159,6 +158,11 @@ export const siteConfig = {
     resultsSummary: "A long record of A* and distinction students in O Level Islamiyat.",
     aStarCount: null,
     schoolsTaught: [],
+    honours: {
+      show: false,
+      distinctionYears: [2012, 2016, 2018, 2019, 2020, 2021],
+      award: "Shortlisted, Cambridge Dedicated Teacher Awards 2024",
+    },
   } satisfies TeachingFacts as TeachingFacts,
   brand: {
     siteName: "Sir Khurram Hussain",
@@ -175,8 +179,16 @@ export const siteConfig = {
   campuses: {
     city: "Karachi",
     count: 5,
-    // TODO(client): Populate `locations` with id, name, area, address, days, and optional map pin percentages.
-    locations: [] as Campus[],
+    // Areas and phones from SKH's own public campus listing. TODO(client): class times and WhatsApp per campus.
+    locations: [
+      { id: "jauhar", name: "SKH Jauhar", area: "Gulistan-e-Jauhar", network: "SKH Solutions", time: null, phone: { display: "0335 764 7647", tel: "+923357647647" }, whatsapp: null },
+      { id: "gulshan", name: "SKH Gulshan", area: "Block 2, Gulshan-e-Iqbal", network: "SKH Solutions", time: null, phone: { display: "0336 764 7647", tel: "+923367647647" }, whatsapp: null },
+      { id: "north-nazimabad", name: "SKH North Nazimabad", area: "North Nazimabad", network: "SKH Solutions", time: null, phone: { display: "0334 764 7647", tel: "+923347647647" }, whatsapp: null },
+      { id: "bahadurabad", name: "SKH Bahadurabad", area: "Bahadurabad", network: "SKH Solutions", time: null, phone: { display: "0334 764 7648", tel: "+923347647648" }, whatsapp: null },
+      { id: "defence", name: "SKH Defence", area: "DHA", network: "SKH Solutions", time: null, phone: { display: "0335 764 7648", tel: "+923357647648" }, whatsapp: null },
+      // TODO(client): replace with one row per Veritas campus.
+      { id: "veritas", name: "Veritas", area: "All Veritas campuses", network: "Veritas", time: null, phone: null, whatsapp: null },
+    ] as Campus[],
     // TODO(client): Set `liveClasses` to true when verified live online classes run (shows “Live online” row).
     liveClasses: null as boolean | null,
   },
@@ -210,35 +222,26 @@ export const siteConfig = {
   // Courses on the homepage — extend `coverageFields` / chips when LMS publishes detail.
   courses: [] as CourseOffering[],
   headlineStats: {
-    // TODO(client): Years teaching (publicly verifiable figure).
-    yearsTeaching: null as HeadlineStatSlot | null,
-    campuses: {
-      value: 5,
-      label: "Karachi campuses",
-      source: "SKH public listing",
-    } satisfies HeadlineStatSlot,
-    companions: {
-      value: LIBRARY_TITLES.length,
-      label: "Published companions",
-      source: "SKH books & notes index",
-    } satisfies HeadlineStatSlot,
-    syllabusFields: {
-      value: 9,
-      label: "Syllabus fields",
-      source: "Islamiyat 2058 orientation map",
-    } satisfies HeadlineStatSlot,
+    yearsTeaching: { value: 10, suffix: "+", label: "Years teaching Islamiyat" } as HeadlineStatSlot | null,
+    campuses: { value: 5, label: "SKH campuses in Karachi" } as HeadlineStatSlot | null,
+    syllabusFields: { value: 9, label: "Topics across two papers" } as HeadlineStatSlot | null,
   },
   // Verified Cambridge URLs (HTTP 200 checked at build time in repo notes).
   cambridgeDocuments: [
     {
-      title: "Cambridge O Level Islamiyat (2058) — programme page",
+      title: "Cambridge O Level Islamiyat (2058)",
       url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-islamiyat-2058/",
-      note: "Cambridge International official overview.",
+      note: "The official course page, with the syllabus for each exam year.",
     },
     {
-      title: "Syllabus for examination in 2026 and 2027 (PDF)",
+      title: "Syllabus for 2026 and 2027 (PDF)",
       url: "https://www.cambridgeinternational.org/Images/697279-2026-2027-syllabus.pdf",
-      note: "Cambridge University Press & Assessment document — not an SKH reprint.",
+      note: "Every topic, set passage and Hadith you can be examined on.",
+    },
+    {
+      title: "Syllabus for 2028 (PDF)",
+      url: "https://www.cambridgeinternational.org/Images/744846-2028-syllabus.pdf",
+      note: "For students who sit the exam in 2028.",
     },
   ] as CambridgeDocument[],
   /** Set true after client approves scroll statement copy in docs/copy-proposals.md */
@@ -261,7 +264,7 @@ export const siteConfig = {
     portalPath: "/portal/login",
   },
   goodToKnow:
-    "Companion books listed on this site follow SKH’s public index; they are not Cambridge reprints or official mark schemes. Fees shown are a guide and are confirmed with you when you join.",
+    "Fees shown are a guide and are confirmed with you when you join. Companion books are published by SKH and are separate from Cambridge’s own documents.",
 } as const;
 
 /** Renders a block only when the underlying fact exists (no placeholders). */

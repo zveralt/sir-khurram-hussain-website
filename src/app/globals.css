@@ -9,6 +9,7 @@
 @import "../styles/home-rhythm.css";
 @import "../styles/admissions.css";
 @import "../styles/light-theme.css";
+@import "../styles/pages.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -875,15 +876,18 @@
       filter var(--hero-theme-duration) var(--hero-theme-ease);
   }
   .hero-campaign__plate--dark {
+    display: none;
     opacity: 0;
   }
   .dark .hero-campaign__plate--dark {
+    display: block;
     opacity: 1;
   }
   .hero-campaign__plate--light {
     opacity: 1;
   }
   .dark .hero-campaign__plate--light {
+    display: none;
     opacity: 0;
   }
   .hero-campaign__backdrop {
@@ -2016,7 +2020,7 @@
     --dot-label-upcoming: rgba(255, 255, 255, 0.65);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    overflow: clip;
     color: var(--fg);
     background: var(--section-bg, var(--bg));
   }
@@ -5331,7 +5335,7 @@
     --quote-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 248, 255, 0.88) 100%);
     --quote-border: rgba(18, 101, 255, 0.14);
     --quote-shadow: 0 22px 56px -24px rgba(18, 101, 255, 0.22);
-    --quote-highlight: #a67c1a;
+    --quote-highlight: #8f6a12;
     --dot-fill-inactive: #ffffff;
     --dot-fill-active: #2563eb;
     --dot-border-active: #8fb8ff;

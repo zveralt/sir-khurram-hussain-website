@@ -1,62 +1,96 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { Timer } from "lucide-react";
 import { MarketingShell } from "@/components/layout/MarketingShell";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { ExamTimer } from "@/components/admissions/ExamTimer";
-import { siteConfig } from "@/lib/site-config";
+import { GhostLink } from "@/components/page/BookButton";
+import { PageBody } from "@/components/page/PageBody";
+import { PageHero } from "@/components/page/PageHero";
+import { PracticeTimer } from "@/components/page/PracticeTimer";
+import { Section } from "@/components/page/Section";
+import { CambridgeDocs } from "@/components/page/blocks";
+import { ANSWER_STAGES } from "@/lib/answerStudio";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Islamiyat 2058 exam practice",
   description:
-    "Practise O Level Islamiyat (2058) under exam timing: official Cambridge documents, a free exam timer, and the companion books by topic.",
-};
+    "Practise O Level Islamiyat (2058) under exam timing: a free exam timer, how each paper is laid out, and official Cambridge documents.",
+  path: "/past-papers",
+});
 
 export default function PastPapersPage() {
   return (
     <MarketingShell>
-      <PageHeader
+      <PageHero
         eyebrow="Exam practice"
-        title={
-          <>
-            Practise like <span className="text-accent-hot">it’s exam day.</span>
-          </>
-        }
-        lede="Time yourself on a real paper, then check your answer against the mark scheme."
+        title="Practise like"
+        accent="it’s exam day."
+        lede="Ninety minutes, one paper, no notes. Set the clock, write, then check your answer against the mark scheme."
+        actions={<GhostLink href="#timer">Open the timer</GhostLink>}
+        emblem={{ icon: Timer, points: 18 }}
       />
-      <section className="shell pb-20 lg:pb-28">
-        <div className="papers-page__grid">
-          <div className="papers-page__card">
-            <p className="widget-section-header__eyebrow">Exam timer</p>
-            <h2 className="papers-page__title font-display">Set the clock, then write.</h2>
-            <ExamTimer />
+      <PageBody stripSecondary={{ href: "/library", label: "Study library" }}>
+        <Section id="timer" eyebrow="Exam timer" title="Ninety minutes." accent="Make them count.">
+          <PracticeTimer />
+        </Section>
+        <Section
+          id="papers"
+          alt
+          eyebrow="The papers"
+          title="Know the paper"
+          accent="before you sit it."
+          lede="Both papers are compulsory, and each carries half the marks."
+        >
+          <div className="pg-papers">
+            {[
+              { n: "1", body: "Passages from the Qur’an, its history, the life of the Prophet (PBUH), and the first Muslim community." },
+              { n: "2", body: "Hadith and its history, the Rightly Guided Caliphs, the Articles of Faith and the Pillars of Islam." },
+            ].map((p) => (
+              <article key={p.n} className="widget-glass-card pg-paper" data-reveal>
+                <div className="pg-paper__head" style={{ borderBottom: 0 }}>
+                  <span aria-hidden>{p.n}</span>
+                  <h3>Paper {p.n}</h3>
+                  <p>{p.body}</p>
+                  <div className="pg-paper__meta">
+                    <div>
+                      <strong>1h 30m</strong>
+                      <span>to write</span>
+                    </div>
+                    <div>
+                      <strong>50</strong>
+                      <span>marks</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="papers-page__card">
-            <p className="widget-section-header__eyebrow">Official Cambridge documents</p>
-            <h2 className="papers-page__title font-display">Syllabus &amp; papers</h2>
-            <ul className="papers-page__docs">
-              {siteConfig.cambridgeDocuments.map((d) => (
-                <li key={d.url}>
-                  <a href={d.url} target="_blank" rel="noopener noreferrer">
-                    <span>
-                      <strong>{d.title}</strong>
-                      <small>{d.note}</small>
-                    </span>
-                    <ExternalLink aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="papers-page__note">
-              Past papers and mark schemes are published by Cambridge International. Sir Khurram’s classes build in
-              regular written practice under time.
-            </p>
-            <Link href="/library" className="btn btn-ghost mt-6">
-              Companion books by topic <span className="arrow">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+        </Section>
+        <Section
+          id="answer"
+          eyebrow="Building an answer"
+          title="Five moves,"
+          accent="every question."
+          aside={<GhostLink href="/how-he-teaches#answer-studio">See one built</GhostLink>}
+        >
+          <ol className="pg-guide">
+            {ANSWER_STAGES.map((s) => (
+              <li key={s.id} data-reveal>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+        <Section
+          id="documents"
+          alt
+          eyebrow="From Cambridge"
+          title="Go to"
+          accent="the source."
+          lede="The official syllabus tells you exactly what can be asked."
+        >
+          <CambridgeDocs />
+        </Section>
+      </PageBody>
     </MarketingShell>
   );
 }

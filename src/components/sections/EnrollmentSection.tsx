@@ -13,19 +13,29 @@ import { buildWaLink } from "@/lib/admissions";
 
 const t = siteConfig.teaching;
 
-type Props = { sectionId?: string; inquirySource?: string };
+type Props = {
+  sectionId?: string;
+  inquirySource?: string;
+  /** On /book the heading is the page title. */
+  asPage?: boolean;
+};
 
 export function EnrollmentSection({
   sectionId = "register",
   inquirySource = "home-enrollment-section",
+  asPage = false,
 }: Props) {
+  const Heading = asPage ? "h1" : "h2";
   const { sectionRef, inView } = useSectionInView();
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [message, setMessage] = useState<string | null>(null);
-  const [showFallback, setShowFallback] = useState(false);
+  /** The typed details, kept for the email link when delivery fails. */
+  const [undelivered, setUndelivered] = useState<string | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [course, setCourse] = useState("");
   const [role, setRole] = useState<"student" | "parent">("student");
   const [mode, setMode] = useState<"campus" | "online">("campus");
+  const [campus, setCampus] = useState("");
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -74,15 +84,37 @@ export function EnrollmentSection({
     return () => window.removeEventListener("enquiry-course-selected", onCourse);
   }, []);
 
+  // /book?campus=gulshan and /book?join=online arrive from the timetable and the online page.
+  useEffect(() => {
+    const applyQuery = () => {
+      const q = new URLSearchParams(window.location.search);
+      const c = q.get("campus");
+      if (c && siteConfig.campuses.locations.some((l) => l.id === c)) setCampus(c);
+      if (q.get("join") === "online") setMode("online");
+    };
+    applyQuery();
+  }, []);
+
+  // The form collapses on success, so bring the result back into view.
+  useEffect(() => {
+    if (status === "success" || status === "error") {
+      const id = setTimeout(() => {
+        resultRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+      }, 60);
+      return () => clearTimeout(id);
+    }
+  }, [status]);
+
   async function handleEnrollmentSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     setMessage(null);
-    setShowFallback(false);
+    setUndelivered(null);
     const form = e.currentTarget;
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? "").trim();
-    const where = mode === "online" ? `Online (${t.online.platform})` : `On campus · ${get("network") || "any campus"}`;
+    const campusName = siteConfig.campuses.locations.find((l) => l.id === campus)?.name ?? "";
+    const where = mode === "online" ? `Online (${t.online.platform})` : `On campus, ${campusName || "any campus"}`;
     const summary = [
       `Name: ${get("name")} (${role})`,
       `WhatsApp: ${get("phone")}`,
@@ -109,7 +141,7 @@ export function EnrollmentSection({
       phone: get("phone"),
       role,
       mode,
-      network: get("network"),
+      network: mode === "campus" ? campusName : "",
       day: get("day"),
       course: course || "orientation-islamiyat-2058",
       message: summary,
@@ -124,9 +156,8 @@ export function EnrollmentSection({
       const json = (await res.json()) as { ok?: boolean; error?: string; message?: string };
       if (!res.ok) {
         setStatus("error");
-        if (res.status === 503) {
-          setShowFallback(true);
-          setMessage(null);
+        if (res.status >= 500) {
+          setUndelivered(summary);
         } else {
           setMessage(json.error ?? "Something went wrong.");
         }
@@ -137,7 +168,7 @@ export function EnrollmentSection({
       form.reset();
     } catch {
       setStatus("error");
-      setMessage(`Network error. Try again or email ${siteConfig.contact.email}.`);
+      setUndelivered(summary);
     }
   }
 
@@ -147,22 +178,19 @@ export function EnrollmentSection({
     <section
       ref={sectionRef}
       id={sectionId}
-      className={`section-anchor section-premium enquire-premium section-premium--deeper${
+      className={`section-anchor section-premium enquire-premium section-premium--deeper${asPage ? " pg-book-page" : ""}${
         inView ? " section-premium--inview" : ""
       }`}
     >
-      <span id="enroll" className="sr-only" tabIndex={-1}>
-        Legacy anchor
-      </span>
       <SectionScene />
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
           <div className="enquire-premium__copy" data-premium-reveal>
             <p className="section-premium__eyebrow eyebrow">Free orientation class</p>
-            <h2 className="section-premium__title enquire-premium__title font-display font-semibold">
+            <Heading className="section-premium__title enquire-premium__title font-display font-semibold">
               <span className="section-premium__title-line">Your first class</span>{" "}
               <span className="section-premium__title-accent">is on us.</span>
-            </h2>
+            </Heading>
             <p className="enquire-premium__lede">
               Send your details and Sir Khurram’s team will reply on WhatsApp with your batch and how to join.
             </p>
@@ -190,7 +218,7 @@ export function EnrollmentSection({
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
               {status === "success" ? (
-                <div className="enquire-premium__success" role="status">
+                <div ref={resultRef} className="enquire-premium__success" role="status">
                   <span className="enquire-premium__success-icon" aria-hidden>
                     <CheckCircle2 className="h-6 w-6" />
                   </span>
@@ -237,7 +265,7 @@ export function EnrollmentSection({
                         type="tel"
                         name="phone"
                         autoComplete="tel"
-                        pattern="[+0-9 ()-]{10,18}"
+                        pattern="[+0-9 \(\)\-]{10,18}"
                         title="Include your country code, e.g. +92 300 1234567"
                       />
                     </div>
@@ -260,7 +288,7 @@ export function EnrollmentSection({
                           className={`orientation-toggle__opt${mode === m ? " is-active" : ""}`}
                           onClick={() => setMode(m)}
                         >
-                          {m === "campus" ? "On campus" : `Online · ${t.online.platform}`}
+                          {m === "campus" ? "On campus" : "Online"}
                         </button>
                       ))}
                     </div>
@@ -272,11 +300,17 @@ export function EnrollmentSection({
                           Campus
                         </label>
                         <div className="enquire-premium__select-wrap">
-                          <select id="enroll-network" name="network" className="enquire-premium__input" defaultValue="">
+                          <select
+                            id="enroll-network"
+                            name="network"
+                            className="enquire-premium__input"
+                            value={campus}
+                            onChange={(e) => setCampus(e.target.value)}
+                          >
                             <option value="">Any campus</option>
-                            {t.networks.map((n) => (
-                              <option key={n.name} value={n.name}>
-                                {n.name}
+                            {siteConfig.campuses.locations.map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.name}
                               </option>
                             ))}
                           </select>
@@ -314,15 +348,16 @@ export function EnrollmentSection({
                       placeholder="Exam session, weak topics, target grade"
                     />
                   </div>
-                  {status === "error" && showFallback ? (
-                    <div className="mb-4">
-                      <DeliveryFallback />
+                  {status === "error" ? (
+                    <div ref={resultRef} className="mb-4">
+                      {undelivered ? (
+                        <DeliveryFallback details={undelivered} />
+                      ) : (
+                        <p className="text-sm text-fg" role="alert">
+                          {message}
+                        </p>
+                      )}
                     </div>
-                  ) : null}
-                  {status === "error" && message ? (
-                    <p className="mb-4 text-sm text-fg" role="alert">
-                      {message}
-                    </p>
                   ) : null}
                   <button type="submit" className="btn btn-primary enquire-premium__submit" disabled={status === "loading"}>
                     {status === "loading" ? (
@@ -332,7 +367,7 @@ export function EnrollmentSection({
                       </>
                     ) : (
                       <>
-                        Book free orientation <span className="arrow">→</span>
+                        Book my free class <span className="arrow">→</span>
                       </>
                     )}
                   </button>

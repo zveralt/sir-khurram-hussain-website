@@ -1,33 +1,55 @@
-import type { Metadata } from "next";
+import { CalendarDays } from "lucide-react";
 import { MarketingShell } from "@/components/layout/MarketingShell";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { FeesSection } from "@/components/admissions/FeesSection";
-import { WhereHeTeaches } from "@/components/admissions/WhereHeTeaches";
-import { HomeFaq } from "@/components/admissions/HomeFaq";
-import { EnrollmentSection } from "@/components/sections/EnrollmentSection";
-import { feeRangeLabel, scheduleLabel } from "@/lib/admissions";
+import { BookButton } from "@/components/page/BookButton";
+import { PageBody } from "@/components/page/PageBody";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { FaqSection, FeeCard, Timetable } from "@/components/page/blocks";
+import { feeRangeLabel, networksLabel, scheduleLabel } from "@/lib/admissions";
+import { FEES_FAQ } from "@/lib/faq";
+import { COURSE_HREF } from "@/lib/navigation";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Fees & timings",
-  description: `O Level Islamiyat fees with Sir Khurram Hussain: ${feeRangeLabel()}, first class free. ${scheduleLabel()}.`,
-};
+export const metadata = pageMeta({
+  title: "Timings and fees",
+  description: `O Level Islamiyat with Sir Khurram Hussain: ${feeRangeLabel()}, first class free. ${scheduleLabel()}, at ${networksLabel()} campuses in Karachi and online.`,
+  path: "/fees",
+});
 
 export default function FeesPage() {
   return (
     <MarketingShell>
-      <PageHeader
-        eyebrow="Fees & timings"
-        title={
-          <>
-            Clear fees. <span className="text-accent-hot">Weekend classes.</span>
-          </>
-        }
+      <PageHero
+        eyebrow="Timings & fees"
+        title="Weekend classes."
+        accent="Clear fees."
         lede={`${scheduleLabel()}. Your first class is a free orientation.`}
+        actions={<BookButton />}
+        facts={["Saturday", "Sunday", "Friday extras"]}
+        emblem={{ icon: CalendarDays, points: 7, lit: [4, 5, 6] }}
       />
-      <FeesSection showLink={false} />
-      <WhereHeTeaches />
-      <HomeFaq showAllLink />
-      <EnrollmentSection sectionId="register" inquirySource="fees-page" />
+      <PageBody stripSecondary={{ href: COURSE_HREF, label: "See the course" }}>
+        <Section
+          id="timings"
+          eyebrow="Timings"
+          title="Find your campus,"
+          accent="or join online."
+          lede="Two batches run at every campus. Tell us which one suits you and we’ll send the exact time."
+        >
+          <Timetable />
+        </Section>
+        <Section
+          id="fee"
+          alt
+          eyebrow="Fees"
+          title="Simple fees."
+          accent="Free first class."
+          lede="Come to the orientation class first. Decide after it."
+        >
+          <FeeCard />
+        </Section>
+        <FaqSection items={FEES_FAQ} title="Before" accent="you join." />
+      </PageBody>
     </MarketingShell>
   );
 }

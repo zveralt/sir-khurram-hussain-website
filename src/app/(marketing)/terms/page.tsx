@@ -1,19 +1,24 @@
-import type { Metadata } from "next";
 import { MarketingShell } from "@/components/layout/MarketingShell";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageBody } from "@/components/page/PageBody";
+import { PageHero } from "@/components/page/PageHero";
+import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms",
   description: "Terms for using Sir Khurram Hussain’s website.",
-};
+  path: "/terms",
+});
 
 // TODO(client): review this page before launch.
 export default function TermsPage() {
   return (
     <MarketingShell>
-      <PageHeader eyebrow="Terms" title="Terms of use" lede="Last updated December 2026." />
-      <section className="shell pb-24 legal-copy">
+      <PageHero eyebrow="Terms" title="Terms of use." accent="Kept short." lede="Last updated December 2026." />
+      <PageBody strip={false}>
+      <section>
+        <div className="shell">
+        <div className="legal-copy">
         <h2>About this site</h2>
         <p>
           This website introduces Sir Khurram Hussain’s O Level Islamiyat classes. Booking an orientation class
@@ -34,7 +39,10 @@ export default function TermsPage() {
           </a>
           .
         </p>
+        </div>
+        </div>
       </section>
+      </PageBody>
     </MarketingShell>
   );
 }

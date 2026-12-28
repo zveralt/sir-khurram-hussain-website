@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { FooterBackToTop } from "@/components/layout/FooterBackToTop";
 import { FooterNewsletterForm } from "@/components/layout/FooterNewsletterForm";
-import { footerLearn, footerStudio } from "@/lib/navigation";
+import { footerClasses, footerLearn } from "@/lib/navigation";
 import { aarkLmsPublicUrl, skhContact } from "@/lib/site";
 import { siteConfig } from "@/lib/site-config";
 
 const columns = [
-  { title: "Navigate", links: footerStudio },
+  { title: "Classes", links: footerClasses },
   { title: "Learn", links: footerLearn },
 ];
 
@@ -31,7 +31,7 @@ export function SiteFooter() {
                   </li>
                 ))}
               </ul>
-              {c.title === "Navigate" && newsletterEnabled ? <FooterNewsletterForm /> : null}
+              {c.title === "Classes" && newsletterEnabled ? <FooterNewsletterForm /> : null}
             </div>
           ))}
 
@@ -66,15 +66,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="footer-premium__col-title">Connect</p>
+            <p className="footer-premium__col-title">Students</p>
             <a className="footer-premium__portal" href={aarkLmsPublicUrl} target="_blank" rel="noopener noreferrer">
-              Student portal
+              Student login
             </a>
           </div>
         </div>
 
         <p className="footer-premium__good-to-know">
-          <span className="font-medium text-fg">Good to know — </span>
+          <span className="font-medium text-fg">Good to know. </span>
           {siteConfig.goodToKnow}
         </p>
 

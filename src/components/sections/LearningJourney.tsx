@@ -98,16 +98,17 @@ export function LearningJourney() {
   }, []);
 
   const measureGeometry = useCallback(() => {
-    const stepper = stepperRef.current;
-    if (!stepper) return;
+    const scroller = scrollTrackRef.current;
+    if (!scroller) return;
 
-    const stepperRect = stepper.getBoundingClientRect();
+    // The rail scrolls with the steps, so measure from the start of the scrolled content.
+    const origin = scroller.getBoundingClientRect().left - scroller.scrollLeft;
     const centers = tabRefs.current.map((tab) => {
       if (!tab) return 0;
       const dot = tab.querySelector<HTMLElement>("[data-journey-dot]");
       if (!dot) return 0;
       const r = dot.getBoundingClientRect();
-      return r.left + r.width / 2 - stepperRect.left;
+      return r.left + r.width / 2 - origin;
     });
 
     if (centers.some((c, i) => c === 0 && !tabRefs.current[i])) return;
@@ -140,7 +141,12 @@ export function LearningJourney() {
     const tab = tabRefs.current[active];
     const track = scrollTrackRef.current;
     if (!tab || !track || window.matchMedia("(min-width: 768px)").matches) return;
-    tab.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", inline: "center", block: "nearest" });
+    // Move only the step track. scrollIntoView would also pull the whole page down here on load.
+    const offset = tab.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollTo({
+      left: track.scrollLeft + offset - (track.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
   }, [active, reduceMotion]);
 
   const progressWidth =
@@ -191,8 +197,7 @@ export function LearningJourney() {
             <span className="learning-journey-premium__title-accent">for exam readiness.</span>
           </h2>
           <p className="learning-journey-premium__lede mt-5">
-            How Sir Khurram’s classroom emphasis becomes a digital study path: understanding first,
-            then sources, structure, practice, and review.
+            From the first class to exam day: understanding first, then sources, structure, practice, and review.
           </p>
         </header>
 
@@ -201,23 +206,22 @@ export function LearningJourney() {
           ref={stepperRef}
           data-reveal
         >
-          <div className="learning-journey-premium__rail" aria-hidden>
-            <div
-              className="learning-journey-premium__rail-line"
-              style={{ left: track.left, width: track.span }}
-            />
-            <div
-              className="learning-journey-premium__rail-progress"
-              style={{ left: track.left, width: progressWidth }}
-            />
-          </div>
-
           <div
             ref={scrollTrackRef}
             className="learning-journey-premium__tabs"
             role="tablist"
             aria-label="Learning journey steps"
           >
+            <div className="learning-journey-premium__rail" aria-hidden>
+              <div
+                className="learning-journey-premium__rail-line"
+                style={{ left: track.left, width: track.span }}
+              />
+              <div
+                className="learning-journey-premium__rail-progress"
+                style={{ left: track.left, width: progressWidth }}
+              />
+            </div>
             {LEARNING_STAGES.map((s, i) => {
               const isActive = active === i;
               const isComplete = i < active;

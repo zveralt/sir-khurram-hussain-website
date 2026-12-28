@@ -48,7 +48,6 @@
 :root:not(.dark) .eyebrow,
 :root:not(.dark) .section-premium__eyebrow,
 :root:not(.dark) .widget-section-header__eyebrow,
-:root:not(.dark) .closing-cta-premium__eyebrow:not(.surface-dark *),
 :root:not(.dark) .section-premium__title-accent,
 :root:not(.dark) .meet-teacher__link,
 :root:not(.dark) .section-premium__link {
@@ -66,7 +65,8 @@
 }
 
 /* —— Back to top: dark arrow on white —— */
-:root:not(.dark) .widget-scroll-top {
+:root:not(.dark) .widget-scroll-top,
+:root:not(.dark) .footer-premium__back-top {
   background: #ffffff;
   color: var(--fg);
   border-color: var(--card-border);

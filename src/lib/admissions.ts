@@ -61,4 +61,4 @@ export function buildWaLink(intent: WhatsAppIntent, extra?: string): string | nu
   return `https://wa.me/${n.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
-export const ORIENTATION_HREF = "/#register";
+export const ORIENTATION_HREF = "/book";

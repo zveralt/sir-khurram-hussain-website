@@ -32,8 +32,8 @@ export function MethodSection() {
               <p className="widget-section-header__lede">
                 Concept, source, structure, and practice. Every topic moves through the same four steps.
               </p>
-              <Link href="/philosophy" className="btn btn-ghost">
-                Teaching philosophy <span className="arrow">→</span>
+              <Link href="/how-he-teaches" className="btn btn-ghost">
+                How he teaches <span className="arrow">→</span>
               </Link>
             </div>
           </div>

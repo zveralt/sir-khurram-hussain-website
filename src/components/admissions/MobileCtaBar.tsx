@@ -22,7 +22,7 @@ export function MobileCtaBar() {
   return (
     <div className={`mobile-cta-bar lg:hidden${show ? " mobile-cta-bar--show" : ""}`} aria-hidden={!show}>
       <Link href={ORIENTATION_HREF} className="btn btn-primary mobile-cta-bar__primary" tabIndex={show ? 0 : -1}>
-        Book free orientation
+        Book a free class
       </Link>
       <Link href="/fees" className="btn btn-ghost mobile-cta-bar__secondary" tabIndex={show ? 0 : -1}>
         Fees

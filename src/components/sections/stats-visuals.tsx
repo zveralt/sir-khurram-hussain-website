@@ -44,28 +44,23 @@ export function CampusPins({ drawn }: Drawn) {
   );
 }
 
-export function CompanionSpines({ drawn }: Drawn) {
+/** Ten bars, one per year. */
+export function YearBars({ drawn }: Drawn) {
   return (
     <svg viewBox="0 0 160 72" className={`stats-visual${drawn ? " is-drawn" : ""}`} aria-hidden>
-      {Array.from({ length: 13 }, (_, i) => {
-        const h = 34 + ((i * 5) % 6) * 4;
-        const x = 2 + i * 12;
-        const y = 66 - h;
-        const blue = i % 2 === 0;
+      {Array.from({ length: 10 }, (_, i) => {
+        const h = 14 + i * 5.4;
+        const tone = i % 2 === 0 ? "var(--widget-blue)" : "var(--widget-emerald)";
         return (
           <rect
             key={i}
-            x={x}
-            y={y}
-            width="8"
+            x={2 + i * 15}
+            y={68 - h}
+            width="9"
             height={h}
-            rx="1.2"
-            stroke={blue ? "var(--widget-blue)" : "var(--widget-emerald)"}
-            fill={
-              blue
-                ? "color-mix(in srgb, var(--widget-blue) 14%, transparent)"
-                : "color-mix(in srgb, var(--widget-emerald) 14%, transparent)"
-            }
+            rx="2"
+            stroke={tone}
+            fill={`color-mix(in srgb, ${tone} 14%, transparent)`}
             strokeWidth="1.5"
             pathLength={1}
           />
