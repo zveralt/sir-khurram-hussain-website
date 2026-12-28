@@ -1,9 +1,13 @@
 "use client";
 
+import { Mail, Phone } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 import { Khatam } from "@/components/page/Khatam";
 import { SegmentedControl } from "@/components/widgets";
 import { LIBRARY_TITLES, SKH_BOOKS_URL, type LibraryTitle } from "@/lib/library";
+import { siteConfig } from "@/lib/site-config";
+
+const { phoneDisplay, phoneTel, email } = siteConfig.contact;
 
 type Series = LibraryTitle["series"];
 
@@ -55,12 +59,28 @@ export function Shelf() {
         })}
         {filter === "all" ? (
           <li className="pg-shelf__ask">
-            <a href="#get-a-book" className="widget-glass-card">
-              <strong>Want a copy?</strong>
-              <span>
-                See how to get one <span aria-hidden>→</span>
-              </span>
-            </a>
+            <div className="widget-glass-card">
+              <h3>Want a copy?</h3>
+              <p>Ask SKH for the price and what is in stock. Tell them the title or its number.</p>
+              <ul>
+                <li>
+                  <a href={`tel:${phoneTel}`}>
+                    <Phone strokeWidth={1.6} aria-hidden />
+                    <span>
+                      Call SKH <small>{phoneDisplay}</small>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${email}`}>
+                    <Mail strokeWidth={1.6} aria-hidden />
+                    <span>
+                      Email SKH <small>{email}</small>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </li>
         ) : null}
       </ul>

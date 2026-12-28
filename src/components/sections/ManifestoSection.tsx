@@ -221,9 +221,6 @@ export function ManifestoSection() {
               data-reveal
               style={{ ["--reveal-delay" as string]: "160ms" }}
             >
-              <span className="teaching-premium__quote-mark" aria-hidden>
-                “
-              </span>
               <blockquote
                 className="teaching-premium__blockquote"
                 cite="https://timesofyouth.com/exclusive-interview-of-khurram-hussain/"

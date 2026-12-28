@@ -29,9 +29,9 @@
 }
 .pg-hero__shell {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 2vw, 1.5rem) clamp(3rem, 6vw, 5rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--page-gutter);
   display: grid;
   align-items: center;
   gap: 2.5rem;
@@ -118,6 +118,12 @@
     opacity: 0.34;
   }
   .pg-hero__visual .pg-emblem__tile {
+    display: none;
+  }
+}
+/* On a phone the title fills the width, so the star would run through the words. */
+@media (max-width: 767px) {
+  .pg-hero__visual:has(.pg-emblem) {
     display: none;
   }
 }
@@ -611,9 +617,8 @@
     align-items: stretch;
   }
   .pg-day {
-    min-height: 13rem;
-    justify-content: flex-end;
-    padding: 1.6rem;
+    gap: 0.5rem;
+    padding: 1.5rem;
   }
 }
 
@@ -754,6 +759,15 @@
   line-height: 0.85;
   letter-spacing: -0.05em;
 }
+/* Keep the line work in the corner, clear of the number and the text. */
+@media (max-width: 767px) {
+  .pg-record__big svg {
+    right: -6.5rem;
+    top: -7.5rem;
+    width: 19rem;
+    height: 19rem;
+  }
+}
 .pg-record__big p {
   position: relative;
   margin-top: 1.25rem;
@@ -828,7 +842,10 @@
 .pg-table__area {
   display: block;
   margin-top: 0.15rem;
+  font-family: var(--font-inter), sans-serif;
   font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--fg-subtle);
 }
 .pg-table__days,
@@ -1070,9 +1087,6 @@
 
 /* —— Shelf —— */
 .pg-shelf__filters {
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
   margin-bottom: 2rem;
 }
 .pg-shelf {
@@ -1591,31 +1605,69 @@
   margin-inline: 0;
 }
 
-/* —— Shelf: the tile that fills the last row —— */
-.pg-shelf__ask > a {
+/* —— Shelf: how to get a copy, beside the last book —— */
+.pg-shelf__ask > div {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.35rem;
   height: 100%;
-  padding: clamp(1.1rem, 2.4vw, 2rem);
-  border-style: dashed;
+  padding: 1.1rem;
 }
-.pg-shelf__ask strong {
-  font-family: var(--font-bricolage-grotesque), sans-serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.9rem);
-  line-height: 1.15;
+.home-rest .pg-shelf__ask h3 {
+  font-size: clamp(1.15rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--fg);
 }
-.pg-shelf__ask a > span {
+.pg-shelf__ask p {
+  display: none;
+  max-width: 40ch;
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.pg-shelf__ask ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+.pg-shelf__ask a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--card-hover-border);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg);
+  transition: border-color 0.2s ease;
+}
+.pg-shelf__ask a:hover {
+  border-color: var(--accent-hot);
+}
+.pg-shelf__ask a svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--accent);
+}
+.pg-shelf__ask small {
+  display: none;
+  font-size: 0.92rem;
+  font-weight: 400;
   color: var(--fg-muted);
 }
 @media (min-width: 700px) {
   .pg-shelf__ask { grid-column: span 2; }
+  .pg-shelf__ask > div { padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .pg-shelf__ask :is(p, small) { display: block; }
 }
 @media (min-width: 1024px) {
   .pg-shelf__ask { grid-column: span 3; }
+  .pg-shelf__ask ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .pg-shelf__ask a { gap: 1rem; padding: 1.1rem 1.35rem; font-size: 1.05rem; }
   .pg-paper__head { min-height: 17.5rem; }
 }
 
@@ -1663,4 +1715,15 @@
 }
 .learning-journey-premium__tab:is(.is-active, .is-complete) :is(.learning-journey-premium__dot, .learning-journey-premium__dot-num, .learning-journey-premium__dot-icon) {
   color: #fff !important;
+}
+/* The general .home-rest h3 size would shrink these two. */
+.home-rest .learning-journey-premium__card-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.home-rest .teaching-premium__tenet-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
 }

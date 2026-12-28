@@ -185,17 +185,6 @@
     color: var(--muted);
     flex: 1;
   }
-  .syllabus-topic-card__count {
-    font-family: var(--font-ibm-plex-mono), monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.45rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--widget-blue) 35%, transparent);
-    color: var(--widget-blue-soft);
-    align-self: flex-start;
-  }
   .syllabus-topic-card__chips {
     display: flex;
     flex-wrap: wrap;
@@ -211,9 +200,7 @@
     background: transparent;
     max-width: 100%;
     text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.4;
   }
   .syllabus-chip-btn:hover,
   .syllabus-chip-btn:focus-visible {
