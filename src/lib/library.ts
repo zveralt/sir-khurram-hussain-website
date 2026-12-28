@@ -1,11 +1,11 @@
-/** Titles as published on https://www.skh.com.pk/booksnotes/ — availability and format are confirmed by SKH. */
+/** Titles as SKH published them. Availability and format are confirmed by SKH. */
 export type LibraryTitle = {
   no: number;
   title: string;
   series: "Qur'an" | "Seerah" | "Hadith" | "History" | "Faith & Practice" | "Examination";
+  /** Photo of the real cover, e.g. "/images/books/1.jpg" (about 600 by 850). Until it exists the shelf sets the title in type. */
+  cover?: string;
 };
-
-export const SKH_BOOKS_URL = "https://www.skh.com.pk/booksnotes/";
 
 export const LIBRARY_TITLES: LibraryTitle[] = [
   { no: 1, title: "The Qur'anic Passages", series: "Qur'an" },

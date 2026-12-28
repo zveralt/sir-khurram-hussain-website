@@ -8,23 +8,19 @@ import { SectionScene } from "@/components/ui/SectionScene";
 import { hasBatches } from "@/lib/site-config";
 import { DeliveryFallback } from "@/components/forms/DeliveryFallback";
 import { siteConfig } from "@/lib/site-config";
-import { buildWaLink } from "@/lib/admissions";
+import { sendBooking } from "@/lib/enquiry";
 
 const t = siteConfig.teaching;
 
 type Props = {
   sectionId?: string;
   inquirySource?: string;
-  /** On /book the heading is the page title. */
-  asPage?: boolean;
 };
 
 export function EnrollmentSection({
   sectionId = "register",
   inquirySource = "home-enrollment-section",
-  asPage = false,
 }: Props) {
-  const Heading = asPage ? "h1" : "h2";
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [message, setMessage] = useState<string | null>(null);
   /** The typed details, kept for the email link when delivery fails. */
@@ -82,17 +78,6 @@ export function EnrollmentSection({
     return () => window.removeEventListener("enquiry-course-selected", onCourse);
   }, []);
 
-  // /book?campus=gulshan and /book?join=online arrive from the timetable and the online page.
-  useEffect(() => {
-    const applyQuery = () => {
-      const q = new URLSearchParams(window.location.search);
-      const c = q.get("campus");
-      if (c && siteConfig.campuses.locations.some((l) => l.id === c)) setCampus(c);
-      if (q.get("join") === "online") setMode("online");
-    };
-    applyQuery();
-  }, []);
-
   // The form collapses on success, so bring the result back into view.
   useEffect(() => {
     if (status === "success" || status === "error") {
@@ -111,63 +96,31 @@ export function EnrollmentSection({
     const form = e.currentTarget;
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? "").trim();
-    const campusName = siteConfig.campuses.locations.find((l) => l.id === campus)?.name ?? "";
-    const where = mode === "online" ? `Online (${t.online.platform})` : `On campus, ${campusName || "any campus"}`;
-    const summary = [
-      `Name: ${get("name")} (${role})`,
-      `WhatsApp: ${get("phone")}`,
-      get("email") ? `Email: ${get("email")}` : "",
-      `Joining: ${where}`,
-      get("day") ? `Preferred day: ${get("day")}` : "",
-      get("message") ? `Note: ${get("message")}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const wa = buildWaLink("orientation", summary);
-    if (wa) {
-      window.open(wa, "_blank", "noopener,noreferrer");
+    const result = await sendBooking({
+      name: get("name"),
+      role,
+      phone: get("phone"),
+      email: get("email"),
+      mode,
+      campus,
+      day: get("day"),
+      note: get("message"),
+      course,
+      source: inquirySource,
+    });
+    if (result.status === "sent") {
       setStatus("success");
-      setMessage("WhatsApp is open with your details. Press send and we’ll reply with your batch.");
+      setMessage(
+        result.via === "whatsapp"
+          ? "WhatsApp is open with your details. Press send and we’ll reply with your batch."
+          : "Request received. We’ll reply on WhatsApp with your batch and timing.",
+      );
       form.reset();
       return;
     }
-
-    const payload = {
-      name: get("name"),
-      email: get("email"),
-      phone: get("phone"),
-      role,
-      mode,
-      network: mode === "campus" ? campusName : "",
-      day: get("day"),
-      course: course || "orientation-islamiyat-2058",
-      message: summary,
-      source: inquirySource,
-    };
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const json = (await res.json()) as { ok?: boolean; error?: string; message?: string };
-      if (!res.ok) {
-        setStatus("error");
-        if (res.status >= 500) {
-          setUndelivered(summary);
-        } else {
-          setMessage(json.error ?? "Something went wrong.");
-        }
-        return;
-      }
-      setStatus("success");
-      setMessage("Request received. We’ll reply on WhatsApp with your batch and timing.");
-      form.reset();
-    } catch {
-      setStatus("error");
-      setUndelivered(summary);
-    }
+    setStatus("error");
+    if (result.status === "undelivered") setUndelivered(result.details);
+    else setMessage(result.message);
   }
 
   const fieldClass = `enquire-premium__input${status === "error" ? " enquire-premium__input--error" : ""}`;
@@ -175,17 +128,17 @@ export function EnrollmentSection({
   return (
     <section
       id={sectionId}
-      className={`section-anchor section-premium enquire-premium section-premium--deeper${asPage ? " pg-book-page" : ""}`}
+      className="section-anchor section-premium enquire-premium section-premium--deeper"
     >
       <SectionScene />
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
           <div className="enquire-premium__copy">
             <p className="section-premium__eyebrow eyebrow">Free orientation class</p>
-            <Heading className="section-premium__title enquire-premium__title font-display font-semibold">
+            <h2 className="section-premium__title enquire-premium__title font-display font-semibold">
               <span className="section-premium__title-line">Your first class</span>{" "}
               <span className="section-premium__title-accent">is on us.</span>
-            </Heading>
+            </h2>
             <p className="enquire-premium__lede">
               Send your details and Sir Khurram’s team will reply on WhatsApp with your batch and how to join.
             </p>

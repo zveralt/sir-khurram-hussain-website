@@ -1,13 +1,10 @@
-import { BookMarked, Library, MessageCircle, Search } from "lucide-react";
+import { BookMarked, MessageCircle, Search } from "lucide-react";
+import { ShelfHero } from "@/components/heroes/ShelfHero";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
-import { Shelf } from "@/components/page/Shelf";
 import { TopicMap } from "@/components/page/TopicMap";
-import { GhostLink } from "@/components/page/BookButton";
-import { SKH_BOOKS_URL } from "@/lib/library";
 import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
 
@@ -21,29 +18,8 @@ export const metadata = pageMeta({
 export default function LibraryPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="Study library"
-        title="Thirteen books."
-        accent="Every topic."
-        lede="The SKH companions for O Level Islamiyat, from the Qur’anic passages to the final review."
-        actions={
-          <>
-            <GhostLink href="#books">Browse the books</GhostLink>
-            <GhostLink href="/past-papers">Exam practice</GhostLink>
-          </>
-        }
-        emblem={{ icon: Library, points: 13 }}
-      />
+      <ShelfHero />
       <PageBody stripSecondary={{ href: "/past-papers", label: "Exam practice" }}>
-        <Section
-          id="books"
-          eyebrow="The books"
-          title="Pick a topic,"
-          accent="find the book."
-          lede="Each cover opens SKH’s books and notes page."
-        >
-          <Shelf />
-        </Section>
         <Section
           id="map"
           alt
@@ -58,17 +34,13 @@ export default function LibraryPage() {
           <CardGrid
             numbered
             items={[
-              { icon: Search, title: "Find your topic", body: "Filter the shelf above, or use the map to match a topic to its book." },
+              { icon: Search, title: "Find your topic", body: "Pick a book on the shelf, or use the map to match a topic to its book." },
               { icon: MessageCircle, title: "Ask SKH", body: `Call ${siteConfig.contact.phoneDisplay} or email ${siteConfig.contact.email} for price and availability.` },
               { icon: BookMarked, title: "Bring it to class", body: "Use it alongside the topic you are studying that week." },
             ]}
           />
           <p className="pg-source">
-            Books are published by SKH.{" "}
-            <a href={SKH_BOOKS_URL} target="_blank" rel="noopener noreferrer">
-              See SKH’s books and notes
-            </a>
-            .
+            Books are published by SKH.
           </p>
         </Section>
       </PageBody>

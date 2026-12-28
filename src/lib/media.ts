@@ -8,5 +8,5 @@ export const portraits = {
   editorial: "/images/khurram-editorial.jpg",
   about: "/images/khurram-about.jpg",
   /** Formal portrait on a transparent background. */
-  formal: "/images/khurram-campaign.png",
+  formal: "/images/khurram-formal.png",
 } as const;

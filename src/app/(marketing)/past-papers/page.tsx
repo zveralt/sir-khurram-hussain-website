@@ -1,9 +1,7 @@
-import { Timer } from "lucide-react";
+import { TimerHero } from "@/components/heroes/TimerHero";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { GhostLink } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
-import { PracticeTimer } from "@/components/page/PracticeTimer";
 import { Section } from "@/components/page/Section";
 import { CambridgeDocs } from "@/components/page/blocks";
 import { ANSWER_STAGES } from "@/lib/answerStudio";
@@ -19,18 +17,8 @@ export const metadata = pageMeta({
 export default function PastPapersPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="Exam practice"
-        title="Practise like"
-        accent="it’s exam day."
-        lede="Ninety minutes, one paper, no notes. Set the clock, write, then check your answer against the mark scheme."
-        actions={<GhostLink href="#timer">Open the timer</GhostLink>}
-        emblem={{ icon: Timer, points: 18 }}
-      />
+      <TimerHero />
       <PageBody stripSecondary={{ href: "/library", label: "Study library" }}>
-        <Section id="timer" eyebrow="Exam timer" title="Ninety minutes." accent="Make them count.">
-          <PracticeTimer />
-        </Section>
         <Section
           id="papers"
           alt
