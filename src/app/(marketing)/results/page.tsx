@@ -1,9 +1,8 @@
-import { BookMarked, ListChecks, MessageSquareText, Timer, Trophy } from "lucide-react";
+import { BookMarked, ListChecks, MessageSquareText, Timer } from "lucide-react";
+import { ResultsHero } from "@/components/heroes/ResultsHero";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
 import { Record, Reviews } from "@/components/page/blocks";
 import { pageMeta } from "@/lib/page-meta";
@@ -20,19 +19,7 @@ export const metadata = pageMeta({
 export default function ResultsPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="Results"
-        title="A* students."
-        accent="A long record."
-        lede="More than ten years of teaching one subject, and of students who earned A* and distinctions in it."
-        actions={
-          <>
-            <BookButton />
-            <GhostLink href="/how-he-teaches">How he teaches</GhostLink>
-          </>
-        }
-        emblem={{ icon: Trophy, points: 10 }}
-      />
+      <ResultsHero />
       <PageBody stripSecondary={{ href: "/how-he-teaches", label: "How he teaches" }}>
         <Section
           id="record"

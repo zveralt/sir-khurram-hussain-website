@@ -20,6 +20,25 @@ The eight-pointed star is the brand mark, not wallpaper. It appears at most once
 - Equal card grids are the last choice, not the first. Try a list, a table, a timeline or one large piece first.
 - The header, every section and the footer share the same left and right edges. Use the `.shell` class, or `--page-max` and `--page-gutter` from `src/app/globals.css`. Do not set other page widths.
 
+## Heroes
+
+Cover the words and you should still know which page you are on. Each hero shows its page's subject, and each has its own layout.
+
+| Page | What it shows | Layout |
+| --- | --- | --- |
+| Course | Two exam papers slide apart and the nine topics fan out | Centred |
+| How he teaches | An exam answer builds itself on lined paper | Split |
+| Results | A huge A* written by a pen, type only | Headline over the artwork |
+| Timings and fees | The week, Monday to Sunday | Full width |
+
+- One component per page in `src/components/heroes`, styled in `src/styles/heroes.css`. `PageHero` with its star is what the remaining pages still use. Do not put it back on these four.
+- No star and no icon on these four.
+- Draw the phone version as its own arrangement. Do not shrink the laptop one or fade it behind the text.
+- One opening sequence, played once. The headline and buttons never wait for it.
+- Everything the artwork says must also work by touch and by keyboard.
+- The handwriting font is only for the answer sheet.
+- Results has a place for grades and reviews. It stays hidden until real ones are in `site-config.ts`. Never fill it with samples.
+
 ## Labels and buttons
 
 - Use a small mono label only where it tells the reader something the heading doesn't.
