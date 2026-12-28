@@ -52,6 +52,27 @@ Cover the words and you should still know which page you are on. Each hero shows
 - The handwriting font is only for the answer sheet.
 - Results has a place for grades and reviews. It stays hidden until real ones are in `site-config.ts`. Never fill it with samples.
 
+## Home
+
+One story below the hero, with a different rhythm at each step. Everything is in `src/components/home` and `src/styles/home-story.css`.
+
+| Step | What it is | Rhythm |
+| --- | --- | --- |
+| 1. Four movements | One drawing goes from an idea, to a source, to a structured answer, to a finished timed page. The blue lines are the source: they travel from the book into the evidence paragraph | Pinned |
+| 2. Nine topics | The round syllabus map, with the details opening beside it | Dense, full width |
+| 3. His words | The quote alone, lighting up word by word | Dark, quiet, narrow |
+| 4. Meet Sir Khurram | A wide portrait. He stands behind the panel that follows | Light, wide |
+| 5. Campus or online | One switch that changes the whole panel. The booking form follows it | One dark panel |
+| 6. Four questions | A plain list | Quiet, narrow |
+| 7. The booking form | Only what a booking needs. The rest opens on request | Dense |
+
+- Nine phone screens or fewer at 390 by 844, header to footer. If something is added, something comes out.
+- Say each thing once. Below the hero, only Meet Sir Khurram says how long he has taught.
+- The quote is the only gold below the hero.
+- Each section starts in the colour the last one ended in. The colours are at the top of `home-story.css`. No hard bands.
+- The learning journey is on How he teaches. The home page only links to it.
+- No numbers section and no results section until there are real results in `site-config.ts`.
+
 ## Labels and buttons
 
 - Use a small mono label only where it tells the reader something the heading doesn't.

@@ -995,36 +995,6 @@
   object-fit: contain;
   object-position: 50% 100%;
 }
-.pg-meet {
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
-}
-@media (min-width: 900px) {
-  .pg-meet {
-    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
-    gap: 5rem;
-  }
-}
-.home-rest .pg-meet h2 {
-  margin-top: 1.1rem;
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-  line-height: 1.03;
-  color: var(--fg);
-}
-.pg-meet h2 span {
-  display: block;
-}
-.pg-meet__text {
-  margin-top: 1.4rem;
-  max-width: 50ch;
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--fg-muted);
-}
-.pg-meet .btn {
-  margin-top: 2rem;
-}
 .pg-story {
   display: grid;
   gap: 1.5rem;
@@ -1182,13 +1152,7 @@
 }
 
 /* —— Phone fixes for shared sections —— */
-.syllabus-section__cards > li {
-  min-width: 0;
-}
 @media (max-width: 767px) {
-  .home-rest .syllabus-section__cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .home-rest .closing-cta-premium__title {
     font-size: clamp(2rem, 9.4vw, 2.9rem);
   }
@@ -1232,8 +1196,4 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-}
-.home-rest .teaching-premium__tenet-title {
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  line-height: 1.2;
 }

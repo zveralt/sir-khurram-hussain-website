@@ -128,7 +128,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
   .scroll-scene {
     /* One ordinary flick moves about one step. */
-    height: calc(100svh + var(--steps) * 52svh);
+    height: calc(100svh + var(--steps) * var(--step-travel, 52svh));
   }
   .scroll-scene__pin {
     /* It is centred, so it gives up the space every section normally gets (home-rhythm.css). */

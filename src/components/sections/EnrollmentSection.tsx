@@ -4,11 +4,11 @@ import { CheckCircle2, ChevronDown, Clock, Loader2 } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { NextBatchesCard, ENQUIRY_BATCH_STORAGE_KEY } from "@/components/sections/NextBatchesCard";
 import { ENQUIRY_COURSE_STORAGE_KEY } from "@/lib/enquiry-course";
-import { SectionScene } from "@/components/ui/SectionScene";
 import { hasBatches } from "@/lib/site-config";
 import { DeliveryFallback } from "@/components/forms/DeliveryFallback";
 import { siteConfig } from "@/lib/site-config";
 import { sendBooking } from "@/lib/enquiry";
+import { onJoinWay } from "@/lib/join-way";
 
 const t = siteConfig.teaching;
 
@@ -30,7 +30,10 @@ export function EnrollmentSection({
   const [role, setRole] = useState<"student" | "parent">("student");
   const [mode, setMode] = useState<"campus" | "online">("campus");
   const [campus, setCampus] = useState("");
+  const [more, setMore] = useState(false);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => onJoinWay(setMode), []);
 
   useEffect(() => {
     const applyBatch = (label: string) => {
@@ -128,19 +131,17 @@ export function EnrollmentSection({
   return (
     <section
       id={sectionId}
-      className="section-anchor section-premium enquire-premium section-premium--deeper"
+      className="section-anchor section-premium enquire-premium story-form"
     >
-      <SectionScene />
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
           <div className="enquire-premium__copy">
-            <p className="section-premium__eyebrow eyebrow">Free orientation class</p>
             <h2 className="section-premium__title enquire-premium__title font-display font-semibold">
               <span className="section-premium__title-line">Your first class</span>{" "}
               <span className="section-premium__title-accent">is on us.</span>
             </h2>
             <p className="enquire-premium__lede">
-              Send your details and Sir Khurram’s team will reply on WhatsApp with your batch and how to join.
+              Send your details. Sir Khurram’s team replies on WhatsApp with your batch and how to join.
             </p>
             <ol className="orientation-steps">
               <li>
@@ -192,13 +193,13 @@ export function EnrollmentSection({
                       ))}
                     </div>
                   </div>
-                  <div className="enquire-premium__field">
-                    <label htmlFor="enroll-name" className="enquire-premium__field-label">
-                      Student’s full name
-                    </label>
-                    <input id="enroll-name" className={fieldClass} placeholder="Full name" required type="text" name="name" autoComplete="name" />
-                  </div>
                   <div className="orientation-grid">
+                    <div className="enquire-premium__field">
+                      <label htmlFor="enroll-name" className="enquire-premium__field-label">
+                        Student’s full name
+                      </label>
+                      <input id="enroll-name" className={fieldClass} placeholder="Full name" required type="text" name="name" autoComplete="name" />
+                    </div>
                     <div className="enquire-premium__field">
                       <label htmlFor="enroll-phone" className="enquire-premium__field-label">
                         WhatsApp number
@@ -214,12 +215,6 @@ export function EnrollmentSection({
                         pattern="[+0-9 \(\)\-]{10,18}"
                         title="Include your country code, e.g. +92 300 1234567"
                       />
-                    </div>
-                    <div className="enquire-premium__field">
-                      <label htmlFor="enroll-email" className="enquire-premium__field-label">
-                        Email (optional)
-                      </label>
-                      <input id="enroll-email" className={fieldClass} placeholder="name@domain.com" type="email" name="email" autoComplete="email" />
                     </div>
                   </div>
                   <div className="enquire-premium__field">
@@ -239,61 +234,70 @@ export function EnrollmentSection({
                       ))}
                     </div>
                   </div>
-                  <div className="orientation-grid">
-                    {mode === "campus" ? (
-                      <div className="enquire-premium__field">
-                        <label htmlFor="enroll-network" className="enquire-premium__field-label">
-                          Campus
-                        </label>
-                        <div className="enquire-premium__select-wrap">
-                          <select
-                            id="enroll-network"
-                            name="network"
-                            className="enquire-premium__input"
-                            value={campus}
-                            onChange={(e) => setCampus(e.target.value)}
-                          >
-                            <option value="">Any campus</option>
-                            {siteConfig.campuses.locations.map((c) => (
-                              <option key={c.id} value={c.id}>
-                                {c.name}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
-                        </div>
-                      </div>
-                    ) : null}
+                  {mode === "campus" ? (
                     <div className="enquire-premium__field">
-                      <label htmlFor="enroll-day" className="enquire-premium__field-label">
-                        Preferred day
+                      <label htmlFor="enroll-network" className="enquire-premium__field-label">
+                        Campus
                       </label>
                       <div className="enquire-premium__select-wrap">
-                        <select id="enroll-day" name="day" className="enquire-premium__input" defaultValue="">
-                          <option value="">Either</option>
-                          {t.schedule.main.map((d) => (
-                            <option key={d} value={d}>
-                              {d}
+                        <select
+                          id="enroll-network"
+                          name="network"
+                          className="enquire-premium__input"
+                          value={campus}
+                          onChange={(e) => setCampus(e.target.value)}
+                        >
+                          <option value="">Any campus</option>
+                          {siteConfig.campuses.locations.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
                             </option>
                           ))}
                         </select>
                         <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
                       </div>
                     </div>
-                  </div>
-                  <div className="enquire-premium__field">
-                    <label htmlFor="enroll-message" className="enquire-premium__field-label">
-                      Anything we should know? (optional)
-                    </label>
-                    <textarea
-                      ref={messageRef}
-                      id="enroll-message"
-                      name="message"
-                      rows={2}
-                      className="enquire-premium__input resize-y min-h-[4.5rem]"
-                      placeholder="Exam session, weak topics, target grade"
-                    />
-                  </div>
+                  ) : null}
+                  <details className="enquire-more" open={more} onToggle={(e) => setMore(e.currentTarget.open)}>
+                    <summary>Add an email, a day or a note (optional)</summary>
+                    <div className="orientation-grid">
+                      <div className="enquire-premium__field">
+                        <label htmlFor="enroll-email" className="enquire-premium__field-label">
+                          Email
+                        </label>
+                        <input id="enroll-email" className={fieldClass} placeholder="name@domain.com" type="email" name="email" onInvalid={() => setMore(true)} autoComplete="email" />
+                      </div>
+                      <div className="enquire-premium__field">
+                        <label htmlFor="enroll-day" className="enquire-premium__field-label">
+                          Preferred day
+                        </label>
+                        <div className="enquire-premium__select-wrap">
+                          <select id="enroll-day" name="day" className="enquire-premium__input" defaultValue="">
+                            <option value="">Either</option>
+                            {t.schedule.main.map((d) => (
+                              <option key={d} value={d}>
+                                {d}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown className="enquire-premium__select-chevron h-4 w-4" aria-hidden />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="enquire-premium__field">
+                      <label htmlFor="enroll-message" className="enquire-premium__field-label">
+                        Anything we should know?
+                      </label>
+                      <textarea
+                        ref={messageRef}
+                        id="enroll-message"
+                        name="message"
+                        rows={2}
+                        className="enquire-premium__input resize-y min-h-[4.5rem]"
+                        placeholder="Exam session, weak topics, target grade"
+                      />
+                    </div>
+                  </details>
                   {status === "error" ? (
                     <div ref={resultRef} className="mb-4">
                       {undelivered ? (

@@ -198,33 +198,6 @@ export function Portrait({ sizes, priority = false }: { sizes: string; priority?
   );
 }
 
-export function MeetSir() {
-  return (
-    <section id="about" className="section-anchor section-premium pg-section">
-      <div className="pg-section__glow" aria-hidden />
-      <div className="shell">
-        <div className="pg-meet">
-          <div>
-            <Portrait sizes="(max-width: 899px) 90vw, 384px" />
-          </div>
-          <div>
-            <p className="widget-section-header__eyebrow">Your teacher</p>
-            <h2>
-              Meet <span className="widget-section-header__title-gradient">Sir Khurram Hussain.</span>
-            </h2>
-            <p className="pg-meet__text">
-              He has taught Cambridge O Level Islamiyat for more than ten years, at every {networksLabel()} campus in
-              Karachi and live online. His classes begin with the idea, then the source, and only then the written
-              answer.
-            </p>
-            <GhostLink href="/about">Read his story</GhostLink>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Results in one glance. Reviews and honours show only once they are supplied and confirmed. */
 export function Record() {
   return (
