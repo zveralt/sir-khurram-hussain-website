@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { HomePageContent } from "@/components/home/HomePageContent";
 import {
   defaultDescription,
@@ -32,9 +32,9 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MarketingShell>
+      <PageTransition>
         <HomePageContent />
-      </MarketingShell>
+      </PageTransition>
     </>
   );
 }

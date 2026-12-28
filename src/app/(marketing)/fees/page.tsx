@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 
 export default function FeesPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="Timings & fees"
         title="Weekend classes."
@@ -50,6 +50,6 @@ export default function FeesPage() {
         </Section>
         <FaqSection items={FEES_FAQ} title="Before" accent="you join." />
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

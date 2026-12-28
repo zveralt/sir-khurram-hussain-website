@@ -1,5 +1,5 @@
 import { Timer } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { GhostLink } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 
 export default function PastPapersPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="Exam practice"
         title="Practise like"
@@ -44,7 +44,7 @@ export default function PastPapersPage() {
               { n: "1", body: "Passages from the Qur’an, its history, the life of the Prophet (PBUH), and the first Muslim community." },
               { n: "2", body: "Hadith and its history, the Rightly Guided Caliphs, the Articles of Faith and the Pillars of Islam." },
             ].map((p) => (
-              <article key={p.n} className="widget-glass-card pg-paper" data-reveal>
+              <article key={p.n} className="widget-glass-card pg-paper">
                 <div className="pg-paper__head" style={{ borderBottom: 0 }}>
                   <span aria-hidden>{p.n}</span>
                   <h3>Paper {p.n}</h3>
@@ -73,7 +73,7 @@ export default function PastPapersPage() {
         >
           <ol className="pg-guide">
             {ANSWER_STAGES.map((s) => (
-              <li key={s.id} data-reveal>
+              <li key={s.id}>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
               </li>
@@ -91,6 +91,6 @@ export default function PastPapersPage() {
           <CambridgeDocs />
         </Section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

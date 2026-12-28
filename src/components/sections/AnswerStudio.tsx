@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import {
-  type CSSProperties,
   type KeyboardEvent,
   useCallback,
   useEffect,
@@ -11,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { EASE, REVEAL } from "@/components/motion/tokens";
 import { ANSWER_STAGES } from "@/lib/answerStudio";
 
 const SCAFFOLD_WIDTHS = [100, 92, 84, 74, 60];
@@ -51,9 +51,9 @@ function AnswerScaffold({
                   initial={false}
                   animate={{ scaleX: filled ? 1 : 0 }}
                   transition={{
-                    duration: reduceMotion ? 0 : 0.5,
+                    duration: reduceMotion ? 0 : REVEAL,
                     delay: reduceMotion ? 0 : i * 0.06,
-                    ease: "easeOut",
+                    ease: EASE,
                   }}
                   style={{ transformOrigin: "left center" }}
                 />
@@ -70,8 +70,6 @@ export function AnswerStudio() {
   const [active, setActive] = useState(0);
   const prevActive = useRef(0);
   const [direction, setDirection] = useState(0);
-  const [inView, setInView] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
   const mobileStepperRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -152,22 +150,6 @@ export function AnswerStudio() {
   }, [measureAll, active]);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
     measureAll();
     window.addEventListener("resize", measureAll);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureAll) : null;
@@ -179,7 +161,7 @@ export function AnswerStudio() {
       window.removeEventListener("resize", measureAll);
       ro?.disconnect();
     };
-  }, [measureAll, inView, isDesktopSteps]);
+  }, [measureAll, isDesktopSteps]);
 
   const progressHeight =
     track.centers.length > 0 && track.span > 0
@@ -214,7 +196,6 @@ export function AnswerStudio() {
     goTo(next, true);
   };
 
-  const panelTransition = reduceMotion ? 0 : 0.28;
   const progressLabel = `${stage.n} / 05`;
   const panelId = "answer-studio-panel";
 
@@ -289,15 +270,8 @@ export function AnswerStudio() {
 
   return (
     <section
-      ref={sectionRef}
       id="answer-studio"
-      className={`section-anchor answer-studio-premium${inView ? " answer-studio-premium--inview" : ""}`}
-      style={
-        {
-          "--progress-height": `${progressHeight}px`,
-          "--mobile-progress-width": `${mobileProgressWidth}px`,
-        } as CSSProperties
-      }
+      className="section-anchor answer-studio-premium"
     >
       <div className="answer-studio-premium__scene" aria-hidden>
         <div className="answer-studio-premium__grid" />
@@ -312,8 +286,6 @@ export function AnswerStudio() {
           <div className="answer-studio-premium__aside">
             <header
               className="answer-studio-premium__intro"
-              data-reveal
-              style={{ ["--reveal-delay" as string]: "0ms" }}
             >
               <p className="answer-studio-premium__eyebrow eyebrow">Answer studio</p>
               <h2 className="answer-studio-premium__title mt-5 font-display text-h2 font-semibold">
@@ -331,8 +303,6 @@ export function AnswerStudio() {
                 className={`answer-studio-premium__steps answer-studio-premium__steps--desktop${
                   geometryReady ? " is-ready" : ""
                 }`}
-                data-reveal
-                style={{ ["--reveal-delay" as string]: "100ms" }}
               >
                 <div className="answer-studio-premium__steps-rail" aria-hidden>
                   <div
@@ -341,7 +311,7 @@ export function AnswerStudio() {
                   />
                   <div
                     className="answer-studio-premium__steps-progress"
-                    style={{ top: track.top, height: progressHeight }}
+                    style={{ top: track.top, height: track.span, transform: `scaleY(${progressHeight / track.span})` }}
                   />
                 </div>
                 <div
@@ -357,8 +327,6 @@ export function AnswerStudio() {
               <div
                 ref={mobileStepperRef}
                 className="answer-studio-premium__mobile-stepper"
-                data-reveal
-                style={{ ["--reveal-delay" as string]: "100ms" }}
               >
                 <div className="answer-studio-premium__mobile-rail" aria-hidden>
                   <div
@@ -367,7 +335,11 @@ export function AnswerStudio() {
                   />
                   <div
                     className="answer-studio-premium__mobile-progress"
-                    style={{ left: mobileTrack.top, width: mobileProgressWidth }}
+                    style={{
+                      left: mobileTrack.top,
+                      width: mobileTrack.span,
+                      transform: `scaleX(${mobileProgressWidth / mobileTrack.span})`,
+                    }}
                   />
                 </div>
                 <div
@@ -389,8 +361,6 @@ export function AnswerStudio() {
             role="tabpanel"
             aria-labelledby={`answer-studio-tab-${active}`}
             className="answer-studio-premium__card"
-            data-reveal
-            style={{ ["--reveal-delay" as string]: "200ms" }}
           >
             <div className="answer-studio-premium__card-main">
               <div className="answer-studio-premium__card-stack">
@@ -418,7 +388,12 @@ export function AnswerStudio() {
                         opacity: isActive ? 1 : 0,
                         y: slideY,
                       }}
-                      transition={{ duration: panelTransition, ease: "easeOut" }}
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : // The old step leaves first, so the two texts never sit on top of each other.
+                            { duration: isActive ? REVEAL : 0.09, delay: isActive ? 0.11 : 0, ease: EASE }
+                      }
                     >
                       <div className="answer-studio-premium__card-copy">
                         <h3 className="answer-studio-premium__card-title font-display">{s.title}</h3>

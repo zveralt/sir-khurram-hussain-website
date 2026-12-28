@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
 import { pageMeta } from "@/lib/page-meta";
@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 // TODO(client): review this page before launch.
 export default function PrivacyPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero eyebrow="Privacy" title="Your details." accent="Kept private." lede="Last updated December 2026." />
       <PageBody strip={false}>
       <section>
@@ -51,6 +51,6 @@ export default function PrivacyPage() {
         </div>
       </section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

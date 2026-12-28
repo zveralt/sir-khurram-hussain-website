@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
@@ -19,7 +19,7 @@ export const metadata = pageMeta({
 
 export default function AboutPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="About"
         title="Sir Khurram Hussain."
@@ -37,7 +37,7 @@ export default function AboutPage() {
         <section id="story" className="section-anchor section-premium pg-section">
           <div className="shell">
             <div className="pg-split">
-              <div className="pg-head" data-reveal>
+              <div className="pg-head">
                 <div>
                   <p className="widget-section-header__eyebrow">His story</p>
                   <h2 className="widget-section-header__title">
@@ -45,7 +45,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
               </div>
-              <div className="pg-story" data-reveal>
+              <div className="pg-story">
                 <p>
                   He has spoken about wanting to teach from early in life, and about the university mentor who influenced him
                   along the way.
@@ -66,7 +66,7 @@ export default function AboutPage() {
         <section id="interview" className="section-anchor section-premium section-premium--alt pg-section">
           <div className="pg-section__glow" aria-hidden />
           <div className="shell">
-            <figure className="pg-quote" data-reveal>
+            <figure className="pg-quote">
               <blockquote cite={TIMES_OF_YOUTH_URL}>
                 <p>
                   “To me, education is not just about studying and exams. <em>Education is an art.”</em>
@@ -86,6 +86,6 @@ export default function AboutPage() {
           <WaysToJoin />
         </Section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

@@ -1,5 +1,5 @@
 import { BookMarked, Library, MessageCircle, Search } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 
 export default function LibraryPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="Study library"
         title="Thirteen books."
@@ -72,6 +72,6 @@ export default function LibraryPage() {
           </p>
         </Section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

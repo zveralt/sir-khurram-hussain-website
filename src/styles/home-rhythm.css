@@ -347,25 +347,6 @@
 :root:not(.dark) .method-step-card__body {
   color: var(--muted);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .method-section:not(.section-premium--inview) .method-step-card {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  .method-section .method-step-card {
-    transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
-  }
-  .method-section.section-premium--inview .method-step-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--widget-blue) 65%, white);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .method-section .method-step-card {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 .home-rest .stats-section > .shell {
   padding-block: clamp(4rem, 10vw, 5rem) !important;
@@ -484,21 +465,6 @@
   width: 160px;
   height: 72px;
 }
-.stats-visual :is(path, line, circle, rect) {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stats-visual.is-drawn :is(path, line, circle, rect) {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 0.9s ease;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stats-visual :is(path, line, circle, rect) {
-    stroke-dashoffset: 0;
-  }
-}
 .home-rest .stats-card__value {
   margin: 0;
   font-size: clamp(4rem, 5vw, 5rem);
@@ -538,29 +504,6 @@
   text-align: left;
   text-wrap: balance;
   color: var(--fg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stats-section:not(.section-premium--inview) .stats-card {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  .stats-section.section-premium--inview .stats-card {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
-    transition-delay: calc(var(--i) * 80ms);
-  }
-  .stats-section.section-premium--inview .stats-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--widget-blue) 65%, white);
-    transition-delay: 0s;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stats-section .stats-card {
-    opacity: 1;
-    transform: none;
-  }
 }
 .home-rest .answer-studio-premium__card-title {
   font-size: clamp(26px, 2.2vw, 34px);

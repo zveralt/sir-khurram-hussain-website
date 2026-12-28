@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageBody } from "@/components/page/PageBody";
 import { Section } from "@/components/page/Section";
 import { FaqSection } from "@/components/page/blocks";
@@ -19,7 +19,7 @@ const { phoneDisplay, phoneTel, email } = siteConfig.contact;
 
 export default function BookPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageBody strip={false}>
         <EnrollmentSection asPage inquirySource="book-page" />
         <Section id="contact" eyebrow="Other ways" title="Rather talk?" accent="We’re here.">
@@ -52,6 +52,6 @@ export default function BookPage() {
         </Section>
         <FaqSection items={FEES_FAQ} title="Before" accent="you come." />
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

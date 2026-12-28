@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CalendarDays, Check, MapPin, MonitorPlay, Wallet } from "lucide-react";
 import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { FaqList } from "@/components/page/FaqList";
+import { Draw } from "@/components/motion/Draw";
 import { Khatam } from "@/components/page/Khatam";
 import type { QA } from "@/lib/faq";
 import { buildWaLink, feeRangeLabel, joinWords, networksLabel } from "@/lib/admissions";
@@ -21,7 +22,7 @@ export function FactBar() {
     { icon: Wallet, label: "Fee", value: feeRangeLabel(), note: "First class is free" },
   ];
   return (
-    <dl className="widget-glass-card pg-facts" data-reveal>
+    <dl className="widget-glass-card pg-facts">
       {facts.map(({ icon: Icon, label, value, note }) => (
         <div key={label}>
           <dt>
@@ -57,7 +58,7 @@ const NO_TIME = "Confirmed when you book";
 export function Timetable() {
   const days = `${mainDays}, extra ${extraDays}`;
   return (
-    <div className="widget-glass-card pg-table" data-reveal>
+    <div className="widget-glass-card pg-table">
       <div className="pg-table__row pg-table__row--head" aria-hidden>
         <span>Campus</span>
         <span>Days</span>
@@ -113,7 +114,7 @@ export function Timetable() {
 export function FeeCard() {
   const wa = buildWaLink("fees");
   return (
-    <div className="widget-glass-card pg-fee" data-reveal>
+    <div className="widget-glass-card pg-fee">
       <div className="pg-fee__main">
         <p className="pg-fee__price">{feeRangeLabel()}</p>
         <p className="pg-fee__note">{t.fees.note} The team confirms yours before you join.</p>
@@ -146,7 +147,7 @@ export function WaysToJoin() {
   return (
     <>
       <div className="pg-ways">
-        <article className="widget-glass-card pg-way" data-reveal>
+        <article className="widget-glass-card pg-way">
           <span className="pg-card__icon" aria-hidden>
             <MapPin strokeWidth={1.5} />
           </span>
@@ -161,7 +162,7 @@ export function WaysToJoin() {
           />
           <GhostLink href="/fees">See campuses</GhostLink>
         </article>
-        <article className="widget-glass-card pg-way" data-reveal>
+        <article className="widget-glass-card pg-way">
           <span className="pg-card__icon" aria-hidden>
             <MonitorPlay strokeWidth={1.5} />
           </span>
@@ -177,7 +178,7 @@ export function WaysToJoin() {
           <GhostLink href="/online-classes">How online works</GhostLink>
         </article>
       </div>
-      <div className="widget-glass-card pg-ways__fee" data-reveal>
+      <div className="widget-glass-card pg-ways__fee">
         <div>
           <strong>{feeRangeLabel()}</strong>
           <p>{t.fees.note}</p>
@@ -190,10 +191,10 @@ export function WaysToJoin() {
 
 export function Portrait({ sizes, priority = false }: { sizes: string; priority?: boolean }) {
   return (
-    <div className="pg-portrait">
+    <Draw className="pg-portrait">
       <Khatam />
       <Image src={portraits.formal} alt="Sir Khurram Hussain" fill sizes={sizes} priority={priority} />
-    </div>
+    </Draw>
   );
 }
 
@@ -203,10 +204,10 @@ export function MeetSir() {
       <div className="pg-section__glow" aria-hidden />
       <div className="shell">
         <div className="pg-meet">
-          <div data-reveal>
+          <div>
             <Portrait sizes="(max-width: 899px) 90vw, 384px" />
           </div>
-          <div data-reveal>
+          <div>
             <p className="widget-section-header__eyebrow">Your teacher</p>
             <h2>
               Meet <span className="widget-section-header__title-gradient">Sir Khurram Hussain.</span>
@@ -229,7 +230,7 @@ export function Record() {
   return (
     <>
       <div className="pg-record">
-        <div className="pg-record__big" data-reveal>
+        <Draw className="pg-record__big">
           <Khatam />
           <strong>{t.aStarCount ? `${t.aStarCount}+` : t.yearsTeaching}</strong>
           <p>
@@ -237,9 +238,9 @@ export function Record() {
               ? "A* grades in O Level Islamiyat"
               : "years teaching O Level Islamiyat, with a long record of A* and distinction students"}
           </p>
-        </div>
+        </Draw>
         <ul className="pg-record__side">
-          <li className="widget-glass-card pg-card" data-reveal>
+          <li className="widget-glass-card pg-card">
             <h3 className="pg-card__title">{t.honours.show ? "Distinctions" : "Both papers, one teacher"}</h3>
             <p className="pg-card__body">
               {t.honours.show
@@ -247,7 +248,7 @@ export function Record() {
                 : "He teaches the whole 2058 syllabus himself, so the two papers support each other."}
             </p>
           </li>
-          <li className="widget-glass-card pg-card" data-reveal>
+          <li className="widget-glass-card pg-card">
             <h3 className="pg-card__title">{t.honours.show ? "Recognition" : "Written practice, every week"}</h3>
             <p className="pg-card__body">
               {t.honours.show
@@ -268,7 +269,7 @@ export function Reviews({ limit }: { limit?: number }) {
   return (
     <ul className="pg-reviews">
       {reviews.map((r) => (
-        <li key={r.quote} className="widget-glass-card" data-reveal>
+        <li key={r.quote} className="widget-glass-card">
           <blockquote>“{r.quote}”</blockquote>
           <p>
             {r.attribution}
@@ -296,7 +297,7 @@ export function FaqSection({
     <section id="faq" className="section-anchor section-premium pg-section">
       <div className="shell">
         <div className="pg-split">
-          <div className="pg-head" data-reveal>
+          <div className="pg-head">
             <div>
               <p className="widget-section-header__eyebrow">Questions</p>
               <h2 className="widget-section-header__title">
@@ -309,7 +310,7 @@ export function FaqSection({
               </div>
             ) : null}
           </div>
-          <div data-reveal>
+          <div>
             <FaqList items={items} />
           </div>
         </div>
@@ -322,7 +323,7 @@ export function CambridgeDocs() {
   return (
     <ul className="pg-docs">
       {siteConfig.cambridgeDocuments.map((d) => (
-        <li key={d.url} data-reveal>
+        <li key={d.url}>
           <a href={d.url} target="_blank" rel="noopener noreferrer" className="widget-glass-card">
             <strong>
               {d.title}

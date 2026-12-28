@@ -1,0 +1,540 @@
+/* The motion system. Rules are in DESIGN.md under "Motion". Unlayered, and imported last. */
+
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-touch: 200ms;
+  --t-reveal: 800ms;
+}
+
+/* —— 1. Headline reveal —— */
+.headline-line {
+  display: block;
+  /* The mask reaches past the box so tails ("y", "g") are not cut. */
+  clip-path: inset(-0.1em -0.2em -0.24em);
+}
+.headline-line__ink {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline-line__ink {
+    animation: headline-rise 900ms var(--ease) calc(60ms + var(--i, 0) * 110ms) both;
+  }
+}
+@keyframes headline-rise {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+/* —— 2. Line drawing. Draw.tsx writes --p, from 0 to 1. —— */
+.ink {
+  --t: clamp(0, (var(--p, 1) - var(--a, 0)) / (var(--b, 1) - var(--a, 0)), 1);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.08 * (1 - var(--t)));
+}
+.ink-x,
+.ink-y {
+  transform: scaleX(var(--p, 1));
+  transform-origin: 0 0;
+}
+.ink-y {
+  transform: scaleY(var(--p, 1));
+}
+
+/* The strokes of one small drawing follow each other. */
+.method-illustration .ink:nth-child(1) {
+  --b: 0.6;
+}
+.method-illustration .ink:nth-child(2) {
+  --a: 0.2;
+  --b: 0.8;
+}
+.method-illustration .ink:nth-child(n + 3) {
+  --a: 0.4;
+}
+.pg-move {
+  position: relative;
+}
+.pg-move::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--p, 1));
+  transform-origin: 0 50%;
+}
+.pg-marks__bar span {
+  clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0 round 999px);
+}
+/* The week is one line, Monday to Sunday. */
+.pg-week {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.pg-week::before,
+.pg-week::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--card-border);
+}
+.pg-week::after {
+  background: var(--accent-hot);
+  transform: scaleY(var(--p, 1));
+  transform-origin: 0 0;
+}
+.pg-day::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(-1.45rem - 1px - 0.35rem);
+  top: 1.5rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent-hot);
+  background: var(--bg);
+}
+.pg-day--on::before {
+  background: var(--accent-hot);
+}
+@media (min-width: 900px) {
+  .pg-week {
+    padding: 1.75rem 0 0;
+  }
+  .pg-week::before,
+  .pg-week::after {
+    left: 0;
+    right: 0;
+    top: 0.3rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .pg-week::after {
+    transform: scaleX(var(--p, 1));
+  }
+  .pg-day::before {
+    left: 1.5rem;
+    top: calc(-1.45rem - 1px - 0.35rem);
+  }
+}
+
+/* —— 3. Scroll scene —— */
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  .scroll-scene {
+    /* One ordinary flick moves about one step. */
+    height: calc(100svh + var(--steps) * 52svh);
+  }
+  .scroll-scene__pin {
+    /* It is centred, so it gives up the space every section normally gets (home-rhythm.css). */
+    --home-pad-y: 0px;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 3.75rem;
+  }
+}
+
+/* The learning journey: a plain list of five steps, or one card when the scene is pinned. */
+.journey {
+  padding-block: 5rem;
+}
+.journey .learning-journey-premium__title,
+.journey .learning-journey-premium__lede {
+  margin-top: 1rem;
+}
+.journey__card {
+  margin-top: 2rem;
+}
+.journey__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+.journey__step + .journey__step {
+  margin-top: 2.5rem;
+}
+.journey__icon {
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 16vw, 13rem);
+  aspect-ratio: 1;
+  color: var(--accent);
+}
+.journey__icon svg {
+  width: 38%;
+  height: 38%;
+}
+.journey__tabs,
+.journey__ring,
+.journey__footer {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  .journey {
+    width: 100%;
+    padding-block: 0;
+  }
+  .journey__tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: clamp(1.25rem, 4svh, 2.75rem);
+  }
+  .journey__rail {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: calc(0.25rem + var(--step-dot-size) / 2 - 1px);
+    height: 2px;
+    background: var(--step-line);
+  }
+  .journey__rail-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--step-line-progress-start), var(--step-line-progress-end));
+    transform-origin: 0 50%;
+  }
+  .journey__card {
+    margin-top: clamp(1rem, 3svh, 2rem);
+    padding: clamp(1.4rem, 3vw, 2.75rem);
+  }
+  .journey__steps {
+    display: grid;
+    position: relative;
+  }
+  .journey__step {
+    grid-area: 1 / 1;
+    margin: 0 !important;
+  }
+  .journey__step > * {
+    opacity: 0;
+    transition: opacity 90ms linear, transform 90ms linear;
+  }
+  .journey__step[data-at="before"] > div {
+    transform: translateY(-14px);
+  }
+  .journey__step[data-at="after"] > div {
+    transform: translateY(22px);
+  }
+  .journey__step[data-at="now"] > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms var(--ease) 110ms, transform var(--t-reveal) var(--ease) 110ms;
+  }
+  .journey__ring {
+    display: block;
+    grid-area: 1 / 1;
+    place-self: center end;
+    width: clamp(5.5rem, 16vw, 13rem);
+    fill: none;
+    stroke: var(--step-line);
+    stroke-width: 2;
+  }
+  .journey__ring circle + circle {
+    stroke: var(--accent-hot);
+    stroke-linecap: round;
+  }
+  .journey__footer {
+    display: flex;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-width: 767px) {
+  /* The card already names the step, and five names do not fit side by side. */
+  .journey .learning-journey-premium__tab-label {
+    display: none;
+  }
+  /* The booking bar sits along the bottom, and the dots above already move between steps. */
+  .scroll-scene__pin {
+    padding-bottom: 5rem;
+  }
+  .journey__footer {
+    display: none;
+  }
+  .journey__step {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .journey__icon,
+  .journey__ring {
+    width: 5rem;
+    place-self: start end;
+  }
+  .journey__icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .journey .learning-journey-premium__card-title {
+    font-size: 1.9rem;
+  }
+  .journey .learning-journey-premium__lede {
+    margin-top: 0.75rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+}
+/* Short screens: a 1366 by 768 laptop leaves about 650px, a small phone about the same. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-height: 800px) and (min-width: 768px) {
+  .journey .learning-journey-premium__lede {
+    display: none;
+  }
+  .journey__card {
+    padding: 1.5rem 2rem;
+  }
+  .journey__icon,
+  .journey__ring {
+    width: 8.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-height: 720px) and (max-width: 767px) {
+  .journey .learning-journey-premium__lede {
+    display: none;
+  }
+}
+
+/* —— 4. Depth —— */
+.hero-campaign__plates-layer {
+  position: absolute;
+  inset: 0;
+}
+.hero-portrait__depth {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* —— 5. Touch response —— */
+.btn::after,
+.widget-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 26rem;
+  height: 26rem;
+  margin: -13rem 0 0 -13rem;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, var(--card-light), transparent 65%);
+  transform: translate(var(--lx, 0px), var(--ly, 0px));
+  transition: opacity var(--t-touch) var(--ease);
+}
+:root {
+  --card-light: rgba(18, 101, 255, 0.09);
+}
+.dark {
+  --card-light: rgba(120, 170, 255, 0.13);
+}
+.btn::after {
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem 0 0 -5.5rem;
+  background: radial-gradient(circle, var(--btn-glow-spot, rgba(255, 255, 255, 0.38)), transparent 65%);
+}
+/* :where keeps this weak, so a card can still set its own position. */
+:where(.widget-glass-card) {
+  position: relative;
+  overflow: clip;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+:where(.learning-journey-premium__nav-btn, .answer-studio-premium__nav-btn, .theme-toggle-button, .site-header__menu-btn, .widget-segmented__btn):active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover::after,
+  .widget-glass-card[data-lit]::after {
+    opacity: 1;
+  }
+  .btn:hover:not(:active) {
+    transform: none;
+  }
+  .widget-glass-card {
+    transition: transform var(--t-touch) var(--ease);
+  }
+  .widget-glass-card[data-lit] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+.btn {
+  transition: transform var(--t-touch) var(--ease);
+}
+/* Links draw their underline from the left. */
+:is(.pg-link, .link-u, .footer-premium__link, .site-header__link) {
+  position: relative;
+}
+:is(.pg-link, .link-u, .footer-premium__link, .site-header__link)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 300ms var(--ease);
+}
+.pg-link::after {
+  bottom: 0.55rem;
+}
+/* Same place as the active page marker, which takes over on the current page. */
+.site-header__link::after {
+  bottom: -0.55rem;
+  height: 2px;
+  opacity: 0.35;
+}
+.site-header__link[aria-current="page"]::after {
+  content: none;
+}
+:is(.pg-link, .link-u, .footer-premium__link, .site-header__link):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+/* —— 6. Page change —— */
+.site-header {
+  view-transition-name: site-header;
+}
+/* The theme switch fades the whole page, header included. */
+.theme-switching .site-header {
+  view-transition-name: none;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-fade 180ms linear reverse both;
+}
+::view-transition-new(.page) {
+  animation: page-fade 420ms var(--ease) 60ms both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* —— Header: shrinks once you scroll. Only transforms, so nothing below it moves. —— */
+.site-header {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.site-header::before,
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+  transform-origin: 50% 0;
+  transition: transform 600ms var(--ease);
+}
+.site-header::after {
+  top: auto;
+  height: 1px;
+  background: var(--header-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header > .shell {
+  position: relative;
+  pointer-events: auto;
+  transition: transform 600ms var(--ease);
+}
+.site-header > .shell > * {
+  transition: transform 600ms var(--ease);
+}
+.site-header > .shell > :first-child {
+  transform-origin: 0 50%;
+}
+.site-header > .shell > :last-child {
+  transform-origin: 100% 50%;
+}
+.site-header--scrolled {
+  --shrink: 0.75rem;
+}
+.site-header--scrolled::before {
+  transform: scaleY(0.8333);
+}
+.site-header--scrolled::after {
+  transform: translateY(calc(var(--shrink) * -1));
+}
+.site-header--scrolled > .shell {
+  transform: translateY(calc(var(--shrink) / -2));
+}
+.site-header--scrolled > .shell > * {
+  transform: scale(0.94);
+}
+@media (max-width: 767px) {
+  .site-header--scrolled {
+    --shrink: 0.625rem;
+  }
+  .site-header--scrolled::before {
+    transform: scaleY(0.8438);
+  }
+}
+.site-header__marker {
+  position: absolute;
+  left: 0;
+  bottom: -0.55rem;
+  width: 100px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-hot);
+  transform-origin: 0 50%;
+}
+
+/* —— Reduced motion: everything shows at once —— */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  .ink {
+    stroke-dashoffset: 0 !important;
+  }
+  .ink-x,
+  .ink-y {
+    transform: none !important;
+  }
+}

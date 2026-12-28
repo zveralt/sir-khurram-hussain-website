@@ -1,5 +1,6 @@
 import { Lightbulb } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { Draw } from "@/components/motion/Draw";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
@@ -28,7 +29,7 @@ const WHY: Record<(typeof METHOD_STEPS)[number]["id"], string> = {
 
 export default function HowHeTeachesPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="How he teaches"
         title="Understand it first."
@@ -42,7 +43,8 @@ export default function HowHeTeachesPage() {
         <Section id="movements" eyebrow="The method" title="Four movements." accent="One discipline.">
           <ol className="pg-moves">
             {METHOD_STEPS.map((s) => (
-              <li key={s.id} className="pg-move" data-reveal>
+              <li key={s.id}>
+                <Draw className="pg-move" to={0.5}>
                 <div className="widget-glass-card pg-move__art" aria-hidden>
                   <MethodIllustration kind={s.illustration} />
                 </div>
@@ -54,6 +56,7 @@ export default function HowHeTeachesPage() {
                   <strong>Why it matters</strong>
                   {WHY[s.id]}
                 </p>
+                </Draw>
               </li>
             ))}
           </ol>
@@ -62,7 +65,7 @@ export default function HowHeTeachesPage() {
         <section id="beliefs" className="section-anchor section-premium section-premium--alt pg-section">
           <div className="pg-section__glow" aria-hidden />
           <div className="shell">
-            <figure className="pg-quote" data-reveal>
+            <figure className="pg-quote">
               <blockquote cite={TIMES_OF_YOUTH_URL}>
                 <p>
                   “Education is an art; the art of learning, the art of implementing, <em>the art of understanding.”</em>
@@ -76,15 +79,15 @@ export default function HowHeTeachesPage() {
               </figcaption>
             </figure>
             <ul className="pg-beliefs">
-              <li data-reveal>
+              <li>
                 <h3>Meaning before memory</h3>
                 <p>Students learn why an answer earns marks before they practise writing it.</p>
               </li>
-              <li data-reveal>
+              <li>
                 <h3>One step, then the next</h3>
                 <p>Concept, then composition, then timed work. Nothing is left to cram at the end.</p>
               </li>
-              <li data-reveal>
+              <li>
                 <h3>Writing is a habit</h3>
                 <p>A clear answer under time comes from writing every week, on campus and online.</p>
               </li>
@@ -95,6 +98,6 @@ export default function HowHeTeachesPage() {
         <AnswerStudio />
         <LearningJourney />
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

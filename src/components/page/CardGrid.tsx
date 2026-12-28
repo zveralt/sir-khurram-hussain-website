@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import type { CSSProperties } from "react";
 
 export type InfoCard = {
   icon: LucideIcon;
@@ -27,8 +26,6 @@ export function CardGrid({
         <li
           key={title}
           className="widget-glass-card pg-card"
-          data-reveal
-          style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
         >
           <span className="pg-card__icon" aria-hidden>
             <Icon strokeWidth={1.5} />

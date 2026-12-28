@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Draw } from "@/components/motion/Draw";
 import {
-  type CSSProperties,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -78,6 +78,9 @@ function QuoteBody() {
   );
 }
 
+/** How far down the screen the line has got to, from 0 (top) to 1. */
+const LINE_AT = 0.6;
+
 type TrackMetrics = {
   top: number;
   span: number;
@@ -85,11 +88,8 @@ type TrackMetrics = {
 };
 
 export function ManifestoSection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const anchorRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [inView, setInView] = useState(false);
-  const [fillHeight, setFillHeight] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [track, setTrack] = useState<TrackMetrics>({ top: 0, span: 1, centers: [0, 0, 0] });
@@ -114,23 +114,7 @@ export function ManifestoSection() {
 
   useLayoutEffect(() => {
     measureTrack();
-  }, [measureTrack, inView]);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
+  }, [measureTrack]);
 
   useEffect(() => {
     measureTrack();
@@ -147,33 +131,19 @@ export function ManifestoSection() {
       window.removeEventListener("resize", measureTrack);
       ro?.disconnect();
     };
-  }, [measureTrack, inView]);
+  }, [measureTrack]);
 
+  // The line's tip sits at LINE_AT of the screen, so a dot lights up as the line reaches it.
   useEffect(() => {
-    const timeline = timelineRef.current;
-    if (!timeline) return;
-
     const update = () => {
-      const items = timeline.querySelectorAll<HTMLElement>("[data-tenet]");
-      const vh = window.innerHeight;
-
-      let nextActive = 0;
-      items.forEach((el, i) => {
+      const at = window.innerHeight * LINE_AT;
+      const reached = anchorRefs.current.filter((el) => {
+        if (!el) return false;
         const r = el.getBoundingClientRect();
-        if (r.top <= vh * 0.58) nextActive = i;
-      });
-      setActiveIndex(nextActive);
-
-      const progressIndex = hoveredIndex ?? nextActive;
-
-      if (track.centers.length > 0) {
-        const start = track.centers[0] ?? track.top;
-        const activeCenter = track.centers[progressIndex] ?? start;
-        const height = Math.min(track.span, Math.max(0, activeCenter - start));
-        setFillHeight(height);
-      }
+        return r.top + r.height / 2 <= at;
+      }).length;
+      setActiveIndex(Math.max(0, reached - 1));
     };
-
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -181,15 +151,14 @@ export function ManifestoSection() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [track, hoveredIndex]);
+  }, []);
 
   const litIndex = hoveredIndex ?? activeIndex;
 
   return (
     <section
-      ref={sectionRef}
       id="manifesto"
-      className={`section-anchor teaching-premium${inView ? " teaching-premium--inview" : ""}`}
+      className="section-anchor teaching-premium"
     >
       <div className="teaching-premium__scene" aria-hidden>
         <div className="teaching-premium__glow teaching-premium__glow--quote" />
@@ -203,14 +172,12 @@ export function ManifestoSection() {
       <div className="shell relative z-[1] teaching-premium__shell">
         <div className="teaching-premium__layout">
           <div className="teaching-premium__intro">
-            <p className="teaching-premium__eyebrow eyebrow" data-reveal>
+            <p className="teaching-premium__eyebrow eyebrow">
               <span className="teaching-premium__eyebrow-rule" aria-hidden />
               Teaching
             </p>
             <h2
               className="teaching-premium__title mt-5 font-heading font-semibold"
-              data-reveal
-              style={{ ["--reveal-delay" as string]: "80ms" }}
             >
               Education as an{" "}
               <span className="teaching-premium__title-accent">art of understanding.</span>
@@ -218,8 +185,6 @@ export function ManifestoSection() {
 
             <figure
               className="teaching-premium__quote-card mt-10"
-              data-reveal
-              style={{ ["--reveal-delay" as string]: "160ms" }}
             >
               <blockquote
                 className="teaching-premium__blockquote"
@@ -248,8 +213,6 @@ export function ManifestoSection() {
             <Link
               href="/how-he-teaches"
               className="teaching-premium__cta mt-10 inline-flex btn btn-ghost"
-              data-reveal
-              style={{ ["--reveal-delay" as string]: "240ms" }}
             >
               See how he teaches <span className="arrow">→</span>
             </Link>
@@ -260,21 +223,16 @@ export function ManifestoSection() {
               className={`teaching-premium__rail-geometry${geometryReady ? " is-ready" : ""}`}
               aria-hidden
             >
-              <div
+              <Draw
                 className="teaching-premium__track"
-                style={
-                  {
-                    top: `${track.top}px`,
-                    height: `${track.span}px`,
-                  } as CSSProperties
-                }
+                style={{ top: track.top, height: track.span }}
+                from={LINE_AT}
+                to={LINE_AT}
+                end="end"
               >
                 <div className="teaching-premium__track-line" />
-                <div
-                  className="teaching-premium__track-fill"
-                  style={{ height: `${fillHeight}px` }}
-                />
-              </div>
+                <div className="teaching-premium__track-fill ink-y" />
+              </Draw>
               {geometryReady &&
                 track.centers.map((centerY, i) => {
                 const reached = activeIndex >= i;
@@ -296,7 +254,6 @@ export function ManifestoSection() {
                     key={t.n}
                     data-tenet
                     className={`teaching-premium__tenet${isLit ? " is-lit" : ""}`}
-                    style={{ ["--tenet-i" as string]: String(i) }}
                     onMouseEnter={() => setHoveredIndex(i)}
                     onMouseLeave={() => setHoveredIndex(null)}
                   >

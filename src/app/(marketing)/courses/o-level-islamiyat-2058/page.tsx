@@ -1,5 +1,6 @@
 import { BookOpen, CalendarCheck, FileText, GraduationCap, Library, PenLine, Timer } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { Draw } from "@/components/motion/Draw";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function IslamiyatCoursePage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         eyebrow="The course"
@@ -81,7 +82,7 @@ export default function IslamiyatCoursePage() {
         >
           <div className="pg-papers">
             {PAPERS.map((p) => (
-              <article key={p.n} className="widget-glass-card pg-paper" data-reveal>
+              <article key={p.n} className="widget-glass-card pg-paper">
                 <div className="pg-paper__head">
                   <span aria-hidden>{p.n}</span>
                   <h3>Paper {p.n}</h3>
@@ -113,7 +114,7 @@ export default function IslamiyatCoursePage() {
               </article>
             ))}
           </div>
-          <div className="widget-glass-card pg-marks" data-reveal>
+          <Draw className="widget-glass-card pg-marks">
             <h3>Where the marks come from</h3>
             <div className="pg-marks__bar" aria-hidden>
               <span />
@@ -129,7 +130,7 @@ export default function IslamiyatCoursePage() {
                 <p>Explaining why they matter in Islam and in Muslims’ lives.</p>
               </div>
             </div>
-          </div>
+          </Draw>
           <p className="pg-source">
             Paper details from the{" "}
             <a href={SYLLABUS_PDF} target="_blank" rel="noopener noreferrer">
@@ -146,24 +147,24 @@ export default function IslamiyatCoursePage() {
           accent="Weekdays to write."
           lede="Classes stay clear of school days, with time in between to practise."
         >
-          <div className="pg-week">
-            <div className="pg-day" data-reveal>
+          <Draw className="pg-week" to={0.5}>
+            <div className="pg-day">
               <h3>Monday to Thursday</h3>
               <p>Revise the topic and finish the week’s written practice.</p>
             </div>
-            <div className="pg-day pg-day--extra" data-reveal>
+            <div className="pg-day pg-day--extra">
               <h3>Friday</h3>
               <p>Extra classes.</p>
             </div>
-            <div className="pg-day pg-day--on" data-reveal>
+            <div className="pg-day pg-day--on">
               <h3>Saturday</h3>
               <p>Class day: concept, source, then answer.</p>
             </div>
-            <div className="pg-day pg-day--on" data-reveal>
+            <div className="pg-day pg-day--on">
               <h3>Sunday</h3>
               <p>Class day at every campus and online.</p>
             </div>
-          </div>
+          </Draw>
         </Section>
 
         <Section
@@ -187,6 +188,6 @@ export default function IslamiyatCoursePage() {
 
         <FaqSection items={COURSE_FAQ} title="About" accent="the course." />
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

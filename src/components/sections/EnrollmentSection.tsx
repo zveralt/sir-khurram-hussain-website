@@ -5,7 +5,6 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { NextBatchesCard, ENQUIRY_BATCH_STORAGE_KEY } from "@/components/sections/NextBatchesCard";
 import { ENQUIRY_COURSE_STORAGE_KEY } from "@/lib/enquiry-course";
 import { SectionScene } from "@/components/ui/SectionScene";
-import { useSectionInView } from "@/hooks/useSectionInView";
 import { hasBatches } from "@/lib/site-config";
 import { DeliveryFallback } from "@/components/forms/DeliveryFallback";
 import { siteConfig } from "@/lib/site-config";
@@ -26,7 +25,6 @@ export function EnrollmentSection({
   asPage = false,
 }: Props) {
   const Heading = asPage ? "h1" : "h2";
-  const { sectionRef, inView } = useSectionInView();
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [message, setMessage] = useState<string | null>(null);
   /** The typed details, kept for the email link when delivery fails. */
@@ -176,16 +174,13 @@ export function EnrollmentSection({
 
   return (
     <section
-      ref={sectionRef}
       id={sectionId}
-      className={`section-anchor section-premium enquire-premium section-premium--deeper${asPage ? " pg-book-page" : ""}${
-        inView ? " section-premium--inview" : ""
-      }`}
+      className={`section-anchor section-premium enquire-premium section-premium--deeper${asPage ? " pg-book-page" : ""}`}
     >
       <SectionScene />
       <div className="shell section-premium__shell">
         <div className="enquire-premium__layout">
-          <div className="enquire-premium__copy" data-premium-reveal>
+          <div className="enquire-premium__copy">
             <p className="section-premium__eyebrow eyebrow">Free orientation class</p>
             <Heading className="section-premium__title enquire-premium__title font-display font-semibold">
               <span className="section-premium__title-line">Your first class</span>{" "}
@@ -214,8 +209,6 @@ export function EnrollmentSection({
             {hasBatches() ? <NextBatchesCard /> : null}
             <div
               className="section-premium__glass-card enquire-premium__form-card"
-              data-premium-reveal
-              style={{ ["--reveal-delay" as string]: "120ms" }}
             >
               {status === "success" ? (
                 <div ref={resultRef} className="enquire-premium__success" role="status">

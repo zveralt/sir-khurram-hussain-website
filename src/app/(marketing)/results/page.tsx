@@ -1,5 +1,5 @@
 import { BookMarked, ListChecks, MessageSquareText, Timer, Trophy } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
@@ -19,7 +19,7 @@ export const metadata = pageMeta({
 
 export default function ResultsPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="Results"
         title="A* students."
@@ -68,6 +68,6 @@ export default function ResultsPage() {
           />
         </Section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

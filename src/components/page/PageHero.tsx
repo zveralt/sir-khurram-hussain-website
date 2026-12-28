@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Depth } from "@/components/motion/Depth";
+import { HeadlineReveal } from "@/components/motion/HeadlineReveal";
 import { Emblem, type EmblemProps } from "@/components/page/Emblem";
 
 type Props = {
@@ -24,13 +26,12 @@ export function PageHero({ eyebrow, title, accent, lede, actions, facts, emblem,
         <div className="pg-hero__copy">
           <p className="widget-section-header__eyebrow">{eyebrow}</p>
           <h1 className="pg-hero__title">
-            {title}
-            {accent ? (
-              <>
-                {" "}
-                <span className="pg-hero__accent">{accent}</span>
-              </>
-            ) : null}
+            <HeadlineReveal
+              lines={[
+                { text: title },
+                ...(accent ? [{ text: <span className="pg-hero__accent">{accent}</span> }] : []),
+              ]}
+            />
           </h1>
           {lede ? <p className="pg-hero__lede">{lede}</p> : null}
           {actions ? <div className="pg-hero__actions">{actions}</div> : null}
@@ -42,7 +43,11 @@ export function PageHero({ eyebrow, title, accent, lede, actions, facts, emblem,
             </ul>
           ) : null}
         </div>
-        {hasVisual ? <div className="pg-hero__visual">{visual ?? (emblem ? <Emblem {...emblem} /> : null)}</div> : null}
+        {hasVisual ? (
+          <Depth shift={44} className="pg-hero__visual">
+            {visual ?? (emblem ? <Emblem {...emblem} /> : null)}
+          </Depth>
+        ) : null}
       </div>
     </header>
   );

@@ -87,7 +87,7 @@
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
+    transition: opacity 0.25s ease;
   }
   .course-card:focus-within .course-card__cover-panel,
   .course-card--open .course-card__cover-panel {

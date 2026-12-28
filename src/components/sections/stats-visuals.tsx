@@ -1,22 +1,21 @@
-"use client";
-
-type Drawn = { drawn: boolean };
+import type { CSSProperties } from "react";
 
 const stroke = {
   strokeWidth: 1.5,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   pathLength: 1,
+  className: "ink",
 };
 
-export function CampusPins({ drawn }: Drawn) {
+export function CampusPins() {
   const pins = [0, 1, 2, 3, 4].map((i) => {
     const x = 16 + i * 32;
     const lift = Math.sin((i / 4) * Math.PI) * 10;
     return { x, y: 30 - lift };
   });
   return (
-    <svg viewBox="0 0 160 72" className={`stats-visual${drawn ? " is-drawn" : ""}`} aria-hidden>
+    <svg viewBox="0 0 160 72" className="stats-visual" aria-hidden>
       {pins.map((pin, i) => (
         <g key={pin.x} transform={`translate(${pin.x - 8} ${pin.y - 4})`}>
           <path
@@ -37,6 +36,7 @@ export function CampusPins({ drawn }: Drawn) {
             fill="none"
             strokeWidth="1.5"
             pathLength={1}
+            className="ink"
           />
         </g>
       ))}
@@ -45,9 +45,9 @@ export function CampusPins({ drawn }: Drawn) {
 }
 
 /** Ten bars, one per year. */
-export function YearBars({ drawn }: Drawn) {
+export function YearBars() {
   return (
-    <svg viewBox="0 0 160 72" className={`stats-visual${drawn ? " is-drawn" : ""}`} aria-hidden>
+    <svg viewBox="0 0 160 72" className="stats-visual" aria-hidden>
       {Array.from({ length: 10 }, (_, i) => {
         const h = 14 + i * 5.4;
         const tone = i % 2 === 0 ? "var(--widget-blue)" : "var(--widget-emerald)";
@@ -56,6 +56,7 @@ export function YearBars({ drawn }: Drawn) {
             key={i}
             x={2 + i * 15}
             y={68 - h}
+            style={{ "--a": i * 0.05, "--b": 0.5 + i * 0.05 } as CSSProperties}
             width="9"
             height={h}
             rx="2"
@@ -63,6 +64,7 @@ export function YearBars({ drawn }: Drawn) {
             fill={`color-mix(in srgb, ${tone} 14%, transparent)`}
             strokeWidth="1.5"
             pathLength={1}
+            className="ink"
           />
         );
       })}
@@ -70,7 +72,7 @@ export function YearBars({ drawn }: Drawn) {
   );
 }
 
-export function SyllabusNodes({ drawn }: Drawn) {
+export function SyllabusNodes() {
   const cx = 36;
   const cy = 36;
   const r = 26;
@@ -79,7 +81,7 @@ export function SyllabusNodes({ drawn }: Drawn) {
     return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, i };
   });
   return (
-    <svg viewBox="0 0 160 72" className={`stats-visual${drawn ? " is-drawn" : ""}`} aria-hidden>
+    <svg viewBox="0 0 160 72" className="stats-visual" aria-hidden>
       {nodes.map((node) => (
         <line
           key={`l-${node.i}`}
@@ -90,6 +92,7 @@ export function SyllabusNodes({ drawn }: Drawn) {
           stroke={node.i % 2 === 0 ? "var(--widget-blue)" : "var(--widget-emerald)"}
           strokeWidth="1.5"
           pathLength={1}
+            className="ink"
         />
       ))}
       <circle
@@ -100,6 +103,7 @@ export function SyllabusNodes({ drawn }: Drawn) {
         fill="color-mix(in srgb, var(--widget-emerald) 18%, transparent)"
         strokeWidth="1.5"
         pathLength={1}
+            className="ink"
       />
       {nodes.map((node) => (
         <circle
@@ -115,6 +119,7 @@ export function SyllabusNodes({ drawn }: Drawn) {
           }
           strokeWidth="1.5"
           pathLength={1}
+            className="ink"
         />
       ))}
     </svg>

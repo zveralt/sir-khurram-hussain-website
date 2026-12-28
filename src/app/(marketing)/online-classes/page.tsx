@@ -1,5 +1,5 @@
 import { CalendarCheck, MessageCircle, MonitorPlay, PenLine } from "lucide-react";
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
@@ -30,7 +30,7 @@ const ROWS: [string, string, string][] = [
 
 export default function OnlineClassesPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero
         eyebrow="Online classes"
         title="Same teacher."
@@ -71,7 +71,7 @@ export default function OnlineClassesPage() {
           title="On campus or online."
           accent="The same course."
         >
-          <div className="widget-glass-card" data-reveal>
+          <div className="widget-glass-card">
             <table className="pg-versus">
               <thead>
                 <tr>
@@ -96,6 +96,6 @@ export default function OnlineClassesPage() {
         </Section>
         <FaqSection items={ONLINE_FAQ} title="Joining" accent="online." />
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

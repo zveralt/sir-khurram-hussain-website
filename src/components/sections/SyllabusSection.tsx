@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TopicMap } from "@/components/page/TopicMap";
 import { SectionScene } from "@/components/ui/SectionScene";
-import { useSectionInView } from "@/hooks/useSectionInView";
 import { GlassCard, SectionHeader, SegmentedControl } from "@/components/widgets";
 import { subtopicChipsForNode } from "@/data/syllabus-2058";
 import {
@@ -16,7 +15,6 @@ import {
 import { SYLLABUS_NODES, type SyllabusNode } from "@/lib/syllabus";
 
 export function SyllabusSection() {
-  const { sectionRef, inView } = useSectionInView();
   const [filter, setFilter] = useState<SyllabusCategoryKey>("all");
   const [mapView, setMapView] = useState(false);
 
@@ -27,9 +25,8 @@ export function SyllabusSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="syllabus"
-      className={`section-anchor section-premium syllabus-section${inView ? " section-premium--inview" : ""}`}
+      className="section-anchor section-premium syllabus-section"
     >
       <SectionScene />
       <div className="shell section-premium__shell py-20 lg:py-28">

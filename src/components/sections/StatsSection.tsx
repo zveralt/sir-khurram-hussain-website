@@ -1,8 +1,4 @@
-"use client";
-
-import { useSectionInView } from "@/hooks/useSectionInView";
-import { useCountUp } from "@/hooks/useCountUp";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { Draw } from "@/components/motion/Draw";
 import { GlassCard } from "@/components/widgets";
 import { CampusPins, SyllabusNodes, YearBars } from "@/components/sections/stats-visuals";
 import { StatsStatement } from "@/components/sections/StatsStatement";
@@ -11,9 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 type VisualKind = "years" | "pins" | "nodes";
 
 export function StatsSection() {
-  const { sectionRef, inView } = useSectionInView();
   const hs = siteConfig.headlineStats;
-  const reduced = usePrefersReducedMotion();
 
   const items: { key: string; value: number; suffix?: string; label: string; visual: VisualKind }[] = [];
   for (const [key, visual] of [
@@ -31,11 +25,8 @@ export function StatsSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="stats"
-      className={`section-anchor section-premium section-premium--alt stats-section${
-        inView ? " section-premium--inview" : ""
-      }`}
+      className="section-anchor section-premium section-premium--alt stats-section"
     >
       <div className="stats-section__glow" aria-hidden />
       <div className="shell section-premium__shell">
@@ -56,20 +47,18 @@ export function StatsSection() {
           </div>
 
           <ul className="stats-section__grid" data-count={items.length}>
-            {items.map((item, index) => (
-              <li key={item.key} style={{ ["--i" as string]: index }}>
+            {items.map((item) => (
+              <li key={item.key}>
                 <StatsFact
                   value={item.value}
                   suffix={item.suffix}
                   label={item.label}
                   visual={item.visual}
-                  active={inView}
-                  reduced={reduced}
                 />
               </li>
             ))}
           </ul>
-              <StatsStatement text={statement} />
+          <StatsStatement text={statement} />
         </div>
       </div>
     </section>
@@ -81,28 +70,20 @@ function StatsFact({
   suffix,
   label,
   visual,
-  active,
-  reduced,
 }: {
   value: number;
   suffix?: string;
   label: string;
   visual: VisualKind;
-  active: boolean;
-  reduced: boolean;
 }) {
-  const counted = useCountUp(value, active && !reduced);
-  const display = reduced ? value : counted;
-  const drawn = reduced || active;
-
   return (
     <GlassCard className="stats-card" padding="md">
-      <div className="stats-card__art">
-        {visual === "pins" ? <CampusPins drawn={drawn} /> : null}
-        {visual === "years" ? <YearBars drawn={drawn} /> : null}
-        {visual === "nodes" ? <SyllabusNodes drawn={drawn} /> : null}
-      </div>
-      <p className="stats-card__value font-display">{display}{suffix}</p>
+      <Draw className="stats-card__art">
+        {visual === "pins" ? <CampusPins /> : null}
+        {visual === "years" ? <YearBars /> : null}
+        {visual === "nodes" ? <SyllabusNodes /> : null}
+      </Draw>
+      <p className="stats-card__value font-display">{value}{suffix}</p>
       <h3 className="stats-card__title font-display">{label}</h3>
     </GlassCard>
   );

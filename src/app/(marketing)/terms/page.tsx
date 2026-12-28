@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PageBody } from "@/components/page/PageBody";
 import { PageHero } from "@/components/page/PageHero";
 import { pageMeta } from "@/lib/page-meta";
@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 // TODO(client): review this page before launch.
 export default function TermsPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <PageHero eyebrow="Terms" title="Terms of use." accent="Kept short." lede="Last updated December 2026." />
       <PageBody strip={false}>
       <section>
@@ -43,6 +43,6 @@ export default function TermsPage() {
         </div>
       </section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

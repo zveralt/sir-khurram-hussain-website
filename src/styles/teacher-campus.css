@@ -165,7 +165,7 @@
     height: 2px;
     border-radius: 1px;
     background: var(--accent-hot);
-    transition: transform 0.25s ease, width 0.25s ease;
+    transition: transform 0.25s ease;
   }
   .meet-teacher__panels {
     display: grid;
@@ -193,7 +193,7 @@
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 0 100%;
-    transition: background-size 0.25s ease;
+    transition: none;
   }
   .meet-teacher__link:hover,
   .meet-teacher__link:focus-visible {

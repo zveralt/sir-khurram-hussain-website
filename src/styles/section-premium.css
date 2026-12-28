@@ -172,7 +172,7 @@
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 0 100%;
-    transition: background-size 0.25s ease-out, color 0.2s ease;
+    transition: color 0.2s ease;
   }
   .section-premium__link:hover,
   .section-premium__link:focus-visible {
@@ -191,9 +191,7 @@
     backdrop-filter: blur(12px);
     box-shadow: var(--card-shadow, var(--shadow));
     transition:
-      transform 0.3s ease-out,
-      border-color 0.3s ease-out,
-      box-shadow 0.3s ease-out;
+      transform 0.3s ease-out, border-color 0.3s ease-out;
   }
   .section-premium__glass-card::before {
     content: "";
@@ -346,31 +344,7 @@
     letter-spacing: 0.08em;
     color: var(--fg-subtle);
   }
-  @keyframes section-premium-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  .section-premium:not(.section-premium--inview) [data-premium-reveal] {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  .section-premium--inview [data-premium-reveal] {
-    animation: section-premium-reveal 0.6s ease-out both;
-    animation-delay: var(--reveal-delay, 0ms);
-  }
   @media (prefers-reduced-motion: reduce) {
-    .section-premium--inview [data-premium-reveal],
-    .section-premium:not(.section-premium--inview) [data-premium-reveal] {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
     .section-premium__glass-card:hover {
       transform: none;
     }
@@ -573,7 +547,7 @@
     background: var(--input-bg);
     color: var(--fg);
     font-size: 0.95rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
   }
   .faq-premium__search:focus {
     outline: none;
@@ -762,7 +736,7 @@
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 0 100%;
-    transition: background-size 0.25s ease-out;
+    transition: none;
   }
   .two-doors-premium__contact-link:hover {
     background-size: 100% 1px;
@@ -883,7 +857,7 @@
     background: var(--input-bg);
     color: var(--fg);
     font-size: 0.95rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
   }
   textarea.enquire-premium__input {
     height: auto;
@@ -1272,32 +1246,6 @@
   .footer-premium__back-top:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
-  }
-  .enquire-premium:not(.section-premium--inview) [data-premium-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  .enquire-premium.section-premium--inview [data-premium-reveal] {
-    animation: enquire-rise 0.5s ease both;
-    animation-delay: var(--reveal-delay, 0ms);
-  }
-  @keyframes enquire-rise {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .enquire-premium.section-premium--inview [data-premium-reveal],
-    .enquire-premium:not(.section-premium--inview) [data-premium-reveal] {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
   }
 }
 

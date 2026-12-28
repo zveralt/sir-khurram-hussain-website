@@ -21,7 +21,7 @@ export function Section({ id, eyebrow, title, accent, lede, aside, alt, classNam
     >
       <div className="pg-section__glow" aria-hidden />
       <div className="shell pg-section__shell">
-        <div className="pg-head" data-reveal>
+        <div className="pg-head">
           <div>
             <p className="widget-section-header__eyebrow">{eyebrow}</p>
             <h2 className="widget-section-header__title">

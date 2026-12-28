@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { NavMarker } from "@/components/motion/NavMarker";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import { ORIENTATION_HREF } from "@/lib/admissions";
 import { mainNav } from "@/lib/navigation";
@@ -10,7 +11,11 @@ import { siteConfig } from "@/lib/site-config";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  // The header outlives the page, so the menu remembers where it was opened and closes when that changes.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  const setOpen = (next: boolean) => setOpenAt(next ? pathname : null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,7 +27,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenAt(null);
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -33,7 +38,7 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`site-header fixed inset-x-0 top-0 z-50${scrolled ? " site-header--scrolled" : ""}`}
+        className={`site-header fixed inset-x-0 top-0 z-50${scrolled && !open ? " site-header--scrolled" : ""}`}
       >
         <div className="shell flex h-16 md:h-[4.5rem] items-center gap-5 md:gap-6">
           <Link href="/" className="flex items-baseline gap-2.5 min-w-0 shrink-0" onClick={() => setOpen(false)}>
@@ -45,7 +50,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:flex flex-1 items-center justify-center gap-3 xl:gap-5">
+          <nav ref={navRef} aria-label="Primary" className="relative hidden lg:flex flex-1 items-center justify-center gap-3 xl:gap-5">
             {mainNav.map((l) => (
               <Link
                 key={l.href}
@@ -56,6 +61,7 @@ export function SiteHeader() {
                 {l.label}
               </Link>
             ))}
+            <NavMarker nav={navRef} pathname={pathname} />
           </nav>
 
           <div className="ml-auto flex items-center gap-2.5 shrink-0">
@@ -72,7 +78,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen(!open)}
             >
               <span className="relative block h-3 w-6">
                 <span

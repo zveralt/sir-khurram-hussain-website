@@ -1,21 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { useSectionInView } from "@/hooks/useSectionInView";
+import { Draw } from "@/components/motion/Draw";
 import { GlassCard } from "@/components/widgets";
 import { MethodIllustration } from "@/components/widgets/method-illustrations";
 import { METHOD_STEPS } from "@/lib/method";
 
 export function MethodSection() {
-  const { sectionRef, inView } = useSectionInView();
-
   return (
     <section
-      ref={sectionRef}
       id="approach"
-      className={`section-anchor section-premium method-section section-premium--alt${
-        inView ? " section-premium--inview" : ""
-      }`}
+      className="section-anchor section-premium method-section section-premium--alt"
     >
       <div className="method-section__glow" aria-hidden />
       <div className="shell section-premium__shell">
@@ -39,12 +32,12 @@ export function MethodSection() {
           </div>
 
           <ul className="method-section__steps">
-            {METHOD_STEPS.map((step) => (
+            {METHOD_STEPS.map((step, i) => (
               <li key={step.id}>
                 <GlassCard className="method-step-card" padding="md">
-                  <div className="method-step-card__art">
+                  <Draw className="method-step-card__art" to={0.62 - i * 0.05}>
                     <MethodIllustration kind={step.illustration} />
-                  </div>
+                  </Draw>
                   <div className="method-step-card__marker">
                     <span className="method-step-card__dot" aria-hidden />
                     <span className="method-step-card__num">{step.n}</span>

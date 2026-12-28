@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Depth } from "@/components/motion/Depth";
+import { HeadlineReveal } from "@/components/motion/HeadlineReveal";
 import { HeroPortraitDesktop } from "@/components/sections/HeroPortraitDesktop";
 import { portraits } from "@/lib/media";
 
@@ -7,7 +9,7 @@ export function HeroSection() {
   return (
     <section id="top" className="section-anchor hero-campaign hero-scope">
       {/* Lazy plus display:none on the other theme's plate means only one of the two downloads. */}
-      <div className="hero-campaign__plates" aria-hidden>
+      <Depth shift={150} className="hero-campaign__plates" layerClassName="hero-campaign__plates-layer">
         <Image
           src={portraits.heroBackground}
           alt=""
@@ -28,7 +30,7 @@ export function HeroSection() {
           sizes="(max-width: 767px) 150vw, 100vw"
           className="hero-campaign__plate hero-campaign__plate--light"
         />
-      </div>
+      </Depth>
       <div className="hero-campaign__backdrop" aria-hidden>
         <div className="hero-campaign__atmo hero-campaign__atmo--vertical" />
         <div className="hero-campaign__atmo hero-campaign__atmo--lateral" />
@@ -63,31 +65,23 @@ export function HeroSection() {
         <div className="hero-campaign__floor-cursor studio-grid-cursor max-md:hidden [@media(hover:none)]:hidden motion-reduce:hidden" />
       </div>
       <div className="hero-campaign__stage">
-        <div className="hero-copy hero-enter">
-          <p
-            className="hero-kicker hero-mobile-reveal"
-            style={{ ["--hero-reveal-delay" as string]: "0ms" }}
-          >
+        <div className="hero-copy">
+          <p className="hero-kicker">
             Cambridge O Level Islamiyat · 2058
           </p>
-          <h1
-            className="hero-title hero-mobile-reveal"
-            style={{ ["--hero-reveal-delay" as string]: "80ms" }}
-          >
-            <span className="hero-title__line">Sir Khurram</span>
-            <span className="hero-title__line">Hussain</span>
-            <span className="hero-title__line hero-title__line--accent">O Level Islamiyat</span>
+          <h1 className="hero-title">
+            <HeadlineReveal
+              lines={[
+                { text: "Sir Khurram", className: "hero-title__line" },
+                { text: "Hussain", className: "hero-title__line" },
+                { text: "O Level Islamiyat", className: "hero-title__line hero-title__line--accent" },
+              ]}
+            />
           </h1>
-          <p
-            className="hero-lede hero-mobile-reveal"
-            style={{ ["--hero-reveal-delay" as string]: "160ms" }}
-          >
+          <p className="hero-lede">
             10+ years teaching Cambridge Islamiyat at SKH and Veritas campuses, and online. Concept first, then sources, then written answers.
           </p>
-          <div
-            className="hero-actions hero-mobile-reveal"
-            style={{ ["--hero-reveal-delay" as string]: "240ms" }}
-          >
+          <div className="hero-actions">
             <Link href="/#register" className="btn btn-primary hero-btn-primary">
               Book free orientation class <span className="arrow">→</span>
             </Link>
@@ -99,10 +93,7 @@ export function HeroSection() {
 
         <HeroPortraitDesktop />
 
-        <aside
-          className="hero-rail hero-mobile-reveal"
-          style={{ ["--hero-reveal-delay" as string]: "320ms" }}
-        >
+        <aside className="hero-rail">
           <p>
             <span>Teaching</span>
             10+ years

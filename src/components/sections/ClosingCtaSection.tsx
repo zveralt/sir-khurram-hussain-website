@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useSectionInView } from "@/hooks/useSectionInView";
 import { ORIENTATION_HREF } from "@/lib/admissions";
 
 /** Booking strip that closes every page. */
@@ -10,16 +7,13 @@ export function ClosingCtaSection({
 }: {
   secondary?: { href: string; label: string };
 }) {
-  const { sectionRef, inView } = useSectionInView();
-
   return (
     <section
-      ref={sectionRef}
-      className={`section-anchor closing-cta-premium${inView ? " section-premium--inview" : ""}`}
+      className="section-anchor closing-cta-premium"
       aria-labelledby="closing-cta-heading"
     >
       <div className="shell">
-        <div className="closing-cta-premium__band" data-premium-reveal>
+        <div className="closing-cta-premium__band">
           <div className="closing-cta-premium__copy">
             <p className="closing-cta-premium__eyebrow">Free orientation class</p>
             <h2 id="closing-cta-heading" className="closing-cta-premium__title font-display">

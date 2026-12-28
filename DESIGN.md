@@ -39,7 +39,46 @@ Use only what is already in `src/lib/site-config.ts`. Never invent numbers, revi
 - No drawings of prophets or companions.
 - No Qur'anic text used as decoration.
 
+## Motion
+
+Movement shows how understanding is built. It is never there to decorate, and text people came to read is already on the page when they reach it.
+
+### The pieces
+
+Use these from `src/components/motion/`. Their styles are in `src/styles/motion.css`. Do not write a new one-off effect.
+
+| Piece | What it does | Limit |
+| --- | --- | --- |
+| `HeadlineReveal` | Lines rise out of a mask, one after another | The hero headline, once per page |
+| `Draw` | SVG strokes with the `ink` class draw as you scroll, and stop when you stop | Lines that mean something: a drawing, a path, a bar |
+| `ScrollScene` | The section holds still while its content changes | One per page |
+| `Depth` | A layer moves slightly slower than the page | Hero images |
+| `TouchResponse` | Cards light up and tilt, buttons press in | On everywhere already |
+| `PageTransition` | A soft fade between pages | Wrap every `page.tsx` in `(marketing)` |
+
+### The feel
+
+- Fast start, long soft landing: `var(--ease)` in CSS, `EASE` from `tokens.ts` in code. No springs, no bouncing.
+- 200ms for touch. 600 to 900ms for reveals.
+- Nothing loops forever.
+
+### The limits
+
+- No fade-up on sections, headings, paragraphs or cards.
+- Someone scrolling fast must never see an empty section. Only lines may be unfinished. Words and numbers are always there.
+- Animate only `transform`, `opacity`, `clip-path` and SVG strokes. Never width, height, position, shadow or blur.
+- With reduced motion switched on, everything shows at once and the scroll scene becomes a plain list.
+- A pinned scene must fit the screen below the header, and above the booking bar on phones. Check it at 1366 by 650 and 360 by 640. Below 640px tall it does not pin: that height is written in both `ScrollScene.tsx` and `motion.css`.
+- Cards wider than 480px, and cards with a form, table or tabs inside, light up but do not tilt.
+
+### The header
+
+- It lives in `(marketing)/layout.tsx`, not in the pages, so it stays still when the page changes.
+- It shrinks once you scroll, using transforms only, so nothing below it moves.
+- The active page marker (`NavMarker`) slides between links.
+
 ## Before you finish
 
 - Check phone (390px) and laptop (1440px), in light and dark.
+- Check once with reduced motion on, and once scrolling as fast as you can.
 - Merging to `master` updates the live site straight away. Open a pull request and let the owner merge it.

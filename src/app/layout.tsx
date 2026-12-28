@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, Inter, Sora, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { ButtonGlowProvider } from "@/components/effects/ButtonGlowProvider";
-import { RevealObserver } from "@/components/RevealObserver";
+import { TouchResponse } from "@/components/motion/TouchResponse";
 import { defaultDescription, siteName, siteUrl } from "@/lib/site";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -79,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${bricolageGrotesque.variable} ${spaceGrotesk.variable} ${sora.variable} ${inter.variable} ${ibmPlexMono.variable} h-full`}
       suppressHydrationWarning
     >
@@ -89,7 +89,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{
             __html: `(function(){
   var d = document.documentElement;
-  d.classList.add('js-reveal');
   try {
     var saved = localStorage.getItem('theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -107,8 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
-        <ButtonGlowProvider />
-        <RevealObserver />
+        <TouchResponse />
       </body>
     </html>
   );

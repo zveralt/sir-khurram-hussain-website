@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/layout/MarketingShell";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { BookButton } from "@/components/page/BookButton";
 import { FaqList } from "@/components/page/FaqList";
 import { PageBody } from "@/components/page/PageBody";
@@ -25,7 +25,7 @@ const jsonLd = {
 
 export default function FaqPage() {
   return (
-    <MarketingShell>
+    <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         eyebrow="Questions"
@@ -57,6 +57,6 @@ export default function FaqPage() {
           </div>
         </section>
       </PageBody>
-    </MarketingShell>
+    </PageTransition>
   );
 }

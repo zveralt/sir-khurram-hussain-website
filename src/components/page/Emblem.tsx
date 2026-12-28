@@ -64,7 +64,7 @@ export function Emblem({ icon: Icon, points, lit }: EmblemProps) {
               cy={cy}
               r={isLit(i) ? 5.5 : 3.5}
               className={`pg-emblem__point${isLit(i) ? " is-lit" : ""}`}
-              style={{ animationDelay: `${700 + i * 45}ms` }}
+              style={{ animationDelay: `${300 + i * 40}ms` }}
             />
           );
         })}
