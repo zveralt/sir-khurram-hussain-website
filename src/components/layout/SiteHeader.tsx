@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
-import { admissionsHeaderNav } from "@/lib/navigation";
+import { ORIENTATION_HREF } from "@/lib/admissions";
+import { mainNav } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -35,18 +38,19 @@ export function SiteHeader() {
         <div className="shell flex h-16 md:h-[4.5rem] items-center gap-5 md:gap-6">
           <Link href="/" className="flex items-baseline gap-2.5 min-w-0 shrink-0" onClick={() => setOpen(false)}>
             <span className="site-header__logo font-heading text-[0.98rem] sm:text-[1.06rem] font-semibold tracking-[-0.02em]">
-              KHURRAM HUSSAIN
+              SIR KHURRAM HUSSAIN
             </span>
-            <span className="site-header__studio hidden lg:inline font-mono text-[0.65rem] uppercase tracking-[0.18em]">
-              Studio
+            <span className="site-header__studio hidden xl:inline font-mono text-[0.65rem] uppercase tracking-[0.18em]">
+              Islamiyat
             </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex flex-1 items-center justify-center gap-3 xl:gap-5">
-            {admissionsHeaderNav.map((l) => (
+            {mainNav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
                 className="site-header__link relative whitespace-nowrap text-[0.68rem] xl:text-[0.72rem] font-medium tracking-[0.08em] uppercase"
               >
                 {l.label}
@@ -57,16 +61,10 @@ export function SiteHeader() {
           <div className="ml-auto flex items-center gap-2.5 shrink-0">
             <ThemeToggleButton />
             <Link
-              href={siteConfig.lms.studentLoginUrl}
-              className="site-header__portal hidden sm:inline text-[0.75rem] font-medium uppercase tracking-[0.08em] hover:text-[var(--header-link-hover)]"
+              href={ORIENTATION_HREF}
+              className="site-header__catalogue btn btn-primary hidden lg:inline-flex"
             >
-              Student login
-            </Link>
-            <Link
-              href="/#register"
-              className="site-header__catalogue btn btn-primary !min-h-12 !px-4 !py-2 text-[0.68rem] !rounded-lg hidden lg:inline-flex"
-            >
-              Register <span className="arrow">→</span>
+              Free class <span className="arrow">→</span>
             </Link>
             <button
               type="button"
@@ -97,12 +95,12 @@ export function SiteHeader() {
       >
         <nav aria-label="Mobile" className="shell flex h-full flex-col pt-8 pb-10 overflow-y-auto">
           <ul className="flex-1">
-            {admissionsHeaderNav.map((l, i) => (
+            {mainNav.map((l, i) => (
               <li key={l.href} className="border-b border-line">
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between py-4 font-display text-[2rem] font-semibold leading-none text-fg"
+                  className="flex items-baseline justify-between py-4 font-display text-[1.7rem] font-semibold leading-none text-fg"
                 >
                   {l.label}
                   <span className="font-mono text-[0.7rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -110,18 +108,20 @@ export function SiteHeader() {
               </li>
             ))}
             <li className="border-b border-line">
-              <Link
+              <a
                 href={siteConfig.lms.studentLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between py-4 font-display text-[2rem] font-semibold leading-none text-fg"
+                className="flex items-baseline justify-between py-4 font-display text-[1.7rem] font-semibold leading-none text-fg"
               >
                 Student login
-                <span className="font-mono text-[0.7rem] text-muted">07</span>
-              </Link>
+                <span className="font-mono text-[0.7rem] text-muted">{String(mainNav.length + 1).padStart(2, "0")}</span>
+              </a>
             </li>
           </ul>
-          <Link href="/#register" onClick={() => setOpen(false)} className="btn btn-primary w-full min-h-12 mt-6">
-            Register <span className="arrow">→</span>
+          <Link href={ORIENTATION_HREF} onClick={() => setOpen(false)} className="btn btn-primary w-full min-h-12 mt-6">
+            Book a free class <span className="arrow">→</span>
           </Link>
         </nav>
       </div>

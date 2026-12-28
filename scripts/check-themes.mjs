@@ -8,21 +8,23 @@ import { createServer } from "node:net";
 import { PNG } from "pngjs";
 import { chromium } from "playwright";
 
-const ROUTES = [
+const DEFAULT_ROUTES = [
   "/",
+  "/courses/o-level-islamiyat-2058",
+  "/how-he-teaches",
+  "/results",
+  "/fees",
+  "/online-classes",
+  "/library",
+  "/past-papers",
   "/about",
-  "/philosophy",
-  "/syllabus-map",
   "/faq",
-  "/expertise",
-  "/resources",
-  "/contact",
-  "/store",
-  "/portal",
-  "/portal?demo=student",
-  "/portal?demo=parent",
-  "/portal?demo=teacher",
+  "/book",
+  "/privacy",
+  "/terms",
 ];
+// ROUTES="/,/fees" limits a run to a few pages.
+const ROUTES = process.env.ROUTES ? process.env.ROUTES.split(",") : DEFAULT_ROUTES;
 const VIEWPORTS = [
   { name: "1440", width: 1440, height: 900 },
   { name: "375", width: 375, height: 812 },
@@ -346,7 +348,7 @@ async function main() {
     await waitForHttp(base);
   }
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
   const rows = [];
   try {
     for (const theme of THEMES) {

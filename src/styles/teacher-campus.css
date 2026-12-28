@@ -31,7 +31,7 @@
   }
   @media (min-width: 1024px) {
     .meet-teacher__media {
-      width: min(100%, 460px, 780px);
+      width: min(100%, 440px);
       margin-inline: 0;
     }
   }
@@ -57,7 +57,7 @@
     inset: 12px -12px -12px 12px;
     border: 1px solid var(--card-border);
     border-radius: 28px;
-    opacity: 0.45;
+    opacity: 0.35;
     pointer-events: none;
   }
   .meet-teacher__photo {
@@ -126,18 +126,28 @@
     font-size: 1rem;
     color: var(--fg-muted);
   }
+  .meet-teacher__panel-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
   .meet-teacher__tabs {
     position: relative;
     display: flex;
-    gap: 1.5rem;
+    align-items: flex-end;
+    gap: 1.75rem;
+    border-bottom: 1px solid var(--card-border);
   }
   .meet-teacher__tab {
     position: relative;
     border: 0;
     background: transparent;
-    padding: 0.35rem 0 0.55rem;
+    margin: 0;
+    padding: 0 0 0.8rem;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
     color: var(--fg-muted);
     cursor: pointer;
   }
@@ -150,9 +160,10 @@
   }
   .meet-teacher__tab-bar {
     position: absolute;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
     height: 2px;
+    border-radius: 1px;
     background: var(--accent-hot);
     transition: transform 0.25s ease, width 0.25s ease;
   }
@@ -198,23 +209,27 @@
   }
   .meet-teacher__step {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.75rem 1rem;
+    grid-template-columns: 1.75rem 1fr;
+    align-items: baseline;
+    gap: 0.15rem 0.85rem;
   }
   .meet-teacher__step-num {
     font-family: var(--font-mono);
     font-size: 0.68rem;
+    line-height: 1.35;
     letter-spacing: 0.12em;
     color: var(--widget-emerald);
-    padding-top: 0.2rem;
   }
   .meet-teacher__step-title {
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
     color: var(--fg);
   }
   .meet-teacher__step-body {
-    margin-top: 0.25rem;
+    margin: 0.4rem 0 0;
     font-size: 17px;
     line-height: 1.75;
     color: var(--fg-muted);

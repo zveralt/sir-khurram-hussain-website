@@ -1,21 +1,21 @@
 /* Widget kit tokens and shared primitives */
 
 :root {
-  --widget-glow: rgba(63, 191, 154, 0.2);
+  --widget-glow: rgba(137, 176, 208, 0.22);
   --widget-stroke: rgba(79, 140, 255, 0.42);
   --widget-card: var(--card);
-  --widget-emerald: #3fbf9a;
+  --widget-emerald: #89b0d0;
   --widget-blue: #2563eb;
   --widget-blue-soft: #8fb8ff;
 }
 
 :root:not(.dark) {
-  --widget-glow: rgba(15, 143, 107, 0.16);
+  --widget-glow: rgba(46, 78, 104, 0.16);
   --widget-stroke: rgba(37, 99, 235, 0.35);
   --widget-card: var(--card);
   --widget-blue: #062b83;
   --widget-blue-soft: #0753c7;
-  --widget-emerald: #0c7a58;
+  --widget-emerald: #2e4e68;
 }
 
 @layer components {

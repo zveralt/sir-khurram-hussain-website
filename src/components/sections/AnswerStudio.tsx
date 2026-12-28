@@ -321,8 +321,7 @@ export function AnswerStudio() {
                 <span className="answer-studio-premium__title-accent">is built.</span>
               </h2>
               <p className="answer-studio-premium__lede mt-5">
-                A demonstration of teaching sequence — not a mark scheme, guaranteed grade, or
-                examiner script. The illustrative prompt is educational, not a past paper.
+                Follow one question from the first read to the finished answer, the way it is taught in class.
               </p>
             </header>
 

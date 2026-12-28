@@ -7,6 +7,8 @@ import {
   siteUrl,
 } from "@/lib/site";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",

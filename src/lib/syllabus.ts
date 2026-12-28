@@ -16,9 +16,6 @@ export type SyllabusNode = {
   y: number;
 };
 
-export const SYLLABUS_NOTE =
-  "Labels follow SKH’s published study-companion index. Lesson lists, mark schemes, and live resource files are not invented here.";
-
 export const SYLLABUS_NODES: SyllabusNode[] = [
   {
     id: "quranic-passages",
@@ -26,7 +23,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "Qur’anic passages",
     paper: "1",
     intro:
-      "Close reading of set passages and their themes — language, context, and how meaning is carried into answers.",
+      "Close reading of set passages and their themes: language, context, and how meaning is carried into answers.",
     companions: ["The Qur'anic Passages"],
     x: 18,
     y: 22,
@@ -48,7 +45,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "Biography of the Prophet (PBUH)",
     paper: "1",
     intro:
-      "Seerah as narrative and as evidence — Makkah and Madinah periods taught toward Cambridge assessment objectives.",
+      "Seerah as story and as evidence, through the Makkah and Madinah years.",
     companions: [
       "The Biography of Muhammad (PBUH) — Life in Makkah",
       "The Biography of Muhammad (PBUH)",
@@ -73,7 +70,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "Hadith",
     paper: "2",
     intro:
-      "Selected ahadith: what they teach, how they are used as evidence, and how answers stay faithful to the text.",
+      "The set Ahadith: what they teach, how to use them as evidence, and how to stay faithful to the text.",
     companions: ["The Ahadith of Prophet Muhammad (PBUH)"],
     x: 22,
     y: 62,
@@ -84,7 +81,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "History & importance of Hadith",
     paper: "2",
     intro:
-      "Collection, authentication, and why Hadith sits beside the Qur’an in Islamiyat study — not as a shortcut to quotes.",
+      "Collection, authentication, and why Hadith sits beside the Qur’an in Islamiyat.",
     companions: ["The History & Importance of Hadith"],
     x: 48,
     y: 72,
@@ -106,7 +103,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "Articles of Faith",
     paper: "2",
     intro:
-      "Belief as a structured field of study — including how SKH’s companion treats articles of faith and modes of jihad.",
+      "What Muslims believe and why, explained clearly enough to write about under exam time.",
     companions: ["The Articles of Faith & the Modes of Jihad"],
     x: 38,
     y: 88,
@@ -117,7 +114,7 @@ export const SYLLABUS_NODES: SyllabusNode[] = [
     title: "Pillars of Islam",
     paper: "2",
     intro:
-      "Practice and meaning together: pillars as lived worship and as answers that must show understanding, not only sequence.",
+      "Practice and meaning together: the pillars as lived worship, and answers that show understanding.",
     companions: ["The Five Pillars of Islam"],
     x: 64,
     y: 88,

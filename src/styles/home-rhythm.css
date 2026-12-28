@@ -38,7 +38,6 @@
 
 .home-rest .widget-section-header__title,
 .home-rest .section-premium__title,
-.home-rest .closing-cta-premium__title,
 .home-rest h2 {
   font-family: var(--font-bricolage-grotesque), system-ui, sans-serif;
   font-size: var(--type-h2);
@@ -103,17 +102,32 @@
   border-radius: 1.25rem;
 }
 
+.home-rest .studio-notes-premium .section-premium__header {
+  margin-bottom: 2.25rem;
+}
+
+.home-rest .studio-notes-premium .section-premium__eyebrow {
+  margin-top: 0;
+}
+
+.home-rest .studio-notes-premium .section-premium__title {
+  margin-top: 0.85rem;
+}
+
+.home-rest .studio-notes-premium .section-premium__lede {
+  flex: none;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+}
+
 .home-rest .studio-notes-premium__bento {
   gap: var(--card-gap);
 }
 
 .home-rest .btn {
   min-height: 2.75rem;
-  border-radius: 999px;
-}
-
-.home-rest .btn:hover {
-  transform: none;
+  border-radius: 0.75rem;
 }
 
 .home-rest #about,
@@ -555,4 +569,11 @@
   font-size: clamp(26px, 2.2vw, 34px);
   line-height: 1.1;
   font-weight: 700;
+}
+.home-rest .closing-cta-premium__title {
+  font-size: clamp(3rem, 5.6vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  color: #fff;
 }

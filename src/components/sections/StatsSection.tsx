@@ -4,51 +4,25 @@ import { useSectionInView } from "@/hooks/useSectionInView";
 import { useCountUp } from "@/hooks/useCountUp";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { GlassCard } from "@/components/widgets";
-import { CampusPins, CompanionSpines, SyllabusNodes } from "@/components/sections/stats-visuals";
+import { CampusPins, SyllabusNodes, YearBars } from "@/components/sections/stats-visuals";
 import { StatsStatement } from "@/components/sections/StatsStatement";
 import { siteConfig } from "@/lib/site-config";
 
-const SOURCE_NOTE = "Sources: SKH public listing, SKH books & notes index, this site's syllabus map.";
-
-type VisualKind = "pins" | "spines" | "nodes";
+type VisualKind = "years" | "pins" | "nodes";
 
 export function StatsSection() {
   const { sectionRef, inView } = useSectionInView();
   const hs = siteConfig.headlineStats;
   const reduced = usePrefersReducedMotion();
 
-  const items: { key: string; value: number; label: string; visual: VisualKind }[] = [];
-  if (hs.campuses) {
-    items.push({
-      key: "campuses",
-      value: hs.campuses.value,
-      label: hs.campuses.label,
-      visual: "pins",
-    });
-  }
-  if (hs.companions) {
-    items.push({
-      key: "companions",
-      value: hs.companions.value,
-      label: hs.companions.label,
-      visual: "spines",
-    });
-  }
-  if (hs.syllabusFields) {
-    items.push({
-      key: "fields",
-      value: hs.syllabusFields.value,
-      label: hs.syllabusFields.label,
-      visual: "nodes",
-    });
-  }
-  if (hs.yearsTeaching) {
-    items.push({
-      key: "years",
-      value: hs.yearsTeaching.value,
-      label: hs.yearsTeaching.label,
-      visual: "nodes",
-    });
+  const items: { key: string; value: number; suffix?: string; label: string; visual: VisualKind }[] = [];
+  for (const [key, visual] of [
+    ["yearsTeaching", "years"],
+    ["campuses", "pins"],
+    ["syllabusFields", "nodes"],
+  ] as const) {
+    const slot = hs[key];
+    if (slot) items.push({ key, value: slot.value, suffix: slot.suffix, label: slot.label, visual });
   }
 
   if (!items.length) return null;
@@ -70,13 +44,13 @@ export function StatsSection() {
             <div className="stats-section__titles">
               <p className="widget-section-header__eyebrow">By the numbers</p>
               <h2 className="widget-section-header__title">
-                Verified facts.{" "}
-                <span className="widget-section-header__title-gradient">On the record.</span>
+                A decade of teaching.{" "}
+                <span className="widget-section-header__title-gradient">One subject.</span>
               </h2>
             </div>
             <div className="stats-section__aside">
               <p className="widget-section-header__lede">
-                Counts from SKH’s public index and this site’s syllabus map — not invented metrics.
+                Years in the classroom, campuses across Karachi, and every part of the 2058 syllabus.
               </p>
             </div>
           </div>
@@ -86,6 +60,7 @@ export function StatsSection() {
               <li key={item.key} style={{ ["--i" as string]: index }}>
                 <StatsFact
                   value={item.value}
+                  suffix={item.suffix}
                   label={item.label}
                   visual={item.visual}
                   active={inView}
@@ -94,8 +69,7 @@ export function StatsSection() {
               </li>
             ))}
           </ul>
-          <p className="stats-section__sources">{SOURCE_NOTE}</p>
-          <StatsStatement text={statement} />
+              <StatsStatement text={statement} />
         </div>
       </div>
     </section>
@@ -104,12 +78,14 @@ export function StatsSection() {
 
 function StatsFact({
   value,
+  suffix,
   label,
   visual,
   active,
   reduced,
 }: {
   value: number;
+  suffix?: string;
   label: string;
   visual: VisualKind;
   active: boolean;
@@ -123,10 +99,10 @@ function StatsFact({
     <GlassCard className="stats-card" padding="md">
       <div className="stats-card__art">
         {visual === "pins" ? <CampusPins drawn={drawn} /> : null}
-        {visual === "spines" ? <CompanionSpines drawn={drawn} /> : null}
+        {visual === "years" ? <YearBars drawn={drawn} /> : null}
         {visual === "nodes" ? <SyllabusNodes drawn={drawn} /> : null}
       </div>
-      <p className="stats-card__value font-display">{display}</p>
+      <p className="stats-card__value font-display">{display}{suffix}</p>
       <h3 className="stats-card__title font-display">{label}</h3>
     </GlassCard>
   );

@@ -18,19 +18,19 @@ const tenets = [
   {
     n: "01",
     title: "Understanding before examination language",
-    body: "Islamiyat rewards close reading of sources, context, and argument — not memorised model paragraphs. Students learn why an answer earns marks before they practise writing it.",
+    body: "Islamiyat rewards close reading of sources, context, and argument, not memorised model paragraphs. Students learn why an answer earns marks before they practise writing it.",
     icon: "lightbulb" as const,
   },
   {
     n: "02",
     title: "Steady, structured progression",
-    body: "Video lessons, notes, and guided practice are meant to move in sequence: concept, then composition, then timed work. Pace is the student’s; sequence is the studio’s.",
+    body: "Every topic moves in the same order: concept, then composition, then timed work. Nothing is skipped, so nothing has to be crammed later.",
     icon: "layers" as const,
   },
   {
     n: "03",
     title: "Written practice as discipline",
-    body: "SKH’s public teaching culture emphasises regular written work, composition, and time. The same habit is intended for digital tracks once they are live on the LMS.",
+    body: "Students write every week, on campus and online. By the exam, writing a clear answer under time is a habit.",
     icon: "pen" as const,
   },
 ];
@@ -233,7 +233,7 @@ export function ManifestoSection() {
                 </p>
                 <footer className="teaching-premium__quote-cite">
                   <span className="teaching-premium__cite-rule" aria-hidden />
-                  — Sir Khurram Hussain,{" "}
+                  Sir Khurram Hussain,{" "}
                   <cite>
                     <a
                       href="https://timesofyouth.com/exclusive-interview-of-khurram-hussain/"
@@ -249,12 +249,12 @@ export function ManifestoSection() {
             </figure>
 
             <Link
-              href="/philosophy"
+              href="/how-he-teaches"
               className="teaching-premium__cta mt-10 inline-flex btn btn-ghost"
               data-reveal
               style={{ ["--reveal-delay" as string]: "240ms" }}
             >
-              Read the philosophy <span className="arrow">→</span>
+              See how he teaches <span className="arrow">→</span>
             </Link>
           </div>
 

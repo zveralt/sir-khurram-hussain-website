@@ -1,97 +1,91 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { MarketingShell } from "@/components/layout/MarketingShell";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { portraits } from "@/lib/media";
-import { siteName } from "@/lib/site";
+import { BookButton, GhostLink } from "@/components/page/BookButton";
+import { PageBody } from "@/components/page/PageBody";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { Portrait, WaysToJoin } from "@/components/page/blocks";
+import { networksLabel } from "@/lib/admissions";
+import { pageMeta } from "@/lib/page-meta";
+import { siteConfig } from "@/lib/site-config";
+import { TIMES_OF_YOUTH_URL } from "@/lib/teacher";
 
-export const metadata: Metadata = {
+const t = siteConfig.teaching;
+
+export const metadata = pageMeta({
   title: "About",
-  description:
-    "Sir Khurram Hussain — educator, founder of SKH Solutions, and O Level Islamiyat specialist. Sources cited from public SKH materials and interviews.",
-};
+  description: `Sir Khurram Hussain has taught Cambridge O Level Islamiyat for more than ten years, at ${networksLabel()} campuses in Karachi and online.`,
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <MarketingShell>
-      <PageHeader
-        eyebrow="Biography"
-        title={
+      <PageHero
+        eyebrow="About"
+        title="Sir Khurram Hussain."
+        accent="Teacher first."
+        lede="More than ten years of teaching O Level Islamiyat, always starting with understanding."
+        actions={
           <>
-            {siteName}
-            <span className="block text-accent-hot">Educator &amp; founder</span>
+            <BookButton />
+            <GhostLink href="/how-he-teaches">How he teaches</GhostLink>
           </>
         }
-        lede="Public record, cited. Nothing here is invented to fill a page."
+        visual={<Portrait sizes="(max-width: 1023px) 90vw, 432px" priority />}
       />
-
-      <section className="shell pb-24 lg:pb-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <figure className="lg:col-span-5" data-reveal>
-            <div className="geo-frame">
-              <div className="relative aspect-[4/5] overflow-hidden bg-sunken">
-                <Image
-                  src={portraits.about}
-                  alt="Sir Khurram Hussain"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-[50%_18%] img-grade"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{ backgroundImage: "linear-gradient(to top, rgba(8,15,45,0.4), transparent 55%)" }}
-                  aria-hidden
-                />
+      <PageBody stripSecondary={{ href: "/how-he-teaches", label: "How he teaches" }}>
+        <section id="story" className="section-anchor section-premium pg-section">
+          <div className="shell">
+            <div className="pg-split">
+              <div className="pg-head" data-reveal>
+                <div>
+                  <p className="widget-section-header__eyebrow">His story</p>
+                  <h2 className="widget-section-header__title">
+                    He wanted to teach <span className="widget-section-header__title-gradient">from early on.</span>
+                  </h2>
+                </div>
+              </div>
+              <div className="pg-story" data-reveal>
+                <p>
+                  He has spoken about wanting to teach from early in life, and about the university mentor who influenced him
+                  along the way.
+                </p>
+                <p>
+                  Today he teaches Cambridge O Level Islamiyat at every {networksLabel()} campus in Karachi, and live online
+                  on {t.online.platform}. Many of his students go on to earn A* and distinction grades.
+                </p>
+                <p>
+                  He describes education as mental, spiritual and personal growth, something larger than chasing grades. That is why
+                  his classes begin with meaning.
+                </p>
               </div>
             </div>
-            <figcaption className="mt-4 text-sm text-muted">
-              Sources:{" "}
-              <a className="link-u text-fg" href="https://www.skh.com.pk/" target="_blank" rel="noopener noreferrer">
-                skh.com.pk
-              </a>
-              {" · "}
-              <a
-                className="link-u text-fg"
-                href="https://timesofyouth.com/exclusive-interview-of-khurram-hussain/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Times of Youth
-              </a>
-            </figcaption>
-          </figure>
-
-          <div className="lg:col-span-7 space-y-8 text-[1.08rem] leading-relaxed text-soft" data-reveal>
-            <p>
-              <strong className="text-fg font-medium">{siteName}</strong> is publicly associated with{" "}
-              <strong className="text-fg font-medium">SKH Solutions</strong>, a Karachi O and A Level
-              coaching network that emphasises Cambridge syllabus coverage, weekly written practice,
-              and multi-campus access. SKH’s faculty listing places him under{" "}
-              <strong className="text-fg font-medium">Islamiyat</strong>.
-            </p>
-            <p>
-              Academic Studio is the digital layer: discovery here; learner access and commerce
-              through Aark Academy’s LMS once integration is complete. It does not replace SKH
-              admissions, timetables, or campus placements.
-            </p>
-            <p>
-              In a published interview he described education as involving mental, spiritual, and
-              personal growth — broader than chasing grades. That statement is quoted in full, with
-              attribution, on the teaching philosophy page.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/philosophy" className="btn btn-primary">
-                Teaching philosophy <span className="arrow">→</span>
-              </Link>
-              <Link href="/expertise" className="btn btn-ghost">
-                Expertise
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section id="interview" className="section-anchor section-premium section-premium--alt pg-section">
+          <div className="pg-section__glow" aria-hidden />
+          <div className="shell">
+            <figure className="pg-quote" data-reveal>
+              <blockquote cite={TIMES_OF_YOUTH_URL}>
+                <p>
+                  “To me, education is not just about studying and exams. <em>Education is an art.”</em>
+                </p>
+              </blockquote>
+              <figcaption>
+                From his interview with{" "}
+                <a href={TIMES_OF_YOUTH_URL} target="_blank" rel="noopener noreferrer">
+                  Times of Youth
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <Section id="where" eyebrow="Where he teaches" title="In Karachi," accent="and wherever you are.">
+          <WaysToJoin />
+        </Section>
+      </PageBody>
     </MarketingShell>
   );
 }
