@@ -1,9 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { BookingHero } from "@/components/heroes/BookingHero";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { PageBody } from "@/components/page/PageBody";
 import { Section } from "@/components/page/Section";
 import { FaqSection } from "@/components/page/blocks";
-import { EnrollmentSection } from "@/components/sections/EnrollmentSection";
 import { FEES_FAQ } from "@/lib/faq";
 import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
@@ -20,8 +20,8 @@ const { phoneDisplay, phoneTel, email } = siteConfig.contact;
 export default function BookPage() {
   return (
     <PageTransition>
+      <BookingHero />
       <PageBody strip={false}>
-        <EnrollmentSection asPage inquirySource="book-page" />
         <Section id="contact" eyebrow="Other ways" title="Rather talk?" accent="We’re here.">
           <ul className="pg-docs">
             <li>

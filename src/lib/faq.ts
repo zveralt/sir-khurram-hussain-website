@@ -64,7 +64,7 @@ const writing: QA = {
 const books: QA = {
   id: "books",
   q: "Where do I get the companion books?",
-  a: "From SKH. The study library on this site shows all thirteen by topic, with a link to SKH’s books and notes page.",
+  a: "From SKH. The study library on this site shows all thirteen by topic. Call or email SKH for the price and what is in stock.",
 };
 
 /** Four quick answers for the home page. */

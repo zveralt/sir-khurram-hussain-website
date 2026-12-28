@@ -1,8 +1,5 @@
-import { SKH_BOOKS_URL } from "@/lib/library";
-
 /**
- * Topic map aligned to SKH’s published books-and-notes index
- * (https://www.skh.com.pk/booksnotes/), which tracks Cambridge O Level Islamiyat (2058) teaching areas.
+ * Topic map aligned to SKH’s books-and-notes titles, which tracks Cambridge O Level Islamiyat (2058) teaching areas.
  * Copy here is orientation only — not a substitute for the official Cambridge specification.
  */
 export type SyllabusNode = {
@@ -133,4 +130,3 @@ export const SYLLABUS_EDGES: [string, string][] = [
   ["seerah", "caliphs"],
 ];
 
-export { SKH_BOOKS_URL };

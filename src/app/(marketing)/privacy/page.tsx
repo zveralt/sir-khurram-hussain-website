@@ -1,6 +1,6 @@
+import { PrivacyHero } from "@/components/heroes/LegalHeroes";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
 
@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function PrivacyPage() {
   return (
     <PageTransition>
-      <PageHero eyebrow="Privacy" title="Your details." accent="Kept private." lede="Last updated December 2026." />
+      <PrivacyHero />
       <PageBody strip={false}>
       <section>
         <div className="shell">

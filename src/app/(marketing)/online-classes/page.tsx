@@ -1,9 +1,8 @@
 import { CalendarCheck, MessageCircle, MonitorPlay, PenLine } from "lucide-react";
+import { LessonHero } from "@/components/heroes/LessonHero";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
 import { FaqSection } from "@/components/page/blocks";
 import { networksLabel, scheduleLabel } from "@/lib/admissions";
@@ -31,20 +30,7 @@ const ROWS: [string, string, string][] = [
 export default function OnlineClassesPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="Online classes"
-        title="Same teacher."
-        accent="Wherever you are."
-        lede={`Live O Level Islamiyat with Sir Khurram on ${t.online.platform}, for students across Pakistan and abroad.`}
-        actions={
-          <>
-            <BookButton query="?join=online" />
-            <GhostLink href="/fees">Timings &amp; fees</GhostLink>
-          </>
-        }
-        facts={["Live classes", "Both papers", "First class free"]}
-        emblem={{ icon: MonitorPlay, points: 12 }}
-      />
+      <LessonHero />
       <PageBody>
         <Section
           id="how-it-works"

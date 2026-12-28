@@ -1,13 +1,11 @@
+import { AboutHero } from "@/components/heroes/AboutHero";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
-import { Portrait, WaysToJoin } from "@/components/page/blocks";
+import { WaysToJoin } from "@/components/page/blocks";
 import { networksLabel } from "@/lib/admissions";
 import { pageMeta } from "@/lib/page-meta";
 import { siteConfig } from "@/lib/site-config";
-import { TIMES_OF_YOUTH_URL } from "@/lib/teacher";
 
 const t = siteConfig.teaching;
 
@@ -20,19 +18,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="About"
-        title="Sir Khurram Hussain."
-        accent="Teacher first."
-        lede="More than ten years of teaching O Level Islamiyat, always starting with understanding."
-        actions={
-          <>
-            <BookButton />
-            <GhostLink href="/how-he-teaches">How he teaches</GhostLink>
-          </>
-        }
-        visual={<Portrait sizes="(max-width: 1023px) 90vw, 432px" priority />}
-      />
+      <AboutHero />
       <PageBody stripSecondary={{ href: "/how-he-teaches", label: "How he teaches" }}>
         <section id="story" className="section-anchor section-premium pg-section">
           <div className="shell">
@@ -63,26 +49,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="interview" className="section-anchor section-premium section-premium--alt pg-section">
-          <div className="pg-section__glow" aria-hidden />
-          <div className="shell">
-            <figure className="pg-quote">
-              <blockquote cite={TIMES_OF_YOUTH_URL}>
-                <p>
-                  “To me, education is not just about studying and exams. <em>Education is an art.”</em>
-                </p>
-              </blockquote>
-              <figcaption>
-                From his interview with{" "}
-                <a href={TIMES_OF_YOUTH_URL} target="_blank" rel="noopener noreferrer">
-                  Times of Youth
-                </a>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <Section id="where" eyebrow="Where he teaches" title="In Karachi," accent="and wherever you are.">
+        <Section id="where" alt eyebrow="Where he teaches" title="In Karachi," accent="and wherever you are.">
           <WaysToJoin />
         </Section>
       </PageBody>

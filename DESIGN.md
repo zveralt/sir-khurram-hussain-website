@@ -30,9 +30,22 @@ Cover the words and you should still know which page you are on. Each hero shows
 | How he teaches | An exam answer builds itself on lined paper | Split |
 | Results | A huge A* written by a pen, type only | Headline over the artwork |
 | Timings and fees | The week, Monday to Sunday | Full width |
+| Study library | Thirteen books on a 3D shelf that part around the cursor | Shelf above, words below |
+| Exam practice | A working countdown on a big dial | Dial in the centre, words in the corners |
+| Online classes | A labelled laptop with a passage being explained | One-line headline over a labelled drawing |
+| About | The formal portrait in front of the name, then the quote | Portrait off the right edge, stays while you scroll |
+| Book a free class | The form in three steps, then an invitation card | Progress line across the full width |
+| Questions | One very large search box | Blue band, answers straight under it |
+| Page not found | The star, whose last line draws itself | Words inside the star |
+| Privacy | The details you send, covered up | Heading with a small drawing |
+| Terms | The four parts of the page | Heading over a contents list |
 
-- One component per page in `src/components/heroes`, styled in `src/styles/heroes.css`. `PageHero` with its star is what the remaining pages still use. Do not put it back on these four.
-- No star and no icon on these four.
+- One component per page in `src/components/heroes`, styled in `src/styles/heroes.css` and `src/styles/heroes-2.css`. There is no shared hero. A new page needs a new layout that is not in this table.
+- The star appears only on Page not found. No icons as hero artwork.
+- Library covers are typeset until there are photos of the real ones. Put a photo in `public/images` and set `cover` on that book in `src/lib/library.ts`. Never draw a pretend cover.
+- The laptop on Online classes shows the layout of a lesson. No students, names, faces or chat messages.
+- While the exam timer runs, everything but the dial fades back and the time left is in the browser tab. Anything faded returns when it is pointed at or focused, and all of it returns on pause.
+- The invitation card appears only after a request has really been sent.
 - Draw the phone version as its own arrangement. Do not shrink the laptop one or fade it behind the text.
 - One opening sequence, played once. The headline and buttons never wait for it.
 - Everything the artwork says must also work by touch and by keyboard.
