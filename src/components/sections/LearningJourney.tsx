@@ -21,6 +21,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useEdgeFade } from "@/hooks/useEdgeFade";
 import { LEARNING_STAGES } from "@/lib/journey";
 
 const STAGE_ICONS: LucideIcon[] = [Lightbulb, Compass, Layers, PenLine, RefreshCw];
@@ -81,6 +82,7 @@ export function LearningJourney() {
   const stepperRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollTrackRef = useRef<HTMLDivElement>(null);
+  useEdgeFade(scrollTrackRef);
   const [track, setTrack] = useState<TrackMetrics>({ left: 0, span: 1, centers: [] });
   const [geometryReady, setGeometryReady] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -208,7 +210,7 @@ export function LearningJourney() {
         >
           <div
             ref={scrollTrackRef}
-            className="learning-journey-premium__tabs"
+            className="learning-journey-premium__tabs edge-fade"
             role="tablist"
             aria-label="Learning journey steps"
           >

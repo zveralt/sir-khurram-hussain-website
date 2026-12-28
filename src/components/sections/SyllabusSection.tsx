@@ -35,7 +35,7 @@ export function SyllabusSection() {
       <div className="shell section-premium__shell py-20 lg:py-28">
         <SectionHeader
           eyebrow="Syllabus"
-          title="Nine fields."
+          title="Nine topics."
           titleLine2="One subject."
           emphasis="gradient"
           lede="Everything Cambridge 2058 asks for, split across two papers, with a companion book for each topic."
@@ -78,16 +78,10 @@ export function SyllabusSection() {
 function SyllabusTopicCard({ node }: { node: SyllabusNode }) {
   const cat = categoryForNode(node);
   const chips = subtopicChipsForNode(node.id, node.companions);
-  const chipCount = chips.length;
 
   return (
     <GlassCard className="syllabus-topic-card" padding="md">
-      <div className="flex items-start justify-between gap-2">
-        <span className="syllabus-topic-card__index">{node.n}</span>
-        <span className="syllabus-topic-card__count">
-          {chipCount} {chipCount === 1 ? "topic" : "topics"}
-        </span>
-      </div>
+      <span className="syllabus-topic-card__index">{node.n}</span>
       <h3 className="syllabus-topic-card__title">{node.title}</h3>
       <p className="syllabus-topic-card__intro">{node.intro}</p>
       <div className="syllabus-topic-card__chips">
@@ -104,11 +98,11 @@ function ChipLink({ chip, category, companion }: { chip: string; category: strin
   return (
     <span className="syllabus-chip-wrap relative inline-flex max-w-full">
       <Link href="/library#books" className="syllabus-chip-btn" title={`Open ${companion} in library`}>
-        {chip}
+        {chip.replace(" — ", ": ")}
       </Link>
       <span className="syllabus-chip-tooltip" role="tooltip">
         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted">{category}</span>
-        <span className="mt-1 block text-fg">{companion}</span>
+        <span className="mt-1 block text-fg">{companion.replace(" — ", ": ")}</span>
       </span>
     </span>
   );

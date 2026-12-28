@@ -441,12 +441,7 @@ export function AnswerStudio() {
             </div>
 
             <footer className="answer-studio-premium__card-footer">
-              <div className="answer-studio-premium__card-meta">
-                <p className="answer-studio-premium__card-num font-display" aria-hidden>
-                  {ANSWER_STAGES[active]?.n}
-                </p>
-                <p className="answer-studio-premium__card-readout font-mono">{progressLabel}</p>
-              </div>
+              <p className="answer-studio-premium__card-readout font-mono">{progressLabel}</p>
               <div className="answer-studio-premium__nav">
                 <button
                   type="button"

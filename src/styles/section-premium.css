@@ -995,10 +995,17 @@
     top: -2.5rem;
     border-color: rgba(255, 255, 255, 0.14);
   }
+  /* Narrow strips have no empty corner, so the rings would cross the title. */
+  @media (max-width: 767px) {
+    .closing-cta-premium__band::before,
+    .closing-cta-premium__band::after {
+      content: none;
+    }
+  }
   @media (min-width: 900px) {
     .closing-cta-premium__band {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.75fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;
       column-gap: clamp(2rem, 5vw, 4.5rem);
       min-height: 18rem;
@@ -1194,8 +1201,8 @@
   .footer-premium__good-to-know {
     margin-top: 0;
     padding-top: 1.75rem;
+    padding-right: max(0px, 100% - 68ch);
     border-top: 1px solid var(--card-border);
-    max-width: 68ch;
     font-size: 0.875rem;
     line-height: 1.7;
     color: var(--fg-muted);
@@ -1250,6 +1257,12 @@
     pointer-events: none;
     transform: translateY(8px);
     transition: opacity 0.25s, transform 0.25s, border-color 0.2s;
+  }
+  /* On a phone it sits on top of the text, and the booking bar is already there. */
+  @media (max-width: 767px), (hover: none) {
+    .footer-premium__back-top {
+      display: none;
+    }
   }
   .footer-premium__back-top--visible {
     opacity: 1;

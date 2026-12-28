@@ -2,10 +2,10 @@
 
 .home-rest {
   --home-pad-y: clamp(4.5rem, 2rem + 5vw, 6.5rem);
-  --container-max: 1200px;
+  --container-max: var(--page-max);
   --header-gap: 3rem;
   --card-gap: 1.5rem;
-  --home-pad-x: clamp(1.25rem, 2vw, 1.5rem);
+  --home-pad-x: var(--page-gutter);
   --type-h2: clamp(1.75rem, 3vw, 2.5rem);
   --type-h3: 1.25rem;
   --type-body: 1rem;
@@ -128,14 +128,6 @@
 .home-rest .btn {
   min-height: 2.75rem;
   border-radius: 0.75rem;
-}
-
-.home-rest #about,
-.home-rest #insights,
-.home-rest #faq,
-.home-rest #register {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,8 +330,13 @@
   line-height: 1.15;
   font-weight: 600;
   text-wrap: balance;
-  min-height: 2.3em;
   color: var(--fg);
+}
+/* Side by side, every title keeps room for two lines so the text below lines up. */
+@media (min-width: 640px) {
+  .home-rest .method-step-card__title {
+    min-height: 2.3em;
+  }
 }
 .method-step-card__body {
   margin: 0;
