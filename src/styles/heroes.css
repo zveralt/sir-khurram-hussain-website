@@ -1,0 +1,1195 @@
+/* One hero per page. No two share a layout, a background or a main shape. Rules are in DESIGN.md under "Heroes".
+   Unlayered, like pages.css. Opening movements run once, in CSS, so they never wait for JavaScript. */
+
+.hero-course,
+.hero-method,
+.hero-results,
+.hero-week {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:is(.hero-course, .hero-method, .hero-results, .hero-week) .pg-hero__title {
+  margin-top: 0;
+}
+
+/* —— Course: centred. Two exam papers, nine topics fanned out like index tabs. —— */
+.hero-course {
+  --slip: #cfe0fb;
+  --slip-2: #b9d0f6;
+  --slip-line: rgba(10, 42, 110, 0.2);
+  --slip-ink: #0b2a66;
+  --slip-up: #ffffff;
+  background: radial-gradient(46rem 26rem at 50% 74%, #ffffff, transparent 72%), linear-gradient(180deg, #edf3fd, #dbe7fa);
+}
+.dark .hero-course {
+  --slip: #123a7e;
+  --slip-2: #0d2d66;
+  --slip-line: rgba(170, 205, 255, 0.24);
+  --slip-ink: #dbe8ff;
+  --slip-up: #cfe0ff;
+  background: radial-gradient(46rem 26rem at 50% 74%, rgba(28, 98, 235, 0.4), transparent 72%), linear-gradient(180deg, #020817, #04132f);
+}
+.hero-course__copy {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: clamp(2.25rem, 4vw, 3rem) var(--page-gutter) 0;
+}
+.hero-course .pg-hero__title,
+.hero-course .pg-hero__lede {
+  max-width: none;
+}
+.topic-fan {
+  /* --cx and --cy: where the paper sits. --step: degrees between slips. --reach: how far a slip goes from there. */
+  --paper-w: 9.5rem;
+  --paper-h: 12.6rem;
+  position: relative;
+  container-type: inline-size;
+  max-width: 34rem;
+  height: 33rem;
+  margin: 0.5rem auto 0;
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+}
+.topic-fan__set--1 {
+  --cx: 4.6rem;
+  --cy: 8.6rem;
+  --tilt: -7deg;
+  --step: 12deg;
+  --side: 1;
+  --hidden: inset(-1rem 100% -1rem 0);
+}
+.topic-fan__set--2 {
+  --cx: calc(100cqw - 4.6rem);
+  --cy: 22rem;
+  --tilt: 6deg;
+  --step: 11deg;
+  --side: -1;
+  --hidden: inset(-1rem 0 -1rem 100%);
+}
+.topic-fan__set {
+  isolation: isolate;
+}
+/* The paper stays on top, so a lifted slip is still tucked under it. */
+.exam-paper {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--cx) - var(--paper-w) / 2);
+  top: calc(var(--cy) - var(--paper-h) / 2);
+  width: var(--paper-w);
+  height: var(--paper-h);
+  padding: 1rem 0.95rem;
+  background: #fdfeff;
+  color: #0a1f4d;
+  box-shadow: 0 1px 0 #fff inset, 0 26px 44px -20px rgba(3, 18, 56, 0.55), 0 2px 6px rgba(3, 18, 56, 0.16);
+  transform: rotate(var(--tilt));
+  pointer-events: none;
+}
+.exam-paper__name {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #0a1f4d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.exam-paper__n {
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.exam-paper__n strong {
+  display: block;
+  margin-left: -0.03em;
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.exam-paper__facts {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.exam-paper i {
+  display: block;
+  height: 2px;
+  margin-top: 0.5rem;
+  background: #c4d2ea;
+}
+.exam-paper i:last-child {
+  width: 62%;
+}
+.topic-slip {
+  --a: calc(var(--k) * var(--step) * var(--side));
+  --len: calc(100cqw - 5.9rem);
+  position: absolute;
+  top: calc(var(--cy) - 1.5rem);
+  left: var(--cx);
+  width: var(--len);
+  height: 3rem;
+  transform: rotate(var(--a));
+  transform-origin: 0 50%;
+}
+.topic-fan__set--2 .topic-slip {
+  left: auto;
+  right: calc(100cqw - var(--cx));
+  transform-origin: 100% 50%;
+}
+.topic-slip__card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0 0.85rem 0 calc(var(--paper-w) / 2 + 1.1rem);
+  border: 1px solid var(--slip-line);
+  border-radius: 0.3rem;
+  background: var(--slip);
+  color: var(--slip-ink);
+  transition: transform var(--t-touch) var(--ease);
+}
+.topic-fan__set--1 .topic-slip__card {
+  flex-direction: row-reverse;
+}
+.topic-fan__set--2 .topic-slip__card {
+  padding: 0 calc(var(--paper-w) / 2 + 1.1rem) 0 0.85rem;
+  background: var(--slip-2);
+}
+.topic-slip__n {
+  flex: none;
+  min-width: 1.1ch;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+}
+.topic-slip__name {
+  position: relative;
+  flex: 1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.topic-slip__name > span {
+  display: block;
+  opacity: 0;
+}
+/* Until a slip is lifted its name is only two ruled lines. */
+.topic-slip__name::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 4px) 0 auto;
+  height: 8px;
+  border-block: 2px solid var(--slip-line);
+}
+.topic-slip:is([data-up], :focus-visible) .topic-slip__card {
+  background: var(--slip-up);
+  color: #0a1f4d;
+  transform: translate(calc(var(--side) * var(--lift, 0.5rem)), -0.4rem) scale(1.02);
+}
+.topic-slip:is([data-up], :focus-visible) .topic-slip__name > span {
+  opacity: 1;
+}
+.topic-slip:is([data-up], :focus-visible) .topic-slip__name::before {
+  opacity: 0;
+}
+.topic-fan li:has(.topic-slip:is([data-up], :focus-visible)) .topic-slip {
+  z-index: 1;
+}
+@media (hover: hover) {
+  .topic-slip:hover .topic-slip__card {
+    background: var(--slip-up);
+    color: #0a1f4d;
+    transform: translate(calc(var(--side) * var(--lift, 0.5rem)), -0.4rem) scale(1.02);
+  }
+  .topic-slip:hover .topic-slip__name > span {
+    opacity: 1;
+  }
+  .topic-slip:hover .topic-slip__name::before {
+    opacity: 0;
+  }
+  .topic-slip:hover {
+    z-index: 1;
+  }
+}
+.topic-slip:focus-visible {
+  outline: none;
+}
+.topic-slip:focus-visible .topic-slip__card {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.topic-fan__hint {
+  position: absolute;
+  inset: auto var(--page-gutter) 1rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--fg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .topic-fan__hint {
+    display: none;
+  }
+}
+/* On a phone the papers come straight after the buttons, so the whole fan is on the first screen. */
+@media (max-width: 639px) {
+  .hero-course {
+    display: grid;
+    padding: 1.75rem 0 2rem;
+  }
+  .hero-course__copy {
+    display: contents;
+  }
+  .hero-course__copy > * {
+    margin-inline: var(--page-gutter);
+  }
+  .hero-course .pg-hero__title {
+    font-size: clamp(2.2rem, 10.6vw, 2.8rem);
+  }
+  .hero-course .pg-hero__actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  .hero-course .btn {
+    padding-inline: 0.85rem;
+    white-space: nowrap;
+  }
+  .hero-course .btn .arrow {
+    display: none;
+  }
+  .topic-fan {
+    justify-self: center;
+    width: 100%;
+  }
+  .hero-course .pg-hero__lede {
+    order: 1;
+    margin-top: 0.5rem;
+  }
+}
+@media (min-width: 640px) {
+  .hero-course__copy {
+    text-align: center;
+  }
+  .hero-course .pg-hero__lede {
+    max-width: 58ch;
+    margin: 1.1rem auto 0;
+  }
+  .hero-course .pg-hero__actions {
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 640px) {
+  .topic-fan {
+    --paper-w: 10.5rem;
+    --paper-h: 14rem;
+    --apart: 6.2rem;
+    --pad: 1.1rem;
+    max-width: var(--page-max);
+    height: 28rem;
+    margin-top: 0;
+  }
+  .topic-fan__set {
+    --cy: 14.25rem;
+    --step: 13deg;
+  }
+  .topic-fan__set--1 {
+    --cx: calc(50cqw - var(--apart));
+    --side: -1;
+    --hidden: inset(-1rem 0 -1rem 100%);
+  }
+  .topic-fan__set--2 {
+    --cx: calc(50cqw + var(--apart));
+    --side: 1;
+    --hidden: inset(-1rem 100% -1rem 0);
+    --step: 12deg;
+  }
+  .topic-slip {
+    --len: calc(50cqw - var(--apart) - 1.6rem);
+  }
+  .topic-fan__set--1 .topic-slip {
+    left: auto;
+    right: calc(100cqw - var(--cx));
+    transform-origin: 100% 50%;
+  }
+  .topic-fan__set--2 .topic-slip {
+    left: var(--cx);
+    right: auto;
+    transform-origin: 0 50%;
+  }
+  .topic-fan__set--1 .topic-slip__card {
+    flex-direction: row;
+    padding: 0 calc(var(--paper-w) / 2 + var(--pad)) 0 1rem;
+  }
+  .topic-fan__set--2 .topic-slip__card {
+    flex-direction: row-reverse;
+    padding: 0 1rem 0 calc(var(--paper-w) / 2 + var(--pad));
+  }
+}
+@media (min-width: 1024px) {
+  .hero-course .pg-hero__title {
+    font-size: clamp(3.4rem, 4.8vw, 4.1rem);
+  }
+  .topic-fan {
+    --paper-w: 14rem;
+    --paper-h: 18.5rem;
+    --apart: 8.4rem;
+    --pad: 1.9rem;
+    --lift: 1rem;
+  }
+  .topic-slip__name {
+    font-size: 1rem;
+  }
+  .exam-paper {
+    padding: 1.4rem 1.35rem;
+  }
+  .exam-paper__name,
+  .exam-paper__facts {
+    font-size: 0.95rem;
+  }
+  .exam-paper__n {
+    font-size: 1.15rem;
+  }
+  .exam-paper__n strong {
+    font-size: 6.6rem;
+  }
+}
+/* A 1366 by 768 laptop leaves about 650px. The papers and all nine slips still have to fit. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hero-course__copy {
+    padding-top: 1.4rem;
+  }
+  .hero-course .pg-hero__title {
+    font-size: 2.9rem;
+  }
+  .hero-course .pg-hero__lede {
+    margin-top: 0.7rem;
+    line-height: 1.5;
+  }
+  .hero-course .pg-hero__actions {
+    margin-top: 1rem;
+  }
+  .topic-fan {
+    --paper-w: 11.5rem;
+    --paper-h: 14.6rem;
+    --apart: 7rem;
+    --pile: 9.4rem;
+    height: 19.5rem;
+  }
+  .topic-fan__set {
+    --cy: 9.4rem !important;
+    --step: 9deg !important;
+  }
+  .topic-slip {
+    height: 2.7rem;
+  }
+  .exam-paper {
+    padding: 1rem 1.1rem;
+  }
+  .exam-paper__n strong {
+    font-size: 5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exam-paper {
+    animation: paper-slide 900ms var(--ease) 200ms backwards;
+  }
+  .topic-slip {
+    animation: slip-fan 800ms var(--ease) calc(520ms + var(--i) * 60ms) backwards;
+  }
+}
+/* Both papers start in one pile, in the middle. */
+@keyframes paper-slide {
+  from {
+    transform: translate(calc(50cqw - var(--cx)), calc(var(--pile, 15rem) - var(--cy))) rotate(calc(var(--tilt) * -0.5));
+  }
+}
+@keyframes slip-fan {
+  from {
+    clip-path: var(--hidden);
+    transform: rotate(0deg);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@media (min-width: 640px) {
+  .topic-fan {
+    --pile: 14.25rem;
+  }
+}
+.pg-topic {
+  scroll-margin-top: 6rem;
+}
+
+/* —— How he teaches: split. The right half of the window is lined paper. —— */
+.hero-method {
+  --sheet: #fbfdff;
+  --rule: rgba(29, 78, 216, 0.16);
+  --margin-line: rgba(29, 78, 216, 0.5);
+  --pen: #0f2f7a;
+  --mark: #1265ff;
+  background: #e6eefb;
+}
+.dark .hero-method {
+  --sheet: #0a2048;
+  --rule: rgba(140, 185, 255, 0.17);
+  --margin-line: rgba(120, 170, 255, 0.55);
+  --pen: #e3edff;
+  --mark: #7fb0ff;
+  background: #020b20;
+}
+.hero-method__copy {
+  padding: 1.75rem var(--page-gutter) 1.75rem;
+}
+.hero-method .pg-hero__title {
+  max-width: none;
+  font-size: clamp(2.2rem, 10.4vw, 3.6rem);
+}
+.hero-method .pg-hero__lede {
+  margin-top: 1.1rem;
+}
+.hero-method .pg-hero__actions {
+  margin-top: 1.4rem;
+}
+.answer-sheet {
+  --row: 2.15rem;
+  --edge: 5.1rem;
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent calc(var(--edge) - 1px), var(--margin-line) 0 calc(var(--edge) + 1px), transparent 0),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--row) - 1px), var(--rule) 0 var(--row)),
+    var(--sheet);
+  color: var(--pen);
+}
+.answer-sheet__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: calc(var(--row) * 1.5);
+  background: var(--sheet);
+  border-bottom: 1px solid var(--margin-line);
+}
+.answer-sheet__steps li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.answer-sheet__steps li::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 4px;
+  background: var(--mark);
+  transform-origin: 0 50%;
+}
+.answer-sheet__page {
+  position: relative;
+  margin: 0;
+  padding: calc(var(--row) * 0.5) var(--page-gutter) calc(var(--row) * 2) calc(var(--edge) + 0.9rem);
+}
+.answer-sheet__page figcaption {
+  min-height: calc(var(--row) * 2);
+  max-width: 21ch;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: var(--row);
+  line-height: calc(var(--row) * 0.66);
+}
+.answer-sheet__clock {
+  position: absolute;
+  right: var(--page-gutter);
+  top: calc(var(--row) * 0.4);
+  width: 3.9rem;
+  fill: none;
+  stroke: var(--margin-line);
+  stroke-width: 1.5;
+}
+.answer-sheet__ring {
+  stroke: var(--mark);
+  stroke-width: 5;
+  stroke-dasharray: 0.16 1;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.answer-sheet__hand {
+  stroke: var(--pen);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(57.6deg);
+  transform-origin: 50% 50%;
+}
+.answer-sheet__text {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.62rem;
+  font-weight: 500;
+  line-height: var(--row);
+}
+.answer-sheet__text p {
+  position: relative;
+}
+/* The shape of the answer, written in the margin. */
+.answer-sheet__text p::before {
+  content: attr(data-part);
+  position: absolute;
+  right: calc(100% + 1.5rem);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mark);
+}
+.answer-sheet__text p::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 0.9rem);
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 4px;
+  transform: translateX(50%);
+  background: var(--mark);
+  transform-origin: 0 0;
+}
+:root:not(.dark) .answer-sheet__text p::before {
+  color: #1d4ed8;
+}
+.answer-sheet__idea {
+  position: relative;
+  white-space: nowrap;
+}
+.answer-sheet__idea svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.16em;
+  width: 104%;
+  height: 0.4em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.answer-sheet__idea path,
+.answer-sheet__ring {
+  vector-effect: none;
+}
+.answer-sheet__idea path {
+  stroke-dasharray: 1;
+}
+.answer-sheet__source span {
+  display: block;
+  margin: 0 -0.6rem;
+  padding: 0 0.6rem;
+  background: color-mix(in srgb, var(--mark) 20%, var(--sheet));
+  box-shadow: 0 10px 20px -12px rgba(3, 18, 56, 0.6);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-method__copy {
+    padding-block: 3rem 2.5rem;
+  }
+  .answer-sheet {
+    --row: 2.75rem;
+    --edge: 9rem;
+  }
+  .answer-sheet__steps li {
+    font-size: 1.05rem;
+  }
+  .answer-sheet__text {
+    font-size: 2.15rem;
+  }
+  .answer-sheet__text p::before {
+    font-size: 1rem;
+  }
+  .answer-sheet__page figcaption {
+    max-width: 34ch;
+    font-size: 1.15rem;
+  }
+  .answer-sheet__clock {
+    width: 5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-method {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: min(calc(100svh - 4.5rem), 50rem);
+  }
+  .hero-method__copy {
+    align-self: center;
+    padding: 3rem 3rem 3rem max(var(--page-gutter), calc(100% - var(--page-max) / 2 + var(--page-gutter)));
+  }
+  .hero-method .pg-hero__title {
+    font-size: clamp(3.2rem, 5vw, 4.6rem);
+  }
+  .answer-sheet {
+    --row: clamp(2.3rem, 5.1svh, 3rem);
+    --edge: 9.5rem;
+    box-shadow: -30px 0 60px -30px rgba(3, 18, 56, 0.45);
+  }
+  /* On a laptop the four steps run down the margin. */
+  .answer-sheet__steps {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--edge) - 1px);
+    height: auto;
+    grid-template-columns: none;
+    align-content: start;
+    gap: calc(var(--row) * 2);
+    padding-top: calc(var(--row) * 4);
+    background: none;
+    border: 0;
+  }
+  .answer-sheet__steps li {
+    place-items: center end;
+    height: var(--row);
+    padding-right: 1.4rem;
+    font-size: 1.08rem;
+  }
+  .answer-sheet__steps li::before {
+    inset: 0 -3px 0 auto;
+    width: 6px;
+    height: auto;
+    transform-origin: 50% 0;
+  }
+  .answer-sheet__page {
+    width: 100%;
+    max-width: calc(var(--page-max) / 2);
+    padding: calc(var(--row) * 1) 7.5rem calc(var(--row) * 1) calc(var(--edge) + 1.5rem);
+  }
+  .answer-sheet__page figcaption {
+    max-width: 24ch;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    min-height: calc(var(--row) * 3);
+    padding-top: 0.5rem;
+  }
+  .answer-sheet__clock {
+    right: 1.9rem;
+    top: var(--row);
+    width: calc(var(--row) * 2);
+  }
+  .answer-sheet__text {
+    font-size: calc(var(--row) * 0.71);
+  }
+  .answer-sheet__text p::before {
+    right: auto;
+    left: calc(100% + 1.9rem);
+    font-size: 0.95rem;
+  }
+  .answer-sheet__text p::after {
+    right: auto;
+    left: calc(100% + 1.1rem);
+  }
+}
+/* One opening: idea, source, structure, timer. --at is the step, a beat apart. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-method {
+    --beat: 850ms;
+  }
+  .hero-method :is(.answer-sheet__idea path, .answer-sheet__source > span, .answer-sheet__ring, .answer-sheet__hand),
+  .answer-sheet__steps li::before {
+    animation: 800ms var(--ease) calc(500ms + var(--at) * var(--beat)) backwards;
+  }
+  .answer-sheet__idea path {
+    animation-name: sheet-draw !important;
+  }
+  .answer-sheet__source > span {
+    animation-name: sheet-slot !important;
+  }
+  .answer-sheet__ring {
+    animation-name: sheet-ring !important;
+    animation-duration: 900ms !important;
+  }
+  .answer-sheet__hand {
+    animation-name: sheet-hand !important;
+    animation-duration: 900ms !important;
+  }
+  .answer-sheet__steps li::before {
+    animation-name: sheet-light !important;
+  }
+  .answer-sheet__steps li span {
+    animation: sheet-dim 600ms var(--ease) calc(500ms + var(--at) * var(--beat)) backwards;
+  }
+  .answer-sheet__text p::before,
+  .answer-sheet__text p::after {
+    animation: sheet-part 700ms var(--ease) calc(500ms + 2 * var(--beat) + var(--n, 0) * 90ms) backwards;
+  }
+  .answer-sheet__text p:nth-child(2) {
+    --n: 1;
+  }
+  .answer-sheet__text p:nth-child(3) {
+    --n: 2;
+  }
+  .answer-sheet__text p:nth-child(4) {
+    --n: 3;
+  }
+}
+@keyframes sheet-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sheet-slot {
+  from {
+    transform: translateX(115%);
+  }
+}
+@keyframes sheet-ring {
+  from {
+    stroke-dashoffset: 0.16;
+  }
+}
+@keyframes sheet-hand {
+  from {
+    transform: rotate(0deg);
+  }
+}
+@keyframes sheet-light {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes sheet-dim {
+  from {
+    opacity: 0.45;
+  }
+}
+@keyframes sheet-part {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* —— Results: type only. The headline is set across a huge written A*. —— */
+.hero-results {
+  --pen-ink: #a9c9ff;
+  background: #f4f7fc;
+}
+.dark .hero-results {
+  --pen-ink: #12439f;
+  background: #020817;
+}
+.hero-results__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-results__art > div {
+  height: 100%;
+}
+.pen-grade {
+  overflow: visible;
+}
+.pen-grade__ink {
+  fill: var(--pen-ink);
+  stroke: var(--pen-ink);
+  stroke-linejoin: round;
+}
+.pen-grade mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: square;
+  stroke-dasharray: 1.3 2;
+}
+.pen-grade--wide {
+  display: none;
+}
+.pen-grade--tall {
+  width: 100%;
+  max-width: 34rem;
+  height: 100%;
+  margin-inline: auto;
+}
+.hero-results__shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(calc(100svh - 4rem), 46rem);
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 3rem var(--page-gutter) 2rem;
+}
+.hero-results .pg-hero__title {
+  max-width: none;
+  font-size: clamp(3.3rem, 16.2vw, 8.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+/* Solid here: a gradient would sink into the letter behind it. */
+.hero-results .pg-hero__accent {
+  background: none;
+  color: var(--fg);
+}
+.hero-results__foot .pg-hero__lede {
+  color: var(--fg);
+}
+.hero-results__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--fg);
+}
+.hero-results__grade strong {
+  display: block;
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.hero-results__proof blockquote {
+  flex: 1 1 20rem;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.hero-results__proof footer {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .pen-grade--tall {
+    max-width: 44rem;
+  }
+  .hero-results__shell {
+    min-height: min(calc(100svh - 4.5rem), 60rem);
+  }
+}
+@media (min-width: 900px) {
+  .pen-grade--tall {
+    display: none;
+  }
+  .pen-grade--wide {
+    display: block;
+    height: 100%;
+    margin: 0 0 0 auto;
+    margin-right: max(0px, calc(50% - var(--page-max) / 2));
+  }
+  .hero-results__shell {
+    min-height: min(calc(100svh - 4.5rem), 54rem);
+    padding-bottom: 2.75rem;
+  }
+  .hero-results .pg-hero__title {
+    font-size: clamp(6rem, 11.4vw, 10.4rem);
+  }
+  .hero-results__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem;
+    margin-top: 1.75rem;
+  }
+  .hero-results__foot > * {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pen-grade mask path {
+    animation: pen-write 750ms cubic-bezier(0.45, 0, 0.2, 1) calc(200ms + var(--s) * 330ms) backwards;
+  }
+  .pen-grade g:first-child mask path {
+    animation-duration: 900ms;
+  }
+  .pen-grade g:nth-child(2) mask path {
+    animation-delay: 850ms;
+  }
+  .pen-grade g:nth-child(n + 3) mask path {
+    animation-duration: 600ms;
+    animation-delay: calc(700ms + var(--s) * 260ms);
+  }
+}
+@keyframes pen-write {
+  from {
+    stroke-dashoffset: 1.6;
+  }
+}
+
+/* —— Timings & fees: full width. The week itself is the picture. —— */
+.hero-week {
+  --lit: #ffffff;
+  --lit-ink: #0a1f4d;
+  --band: #c3d5f3;
+  --band-line: rgba(10, 42, 110, 0.2);
+  --day-ink: #17336f;
+  background: #dce7f9;
+}
+.dark .hero-week {
+  --lit: #d9e7ff;
+  --band: #061a3d;
+  --band-line: rgba(130, 175, 255, 0.2);
+  --day-ink: #a9c4ef;
+  background: #030d24;
+}
+.hero-week__copy {
+  display: grid;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 2.25rem var(--page-gutter) 1.5rem;
+}
+.hero-week .pg-hero__title {
+  max-width: none;
+  font-size: clamp(2.2rem, 10.6vw, 2.8rem);
+}
+.hero-week .pg-hero__lede {
+  margin-top: 1.1rem;
+}
+.hero-week .pg-hero__actions {
+  margin-top: 1.4rem;
+}
+.week {
+  position: relative;
+}
+.week__ways {
+  display: flex;
+  gap: 1.75rem;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0 var(--page-gutter);
+}
+.week__ways label {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 3rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.week__ways input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.week__ways span {
+  padding: 0.35rem 0;
+}
+.week__ways label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.35rem;
+  height: 3px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--t-touch) var(--ease);
+}
+.week__ways label:has(:checked) {
+  color: var(--fg);
+}
+.week__ways label:has(:checked)::after {
+  transform: none;
+}
+.week__ways label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* On a phone the week is a calendar block: four quiet days, then Friday, then the two that matter. */
+.week__days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--band);
+}
+.week__day {
+  position: relative;
+  padding: 0.85rem 0.75rem;
+  color: var(--day-ink);
+}
+.week__day + .week__day {
+  border-left: 1px solid var(--band-line);
+}
+.week__name {
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.week__today {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.week__day[aria-current]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--accent-hot);
+}
+.week__day--extra {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.5rem;
+  border: 2px solid var(--fg) !important;
+  color: var(--fg);
+}
+.week__day--extra .week__today {
+  order: 3;
+  margin: 0 0 0 auto;
+}
+.week__note {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.week__day--lit {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 13.5rem;
+  padding: 1rem var(--page-gutter) 1.1rem;
+  border-color: rgba(10, 42, 110, 0.18) !important;
+  background: var(--lit);
+  color: var(--lit-ink);
+}
+.week__day--lit .week__name {
+  font-size: 2.9rem;
+  letter-spacing: -0.05em;
+}
+.week__day--lit .week__today {
+  color: #1d4ed8;
+}
+.week__class {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.week__class > * {
+  display: block;
+  text-wrap: balance;
+}
+.week__class strong {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+@media (min-width: 700px) {
+  .hero-week__copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+    gap: 2rem;
+    padding-top: 3rem;
+  }
+  .hero-week .pg-hero__title {
+    font-size: clamp(2.8rem, 6.2vw, 4.6rem);
+  }
+  .hero-week .pg-hero__lede {
+    margin-top: 0;
+  }
+  .week__days {
+    /* The days keep to the page edges. Monday's shade and Sunday's light run on to the window's. */
+    padding-inline: calc(max(0px, 50% - var(--page-max) / 2) + var(--page-gutter));
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(2, minmax(0, 2.5fr));
+    min-height: 22rem;
+  }
+  .week__day {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    margin: 0;
+    padding: 1.25rem 0.9rem 1.5rem;
+  }
+  .week__name {
+    font-size: 1.3rem;
+  }
+  .week__day--extra {
+    gap: 0.6rem;
+    border-width: 3px !important;
+    padding-top: calc(1.25rem - 3px);
+  }
+  .week__day--extra .week__note {
+    margin-top: auto;
+  }
+  .week__day--extra .week__today {
+    order: 0;
+    margin: 0;
+  }
+  .week__day--lit .week__name {
+    font-size: clamp(3.4rem, 7.6vw, 7rem);
+  }
+  .week__day:first-child {
+    padding-left: 0;
+  }
+  .week__day:last-child::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 100%;
+    width: 100vw;
+    background: var(--lit);
+  }
+}
+@media (min-width: 1024px) {
+  .hero-week__copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    padding: 3.25rem var(--page-gutter) 1.75rem;
+  }
+  .week__days {
+    min-height: clamp(20rem, calc(100svh - 28rem), 29rem);
+  }
+  .week__day {
+    padding: 1.6rem 1.25rem 1.9rem;
+  }
+  .week__name {
+    font-size: 1.6rem;
+  }
+  .week__day--lit {
+    padding-inline: 1.9rem;
+  }
+  .week__class {
+    font-size: 1rem;
+  }
+  .week__class strong {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week__day--lit {
+    animation: week-light 800ms var(--ease) 350ms backwards;
+  }
+  .week__day--lit:last-child {
+    animation-delay: 500ms;
+  }
+  .week__day--extra {
+    animation: week-across 700ms var(--ease) 150ms backwards;
+  }
+  /* The words change when the way to join changes. */
+  .week__class > * {
+    animation: headline-rise 600ms var(--ease) backwards;
+  }
+  .week__class {
+    clip-path: inset(0 -1rem -0.3rem);
+  }
+}
+@keyframes week-light {
+  from {
+    clip-path: inset(0 -100vw 100% 0);
+  }
+  to {
+    clip-path: inset(0 -100vw 0 0);
+  }
+}
+@keyframes week-across {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* No single word left alone on the last line. */
+:is(.hero-course, .hero-method, .hero-week) .pg-hero__lede {
+  text-wrap: pretty;
+}

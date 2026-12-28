@@ -10,6 +10,7 @@
 @import "../styles/admissions.css";
 @import "../styles/light-theme.css";
 @import "../styles/pages.css";
+@import "../styles/heroes.css";
 @import "../styles/motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

@@ -366,9 +366,7 @@ export function AnswerStudio() {
               <div className="answer-studio-premium__card-stack">
                 {ANSWER_STAGES.map((s, i) => {
                   const isActive = active === i;
-                  const slideY = reduceMotion
-                    ? 0
-                    : isActive
+                  const slideY = isActive
                       ? 0
                       : direction >= 0
                         ? i < active

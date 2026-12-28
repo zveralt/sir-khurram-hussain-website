@@ -1,9 +1,7 @@
-import { Lightbulb } from "lucide-react";
+import { MethodHero } from "@/components/heroes/MethodHero";
 import { Draw } from "@/components/motion/Draw";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
 import { AnswerStudio } from "@/components/sections/AnswerStudio";
 import { LearningJourney } from "@/components/sections/LearningJourney";
@@ -30,15 +28,7 @@ const WHY: Record<(typeof METHOD_STEPS)[number]["id"], string> = {
 export default function HowHeTeachesPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="How he teaches"
-        title="Understand it first."
-        accent="Then write it."
-        lede="Every topic moves through the same four steps, so a student always knows where they are and what comes next."
-        actions={<BookButton />}
-        facts={["Concept", "Source", "Structure", "Practice"]}
-        emblem={{ icon: Lightbulb, points: 4 }}
-      />
+      <MethodHero />
       <PageBody stripSecondary={{ href: COURSE_HREF, label: "See the course" }}>
         <Section id="movements" eyebrow="The method" title="Four movements." accent="One discipline.">
           <ol className="pg-moves">

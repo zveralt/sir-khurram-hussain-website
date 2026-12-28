@@ -1,10 +1,9 @@
-import { BookOpen, CalendarCheck, FileText, GraduationCap, Library, PenLine, Timer } from "lucide-react";
+import { CalendarCheck, FileText, GraduationCap, Library, PenLine, Timer } from "lucide-react";
+import { CourseHero } from "@/components/heroes/CourseHero";
 import { Draw } from "@/components/motion/Draw";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton, GhostLink } from "@/components/page/BookButton";
 import { CardGrid } from "@/components/page/CardGrid";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
 import { FactBar, FaqSection } from "@/components/page/blocks";
 import { networksLabel, scheduleLabel } from "@/lib/admissions";
@@ -48,20 +47,7 @@ export default function IslamiyatCoursePage() {
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero
-        eyebrow="The course"
-        title="O Level Islamiyat."
-        accent="Taught properly."
-        lede="The full Cambridge 2058 syllabus with Sir Khurram Hussain, on campus in Karachi or live online. Your first class is free."
-        actions={
-          <>
-            <BookButton />
-            <GhostLink href="/fees">Timings &amp; fees</GhostLink>
-          </>
-        }
-        facts={["Two papers", "Nine topics", "Every weekend"]}
-        emblem={{ icon: BookOpen, points: 9 }}
-      />
+      <CourseHero />
       <PageBody>
         <Section
           id="glance"
@@ -99,7 +85,7 @@ export default function IslamiyatCoursePage() {
                   </div>
                 </div>
                 {SYLLABUS_NODES.filter((n) => n.paper === p.n).map((n) => (
-                  <details key={n.id} className="pg-topic">
+                  <details key={n.id} id={`topic-${n.id}`} className="pg-topic">
                     <summary>
                       <span>{Number(n.n)}</span>
                       {n.title}

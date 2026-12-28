@@ -1,8 +1,6 @@
-import { CalendarDays } from "lucide-react";
+import { WeekHero } from "@/components/heroes/WeekHero";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { BookButton } from "@/components/page/BookButton";
 import { PageBody } from "@/components/page/PageBody";
-import { PageHero } from "@/components/page/PageHero";
 import { Section } from "@/components/page/Section";
 import { FaqSection, FeeCard, Timetable } from "@/components/page/blocks";
 import { feeRangeLabel, networksLabel, scheduleLabel } from "@/lib/admissions";
@@ -19,15 +17,7 @@ export const metadata = pageMeta({
 export default function FeesPage() {
   return (
     <PageTransition>
-      <PageHero
-        eyebrow="Timings & fees"
-        title="Weekend classes."
-        accent="Clear fees."
-        lede={`${scheduleLabel()}. Your first class is a free orientation.`}
-        actions={<BookButton />}
-        facts={["Saturday", "Sunday", "Friday extras"]}
-        emblem={{ icon: CalendarDays, points: 7, lit: [4, 5, 6] }}
-      />
+      <WeekHero />
       <PageBody stripSecondary={{ href: COURSE_HREF, label: "See the course" }}>
         <Section
           id="timings"
